@@ -16,7 +16,7 @@ import re
 import sys
 from collections import Counter
 
-from src.paths import PROCESSED_DIR, REPORTS_DIR, TAXONOMY_FILE
+from src.paths import PROCESSED_DIR, REPORTS_DIR, SOURCES_FILE, TAXONOMY_FILE
 
 GAP_WORDS = 8
 # A sentence is flagged when its score reaches this value.
@@ -254,8 +254,13 @@ def count_ngrams(sentences: list[str]) -> dict[int, Counter]:
 
 
 def load_corpus() -> list[str]:
+    """Sentences to mine. Test documents are left out so they stay unseen."""
+    documents = json.loads(SOURCES_FILE.read_text(encoding="utf-8"))["documents"]
+    held_out = {d["id"] for d in documents if d.get("role") == "test"}
     sentences = []
     for path in sorted(PROCESSED_DIR.glob("*.json")):
+        if path.stem in held_out:
+            continue
         sentences += json.loads(path.read_text(encoding="utf-8"))["sentences"]
     return sentences
 

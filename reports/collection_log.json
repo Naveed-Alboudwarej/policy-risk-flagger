@@ -1,6 +1,6 @@
 {
-  "collected_at": "2026-12-15T00:15:17+00:00",
-  "available_documents": 15,
+  "collected_at": "2026-12-15T00:27:12+00:00",
+  "available_documents": 21,
   "results": [
     {
       "id": "dropbox_terms",
@@ -123,6 +123,82 @@
       "status": "fetched",
       "url": "https://www.paypal.com/us/legalhub/paypal/useragreement-full",
       "characters": 172470,
+      "errors": []
+    },
+    {
+      "id": "pinterest_terms",
+      "status": "fetched",
+      "url": "https://policy.pinterest.com/en/terms-of-service",
+      "characters": 32117,
+      "errors": []
+    },
+    {
+      "id": "pinterest_privacy",
+      "status": "fetched",
+      "url": "https://policy.pinterest.com/en/privacy-policy",
+      "characters": 44358,
+      "errors": []
+    },
+    {
+      "id": "twitch_terms",
+      "status": "failed",
+      "url": null,
+      "errors": [
+        "https://legal.twitch.com/en/legal/terms-of-service/: only 0 characters of text (JavaScript shell or error page)",
+        "https://www.twitch.tv/p/en/legal/terms-of-service/: only 0 characters of text (JavaScript shell or error page)"
+      ]
+    },
+    {
+      "id": "snap_terms",
+      "status": "fetched",
+      "url": "https://www.snap.com/terms",
+      "characters": 104672,
+      "errors": []
+    },
+    {
+      "id": "etsy_terms",
+      "status": "failed",
+      "url": null,
+      "errors": [
+        "https://www.etsy.com/legal/terms-of-use: HTTP 403"
+      ]
+    },
+    {
+      "id": "notion_privacy",
+      "status": "failed",
+      "url": null,
+      "errors": [
+        "https://www.notion.com/legal/privacy: HTTP 404",
+        "https://www.notion.so/notion/Privacy-Policy-3468d120cf614d4c9014c09f6adc9091: only 0 characters of text (JavaScript shell or error page)"
+      ]
+    },
+    {
+      "id": "atlassian_privacy",
+      "status": "fetched",
+      "url": "https://www.atlassian.com/legal/privacy-policy",
+      "characters": 58387,
+      "errors": []
+    },
+    {
+      "id": "steam_terms",
+      "status": "fetched",
+      "url": "https://store.steampowered.com/subscriber_agreement/",
+      "characters": 48011,
+      "errors": []
+    },
+    {
+      "id": "adobe_terms",
+      "status": "failed",
+      "url": null,
+      "errors": [
+        "https://www.adobe.com/legal/terms.html: only 79 characters of text (JavaScript shell or error page)"
+      ]
+    },
+    {
+      "id": "whatsapp_privacy",
+      "status": "fetched",
+      "url": "https://www.whatsapp.com/legal/privacy-policy",
+      "characters": 25996,
       "errors": []
     }
   ]

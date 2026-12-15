@@ -16,6 +16,16 @@
     {"id": "signal_legal", "name": "Signal Terms & Privacy Policy", "type": "terms", "urls": ["https://signal.org/legal/"]},
     {"id": "slack_privacy", "name": "Slack Privacy Policy", "type": "privacy", "urls": ["https://slack.com/trust/privacy/privacy-policy", "https://slack.com/privacy-policy"]},
     {"id": "nytimes_terms", "name": "New York Times Terms of Sale", "type": "terms", "urls": ["https://help.nytimes.com/hc/en-us/articles/115014893968-Terms-of-Sale", "https://help.nytimes.com/115014893968-Terms-of-sale"]},
-    {"id": "paypal_terms", "name": "PayPal User Agreement", "type": "terms", "urls": ["https://www.paypal.com/us/legalhub/paypal/useragreement-full", "https://www.paypal.com/us/legalhub/useragreement-full"]}
+    {"id": "paypal_terms", "name": "PayPal User Agreement", "type": "terms", "urls": ["https://www.paypal.com/us/legalhub/paypal/useragreement-full", "https://www.paypal.com/us/legalhub/useragreement-full"]},
+    {"id": "pinterest_terms", "name": "Pinterest Terms of Service", "type": "terms", "role": "test", "urls": ["https://policy.pinterest.com/en/terms-of-service"]},
+    {"id": "pinterest_privacy", "name": "Pinterest Privacy Policy", "type": "privacy", "role": "test", "urls": ["https://policy.pinterest.com/en/privacy-policy"]},
+    {"id": "twitch_terms", "name": "Twitch Terms of Service", "type": "terms", "role": "test", "urls": ["https://legal.twitch.com/en/legal/terms-of-service/", "https://www.twitch.tv/p/en/legal/terms-of-service/"]},
+    {"id": "snap_terms", "name": "Snap Terms of Service", "type": "terms", "role": "test", "urls": ["https://www.snap.com/terms", "https://snap.com/en-US/terms"]},
+    {"id": "etsy_terms", "name": "Etsy Terms of Use", "type": "terms", "role": "test", "urls": ["https://www.etsy.com/legal/terms-of-use"]},
+    {"id": "notion_privacy", "name": "Notion Privacy Policy", "type": "privacy", "role": "test", "urls": ["https://www.notion.com/legal/privacy", "https://www.notion.so/notion/Privacy-Policy-3468d120cf614d4c9014c09f6adc9091"]},
+    {"id": "atlassian_privacy", "name": "Atlassian Privacy Policy", "type": "privacy", "role": "test", "urls": ["https://www.atlassian.com/legal/privacy-policy"]},
+    {"id": "steam_terms", "name": "Steam Subscriber Agreement", "type": "terms", "role": "test", "urls": ["https://store.steampowered.com/subscriber_agreement/"]},
+    {"id": "adobe_terms", "name": "Adobe General Terms of Use", "type": "terms", "role": "test", "urls": ["https://www.adobe.com/legal/terms.html"]},
+    {"id": "whatsapp_privacy", "name": "WhatsApp Privacy Policy", "type": "privacy", "role": "test", "urls": ["https://www.whatsapp.com/legal/privacy-policy"]}
   ]
 }

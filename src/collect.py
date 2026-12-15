@@ -3,9 +3,13 @@
 Each document has one or more candidate URLs. A fetch is retried, validated
 (so error pages and JavaScript-only shells are rejected) and, if every URL
 fails, any previously saved copy is kept. robots.txt is honoured.
+
+Documents marked "role": "test" are used only to sample the untouched test set.
+Use --role test (or corpus) to download one group.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 import time
@@ -121,26 +125,34 @@ def collect_one(session: requests.Session, document: dict) -> dict:
     return {"id": document["id"], "status": status, "url": None, "errors": errors}
 
 
-def main() -> int:
+def main(role: str | None = None) -> int:
     documents = json.loads(SOURCES_FILE.read_text(encoding="utf-8"))["documents"]
+    chosen = [d for d in documents if role in (None, d.get("role", "corpus"))]
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     session = requests.Session()
     session.headers.update(HEADERS)
 
     results = []
-    for document in documents:
+    for document in chosen:
         result = collect_one(session, document)
         results.append(result)
         print(f"  {result['status']:<20} {document['id']}", flush=True)
         for error in result["errors"]:
             print(f"      - {error}")
 
+    # A partial run keeps the earlier entries for the documents it skipped.
+    log_file = REPORTS_DIR / "collection_log.json"
+    if role and log_file.exists():
+        fetched = {r["id"] for r in results}
+        results = [r for r in json.loads(log_file.read_text(encoding="utf-8"))["results"]
+                   if r["id"] not in fetched] + results
+
     available = sum(r["status"] != "failed" for r in results)
     log = {"collected_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "available_documents": available, "results": results}
-    (REPORTS_DIR / "collection_log.json").write_text(json.dumps(log, indent=2), encoding="utf-8")
-    print(f"{available} of {len(documents)} documents available")
+    log_file.write_text(json.dumps(log, indent=2), encoding="utf-8")
+    print(f"{available} of {len(results)} documents available")
     if available < MIN_DOCUMENTS:
         print(f"error: fewer than {MIN_DOCUMENTS} documents", file=sys.stderr)
         return 1
@@ -148,4 +160,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    parser = argparse.ArgumentParser(description="Download policy documents.")
+    parser.add_argument("--role", choices=["corpus", "test"])
+    sys.exit(main(parser.parse_args().role))

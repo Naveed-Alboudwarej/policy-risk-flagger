@@ -1,0 +1,3440 @@
+{
+ "labelling": "400 sentences drawn at random (seed 815) from six documents that were downloaded only after taxonomy v4 was committed. Labelled before any of them were scored. Labels were not assigned or reviewed by a human or a lawyer, and were produced by the same process that wrote the rules. No rule was changed after scoring.",
+ "criterion": "Risky means the sentence itself states a term against the user's interest in one of the five categories. Procedure, definitions, headings, conduct rules and reassurances are benign. Court venue restrictions count as disputes; open-ended or after-deletion retention counts as data retention.",
+ "sentences": [
+  {
+   "id": 1,
+   "document": "atlassian_privacy",
+   "text": "For example, you provide contact information (e.g., name or email address) and, in some cases, billing information (e.g., billing address, email address or name), when you register for the Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 2,
+   "document": "pinterest_terms",
+   "text": "To the extent that any provisions in the Business Terms of Service conflict with these Terms, the Business Terms of Service shall govern to the extent of the conflict.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 3,
+   "document": "atlassian_privacy",
+   "text": "We also provide tailored communications based on your activity and interactions with us, and we may contact you regarding product feedback.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 4,
+   "document": "steam_terms",
+   "text": "For Subscriptions ordered based on an agreed usage period, where recurring payments are made in exchange for continued use (\"Recurring Payment Subscriptions\"), by continuing to use the Recurring Payment Subscription you agree and reaffirm that Valve is authorized to charge your credit card (or your Steam Wallet, if funded), or to process your payment with any other applicable third-party payment processor, for any applicable recurring payment amounts.",
+   "is_risky": true,
+   "category": "auto_renewal",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 5,
+   "document": "pinterest_terms",
+   "text": "Do not submit any feedback that is confidential or owned by any third party.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 6,
+   "document": "pinterest_terms",
+   "text": "Payment of arbitration fees is governed by the JAMS Rules, except that the arbitrator may impose sanctions available under the JAMS Rules, Federal Rule of Civil Procedure 11, or any applicable law against any party or counsel who violates them, including assigning fees and costs to a party found to have brought a frivolous or improperly motivated claim or defense.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 7,
+   "document": "snap_terms",
+   "text": "We're relentlessly improving our Services and creating new ones all the time.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 8,
+   "document": "atlassian_privacy",
+   "text": "Verify your account credential as needed to log you into the Services and help safeguard your account's security",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 9,
+   "document": "snap_terms",
+   "text": "We reserve the right to transfer our rights under these Terms and provide the Services using another entity, provided that entity upholds these Terms.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "document": "snap_terms",
+   "text": "Except to the extent specified otherwise in any other applicable terms of Snap, Snap Inc., or our affiliates, in no event will Snap, Snap Inc., or our affiliates' aggregate liability for all claims relating to the Services exceed the greater of (a) €100 EUR, and (b) the amount you paid Snap in the last 12 months for any Services.",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 11,
+   "document": "atlassian_privacy",
+   "text": "You can also make a request to access information that Atlassian holds in relation to your account here.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 12,
+   "document": "steam_terms",
+   "text": "You can find more information about the extent of your statutory right to withdraw and the ways you can exercise it on this page: https://support.steampowered.com/kb_article.php?ref=8620-QYAL-4516.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 13,
+   "document": "whatsapp_privacy",
+   "text": "We offer end-to-end encryption for our Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 14,
+   "document": "pinterest_privacy",
+   "text": "Conduct analytics and research on who is using Pinterest and what they are doing.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 15,
+   "document": "pinterest_privacy",
+   "text": "The below section only applies for residents in the EEA, Switzerland, and UK.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 16,
+   "document": "pinterest_privacy",
+   "text": "If you are based in a state or country with an older age requirement, you may only use the Services if you are at or over the age at which you can provide consent to data processing.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 17,
+   "document": "snap_terms",
+   "text": "You can find more information on personalized recommendations on our Support Site.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 18,
+   "document": "pinterest_privacy",
+   "text": "May access and share user information in relation to a legal claim, litigation, regulatory proceeding or policy violation.",
+   "is_risky": true,
+   "category": "data_sharing",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 19,
+   "document": "atlassian_privacy",
+   "text": "This means disclosing information through the Services and to certain third parties.",
+   "is_risky": true,
+   "category": "data_sharing",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 20,
+   "document": "pinterest_terms",
+   "text": "Your continued access to or use of Pinterest after such an update constitutes your binding acceptance of such changes.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 21,
+   "document": "snap_terms",
+   "text": "Don't use this email address for anything other than reporting copyright infringement, as such emails will be ignored.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 22,
+   "document": "atlassian_privacy",
+   "text": "Widgets and social media features are either hosted by a third-party or hosted directly on our Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 23,
+   "document": "pinterest_privacy",
+   "text": "technical protections, such as encryption and pseudonymisation; and policies and processes to challenge disproportionate or unlawful government authority requests.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 24,
+   "document": "steam_terms",
+   "text": "If so, you may use the Valve Dedicated Server Software on an unlimited number of computers for the purpose of hosting online multiplayer games of Valve products.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 25,
+   "document": "snap_terms",
+   "text": "This licence applies to the separate video, image, sound recording, or musical compositions contained in your Public Content, as well as the name, image, likeness, and voice of anyone featured in Public Content that you create, upload, post, send, or appear in (including as reflected in your Bitmoji).",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 26,
+   "document": "pinterest_privacy",
+   "text": "For example, if we know that you're near a retailer we may show you that retailer's Pins that may be of interest to you.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 27,
+   "document": "pinterest_terms",
+   "text": "Following termination or deactivation of your account, or User Content removal from Pinterest, we may keep your User Content for a reasonable period of time for backup, archival, or audit purposes.",
+   "is_risky": true,
+   "category": "data_retention",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 28,
+   "document": "pinterest_privacy",
+   "text": "We wrote this policy to help you understand what information we collect, how we use it and what choices you have about it.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 29,
+   "document": "atlassian_privacy",
+   "text": "To withdraw your consent at any time (where you have provided consent for the processing of your personal information); and",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 30,
+   "document": "steam_terms",
+   "text": "You agree to comply with all applicable import/export laws and regulations.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 31,
+   "document": "pinterest_privacy",
+   "text": "When a user submits a complaint to Pinterest, Pinterest retains limited personal data of the complainant which includes their name, username, and user id associated with their email, plus the content of support tickets for two years.",
+   "is_risky": true,
+   "category": "data_retention",
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "document": "snap_terms",
+   "text": "If you use content owned by someone else without permission, we may terminate your account.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 33,
+   "document": "snap_terms",
+   "text": "This will inform our decision whether to restrict, terminate or suspend your access to the Services and, in the event of suspension, how long we suspend your access.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 34,
+   "document": "pinterest_terms",
+   "text": "If we're making a material change to the Terms, we'll let you know ahead of time.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 35,
+   "document": "pinterest_privacy",
+   "text": "We keep account information, like your name, email address, and password, for as long as your account is in existence because we need it to operate your account.",
+   "is_risky": true,
+   "category": "data_retention",
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "document": "pinterest_privacy",
+   "text": "Depending on where you live, you may also have the option to provide your phone number, and if you have a business account to add race and ethnicity information to your profile.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 37,
+   "document": "pinterest_privacy",
+   "text": "Send you updates, including by email, push notification, SMS, or phone.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 38,
+   "document": "steam_terms",
+   "text": "Particular Developer Tools (for example, The Source® Filmmaker Software) may be distributed with separate Subscription Terms that are different from the rules set forth in this Section.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 39,
+   "document": "whatsapp_privacy",
+   "text": "Our Services have optional features which, if used by you, require us to collect additional information to provide such features.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 40,
+   "document": "pinterest_privacy",
+   "text": "Conduct analytics and research on who is using our Services and what they are doing.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 41,
+   "document": "snap_terms",
+   "text": "If any of the applicable additional terms conflict with these Terms, the additional terms will override and apply in place of the conflicting parts of these Terms.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 42,
+   "document": "snap_terms",
+   "text": "You therefore may not use the Services, or enable anyone else to use the Services, in a manner that violates or infringes someone else's rights of publicity, privacy, copyright, trademark, or other intellectual property rights.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 43,
+   "document": "snap_terms",
+   "text": "If you live in the United States or if your principal place of business is in the United States, Snap Inc. provides you the Services and your relationship is governed by the Snap Inc. Terms of Service.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 44,
+   "document": "atlassian_privacy",
+   "text": "Business Transfers: We may disclose or transfer information we collect under this privacy policy in connection with any merger, sale of company assets, financing, reorganization, dissolution, or acquisition of all or a portion of our business to another company.",
+   "is_risky": true,
+   "category": "data_sharing",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 45,
+   "document": "snap_terms",
+   "text": "That means we may add or remove features, products, or functionalities over time, and we may also suspend, stop or terminate the Services altogether.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 46,
+   "document": "atlassian_privacy",
+   "text": "Opt out of \"sales\", \"sharing\", and \"targeted advertising\": You may also opt out of \"sales\" of personal information to third parties, \"sharing\" of personal information for purposes of cross-context behavioral advertising, and \"targeted advertising\" by clicking here and following the instructions.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 47,
+   "document": "pinterest_terms",
+   "text": "All User Content must comply with these Terms and our policies, including our Community Guidelines.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 48,
+   "document": "snap_terms",
+   "text": "Additional terms and conditions listed on the Terms & Policies page or that are otherwise made available to you will apply to you depending on the specific Services you use or where you are located.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 49,
+   "document": "atlassian_privacy",
+   "text": "You should always check the privacy settings and notices in these third-party services to understand what information may be disclosed to us or shared with our Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 50,
+   "document": "atlassian_privacy",
+   "text": "The right to appeal our decision to deny your request, if applicable.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 51,
+   "document": "snap_terms",
+   "text": "For example, if you violate our Community Guidelines we consider the severity, frequency, and impact of the violations as well as the intention behind the violation.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 52,
+   "document": "pinterest_privacy",
+   "text": "For example, using information to train, develop and improve our technology such as our machine learning models, regardless of when Pins were posted.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 53,
+   "document": "steam_terms",
+   "text": "Any fees will be disclosed to you prior to the completion of the transaction.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 54,
+   "document": "snap_terms",
+   "text": "However, this restriction does not limit any right to automated data collection by eligible researchers collecting publicly available data under the European Union (\"EU\") Digital Services Act;",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 55,
+   "document": "whatsapp_privacy",
+   "text": "These transfers are necessary to provide the global Services set forth in our Terms.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 56,
+   "document": "snap_terms",
+   "text": "You are responsible for any mobile charges that you may incur for using our Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 57,
+   "document": "atlassian_privacy",
+   "text": "We also provide additional information for individuals in the United States, including details about information collected and disclosed in the past 12 months and specific rights available under applicable U.S. state laws.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 58,
+   "document": "pinterest_privacy",
+   "text": "When we use cookies to learn about your behavior on or off of our services, we or our partners will obtain consent that we may need under applicable law.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 59,
+   "document": "snap_terms",
+   "text": "Our Services include AI-enabled features (\"AI Features\") that use inputs like text, images, audio files, videos, documents, data, or other content provided by you or used at your direction (\"Inputs\") to generate content and responses based on those Inputs (\"Outputs\").",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 60,
+   "document": "pinterest_privacy",
+   "text": "Advertisers or other partners: Online advertisers and other third parties provide information to us about you to measure, report on or improve the performance of ads we show you on and off Pinterest, or to help us better understand what kinds of ads to show you.",
+   "is_risky": true,
+   "category": "data_sharing",
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 61,
+   "document": "pinterest_privacy",
+   "text": "We have highlighted below where a particular section applies to you based on where you live.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 62,
+   "document": "snap_terms",
+   "text": "You may opt out of this Arbitration Agreement.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 63,
+   "document": "snap_terms",
+   "text": "By using any of our Services, you agree to the Terms.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 64,
+   "document": "snap_terms",
+   "text": "You can learn how your information is handled when you use our Services by reading our Privacy Policy.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 65,
+   "document": "snap_terms",
+   "text": "IF THIS CLASS ACTION WAIVER IS LIMITED, VOIDED OR FOUND UNENFORCEABLE, THEN, UNLESS THE PARTIES MUTUALLY AGREE OTHERWISE, THE PARTIES' AGREEMENT TO ARBITRATE SHALL BE NULL AND VOID WITH RESPECT TO SUCH PROCEEDING SO LONG AS THE PROCEEDING IS PERMITTED TO PROCEED AS A CLASS ACTION.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 66,
+   "document": "snap_terms",
+   "text": "You can view the prior Terms of Service, which apply to all users until September 21, 2026, here.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 67,
+   "document": "atlassian_privacy",
+   "text": "For more information on how we respond to government requests, see our Guidelines for Law Enforcement and our Transparency Report.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 68,
+   "document": "steam_terms",
+   "text": "You agree that the User Generated Content you upload on Steam through the interfaces and tools provided by Valve is given significant exposure and that you share it for your enjoyment and for the recognition you may receive from other Subscribers.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 69,
+   "document": "pinterest_terms",
+   "text": "We're not liable for various losses or damages.",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 70,
+   "document": "steam_terms",
+   "text": "Further, you acknowledge and agree that any host of an online multiplayer game distributed through Steam (\"External Host\") may report your use of Cheats, unauthorized process tampering or Automation to Valve, and Valve may communicate your history of use thereof to External Hosts within the boundaries of the Steam Privacy Policy.",
+   "is_risky": true,
+   "category": "data_sharing",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 71,
+   "document": "snap_terms",
+   "text": "The Services are provided \"as is\" and \"as available\" and to the extent permitted by law and except as stated above, without warranties of any kind, either express or implied, including, in particular implied warranties, conditions, or other terms relating to: (a) merchantability, satisfactory quality, fitness for a particular purpose, title, quiet enjoyment, non-infringement, or (b) arising from a course of dealing.",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 72,
+   "document": "steam_terms",
+   "text": "You and Valve hereby consent to the exclusive jurisdiction of such courts and waive any objections as to personal jurisdiction or venue in such courts.",
+   "is_risky": true,
+   "category": "arbitration",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 73,
+   "document": "snap_terms",
+   "text": "If you live outside the United States or if your principal place of business is outside of the United States, you are agreeing to the Snap Group Limited Terms of Service.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 74,
+   "document": "steam_terms",
+   "text": "If you incorporate any third-party content in any Fan Art, you must be sure to obtain all necessary rights from the owner of that content.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 75,
+   "document": "snap_terms",
+   "text": "If Snap is the party initiating an arbitration against you, Snap will pay all costs associated with the arbitration, including the entire filing fee.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 76,
+   "document": "atlassian_privacy",
+   "text": "You should be aware that any information you provide on these websites - including profile information associated with the account you use to post the information - may be read, collected, and used by any member of the public who accesses these websites.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 77,
+   "document": "snap_terms",
+   "text": "provide a personal statement that you have a good-faith belief that the use of the material in the manner complained of is not authorized by the copyright owner, its agent, or the law; and provide a statement that the information in the notification is accurate and, under penalty of perjury, that you are authorized to act on behalf of the copyright owner.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 78,
+   "document": "pinterest_privacy",
+   "text": "Pinterest, Inc. complies with Data Privacy Frameworks.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 79,
+   "document": "snap_terms",
+   "text": "In summary: We own or control all of the content, features and functionalities of the Services, except your content.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 80,
+   "document": "steam_terms",
+   "text": "Within any twenty-four (24) hour period, the total amount stored in your Steam Wallet plus the total amount spent out of your Steam Wallet, in the aggregate, may not exceed US$2,000 or its equivalent in your applicable local currency -- attempted deposits into your Steam Wallet that exceed this threshold may not be credited to your Steam Wallet until your activity falls below this threshold.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 81,
+   "document": "whatsapp_privacy",
+   "text": "Please keep in mind that the countries or territories to which your information is transferred may have different privacy laws and protections than what you have in your home country or territory.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 82,
+   "document": "pinterest_privacy",
+   "text": "Corporate and taxation matters: obligations such as the Irish Companies Act 2014 and the Taxes Consolidation Act 1997.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 83,
+   "document": "steam_terms",
+   "text": "Consequently, you grant this license to Valve and its affiliates for free, notwithstanding any other contrary terms provided in App-Specific Terms, as defined under Section 6.B below.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 84,
+   "document": "pinterest_terms",
+   "text": "If you choose to submit comments, ideas, or feedback, you agree that we have no obligation to keep your feedback confidential or to compensate you for the feedback.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 85,
+   "document": "pinterest_privacy",
+   "text": "The browser you use may let you control cookies or other types of local data storage.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 86,
+   "document": "snap_terms",
+   "text": "In summary: Get in touch with us if you have a complaint.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 87,
+   "document": "snap_terms",
+   "text": "We will recommend content, advertising, and other information to you based on what we know and infer about your and others' interests from use of our Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 88,
+   "document": "steam_terms",
+   "text": "You may, in your sole discretion, choose to remove a Workshop Contribution from the applicable Workshop pages.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 89,
+   "document": "snap_terms",
+   "text": "attempt to circumvent any content-filtering techniques we employ, or attempt to access areas or features of the Services that you are not authorized to access;",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 90,
+   "document": "whatsapp_privacy",
+   "text": "We collect device and connection-specific information when you install, access, or use our Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 91,
+   "document": "steam_terms",
+   "text": "Valve reserves the right to collect fees, surcharges or costs incurred prior to the cancellation of your Account or termination of your access to a particular Subscription.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 92,
+   "document": "atlassian_privacy",
+   "text": "This information includes, for example, the features you use, the actions you perform, and the type of content you interact with, such as the type, size and filenames of attachments uploaded to the Services; how search terms are structured and relevance scores of search results to search terms; the number of words in a Jira ticket or @ mentions in a comment; the type of Loom videos created and the number of views; languages you work in; and the links you interact with.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 93,
+   "document": "snap_terms",
+   "text": "Nothing in these Terms (or for the avoidance of doubt any other terms to which you are subject in respect of the provision of Services by Snap, Snap Inc., or our affiliates) shall exclude or limit Snap's, Snap Inc.'s, or our affiliates' liability for: (a) death or personal injury arising from their own respective intent or negligence, (b) fraud or fraudulent misrepresentation, or (c) any other liability to the extent that such liability may not be excluded or limited as a matter of law.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 94,
+   "document": "steam_terms",
+   "text": "In addition, you are responsible for any charges incurred to third-party vendors or content providers before your cancellation.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 95,
+   "document": "atlassian_privacy",
+   "text": "For more details about our processing activities, please see the \"How we use information\" section.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 96,
+   "document": "pinterest_privacy",
+   "text": "Your contacts: If you previously chose to sync your contacts with your account, we will continue to process certain information about your contacts who are Pinterest users to help you find one another on our Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 97,
+   "document": "pinterest_terms",
+   "text": "If that doesn't resolve the dispute, you and we agree that any claim, dispute, or controversy arising out of or relating to these Terms or the Service (\"Claim\") will be resolved through binding, individual arbitration administered by JAMS under its Comprehensive Arbitration Rules & Procedures (\"JAMS Rules\"), as modified by this Section 11, or in small claims court for qualifying claims.",
+   "is_risky": true,
+   "category": "arbitration",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 98,
+   "document": "steam_terms",
+   "text": "You also understand and acknowledge that Subscriptions acquired in any Subscription Marketplace are license rights, that you have no ownership interest in such Subscriptions, and that Valve does not recognize any transfers of Subscriptions (including transfers by operation of law) that are made outside of Steam.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 99,
+   "document": "snap_terms",
+   "text": "The arbitrator may issue orders (including subpoenas to third parties, to the extent permitted by law) allowing the parties to conduct discovery sufficient to allow each party to prepare that party's claims and/or defenses, taking into consideration that arbitration is designed to be a speedy and efficient method for resolving disputes.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 100,
+   "document": "steam_terms",
+   "text": "License to Use Valve Game Content in Fan Art.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 101,
+   "document": "atlassian_privacy",
+   "text": "For more information on the GPC and how to use a browser or browser extension incorporating the GPC signal, see Global Privacy Control - Take Control Of Your Privacy.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 102,
+   "document": "whatsapp_privacy",
+   "text": "If you would like to further manage, change, limit, or delete your information, you can do that through the following tools:",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 103,
+   "document": "pinterest_terms",
+   "text": "The Bay Area is beautiful this time of year.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 104,
+   "document": "atlassian_privacy",
+   "text": "Opt out of communications: You may opt out of receiving promotional communications from us by using the unsubscribe link within each email, updating your email preferences within your Service account settings menu, or by contacting us as provided below to have your contact information removed from our promotional email list or registration database.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 105,
+   "document": "steam_terms",
+   "text": "You understand and agree that Valve is not obligated to use, distribute, or continue to distribute copies of any Workshop Contribution and reserves the right, but not the obligation, to restrict or remove Workshop Contributions for any reason.",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 106,
+   "document": "snap_terms",
+   "text": "This means, among other things, that you will not be entitled to any compensation if your content, including videos, photos, sound recordings, musical compositions, name, image, likeness, or voice included in your content are used by us, our affiliates, users of the Services, or our business partners.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 107,
+   "document": "pinterest_privacy",
+   "text": "For example, we may receive information about your visits to an advertiser's site, or purchases you made from them, or information about your interests from a third-party service, which we might use to help show you ads on and off Pinterest.",
+   "is_risky": true,
+   "category": "data_sharing",
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 108,
+   "document": "atlassian_privacy",
+   "text": "This device information includes your connection type and settings when you install, access, update, or use our Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 109,
+   "document": "steam_terms",
+   "text": "If you don't agree to the amendments or to any of the terms in this Agreement, your only remedy is to cancel your Account or to cease use of the affected Subscription(s).",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 110,
+   "document": "snap_terms",
+   "text": "However, we do not review all content on our Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 111,
+   "document": "pinterest_privacy",
+   "text": "If you have a Pinterest account, many of these controls are built directly into Pinterest or your settings.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 112,
+   "document": "atlassian_privacy",
+   "text": "For example, we continue to display messages you sent to the users that received them and continue to display content you provided.",
+   "is_risky": true,
+   "category": "data_retention",
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 113,
+   "document": "snap_terms",
+   "text": "When you submit content to the Services, you agree and represent that you own that content, or that you have received all necessary permissions, clearances, licenses, and authorizations in order to submit it to the Services (including, if applicable, the right to make mechanical reproductions of the musical works embodied in any sound recordings, synchronize any compositions to any content, publicly perform any compositions or sound recordings, or any other applicable rights for any music not provided by Snap that you include in your content) and grant the rights and licenses contained in these Terms for your content.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 114,
+   "document": "pinterest_privacy",
+   "text": "Pinterest, Inc. commits to refer unresolved complaints concerning our handling of personal data received in reliance on the Data Privacy Frameworks to JAMS, an alternative dispute resolution provider based in the United States.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 115,
+   "document": "atlassian_privacy",
+   "text": "We make collaboration tools, and we want them to work well for you.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 116,
+   "document": "atlassian_privacy",
+   "text": "While we implement safeguards designed to protect your information, no security system is impenetrable and due to the inherent nature of the Internet, we cannot guarantee that information, during transmission through the Internet or while stored on our systems or otherwise in our care, is absolutely safe from intrusion by others.",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 117,
+   "document": "whatsapp_privacy",
+   "text": "Businesses may send you transaction, appointment, and shipping notifications; product and service updates; and marketing.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 118,
+   "document": "snap_terms",
+   "text": "The courts in some countries may not apply the laws of England and Wales to some disputes related to these Terms.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 119,
+   "document": "steam_terms",
+   "text": "The \"Product Key\" accompanying such order will be used to activate your Subscription.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 120,
+   "document": "snap_terms",
+   "text": "violate or infringe Snap's, our affiliates', or any other third party's rights of publicity, privacy, copyrights, trademarks, or other intellectual property rights, including by using the Services to submit, display, post, create, or generate any infringing content;",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 121,
+   "document": "pinterest_terms",
+   "text": "You will only post User Content that you have the rights to post, and you won't post User Content that infringes the intellectual property rights of others (e.g., copyright infringement, trademark infringement or counterfeit), or that is otherwise unlawful, unless an exception or limitation applies under applicable law.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 122,
+   "document": "snap_terms",
+   "text": "ALL CLAIMS AND DISPUTES WITHIN THE SCOPE OF THIS ARBITRATION AGREEMENT MUST BE ARBITRATED OR LITIGATED ON AN INDIVIDUAL BASIS AND NOT ON A CLASS BASIS.",
+   "is_risky": true,
+   "category": "arbitration",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 123,
+   "document": "whatsapp_privacy",
+   "text": "You will be notified of such collection, as appropriate.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 124,
+   "document": "snap_terms",
+   "text": "If we receive a legally valid request, Snap may share the requested information - which can include user content - through one of our EU affiliates, without contesting potential conflicts of law.",
+   "is_risky": true,
+   "category": "data_sharing",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 125,
+   "document": "steam_terms",
+   "text": "Your cancellation of an Account, or your cessation of use of any Subscription or request that access to a Subscription be terminated, will not entitle you to any refund, including of any Subscription fees.",
+   "is_risky": true,
+   "category": "auto_renewal",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 126,
+   "document": "pinterest_privacy",
+   "text": "We keep your information only so long as we need it to provide Pinterest to you and fulfill the purposes described in this policy.",
+   "is_risky": true,
+   "category": "data_retention",
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 127,
+   "document": "steam_terms",
+   "text": "Participating in adjudication systems (like peer reviews or \"overwatch\") through automated means, including influencing outcomes or reporting users by scripted action rather than informed judgment.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 128,
+   "document": "pinterest_terms",
+   "text": "We can also suspend or terminate accounts of users who repeatedly or seriously infringe third-party intellectual property rights, violate the law, these Terms, or our policies, or where permitted or required to do so by law.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 129,
+   "document": "snap_terms",
+   "text": "But you grant us a license to use that content.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 130,
+   "document": "whatsapp_privacy",
+   "text": "It also explains the steps we take to protect your privacy, like building our Services so delivered messages aren't stored by us and giving you control over who you communicate with on our Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 131,
+   "document": "steam_terms",
+   "text": "By using or participating in Subscription Marketplaces, you authorize Valve, on its own behalf or as an agent or licensee of any third-party creator or publisher of the applicable Subscriptions in your Account, to transfer those Subscriptions from your Account in order to give effect to any transaction you make.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 132,
+   "document": "snap_terms",
+   "text": "We may take any of these actions at any time, and when we do, we will try to notify you beforehand - but this won't always be possible.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 133,
+   "document": "pinterest_privacy",
+   "text": "Work with law enforcement and researchers.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 134,
+   "document": "pinterest_privacy",
+   "text": "Children under 13 are not allowed to use Pinterest.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 135,
+   "document": "atlassian_privacy",
+   "text": "If you are an administrator for a particular site or group of users within the Services, we may disclose your contact information to current or past Service users, for the purpose of facilitating Service-related requests.",
+   "is_risky": true,
+   "category": "data_sharing",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 136,
+   "document": "snap_terms",
+   "text": "While we integrate certain safeguards into AI Features, Outputs may not be reviewed in advance and may be inaccurate, incomplete, misleading, offensive, objectionable, inappropriate, infringing, unsuitable, unlawful, unfit for particular purposes, or the same or similar to content generated for other users of the Services.",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 137,
+   "document": "snap_terms",
+   "text": "We have content moderation policies and processes in place that apply to content on the Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 138,
+   "document": "snap_terms",
+   "text": "In summary: Snap will try to make the Services available to you, but we do not make any promises regarding quality and will not be liable for any content which is not ours.",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 139,
+   "document": "atlassian_privacy",
+   "text": "This includes companies that own or operate the Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 140,
+   "document": "steam_terms",
+   "text": "THIS SECTION 7 DOES NOT APPLY TO EU OR UK SUBSCRIBERS.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 141,
+   "document": "whatsapp_privacy",
+   "text": "We collect and use precise location information from your device with your permission when you choose to use location-related features, like when you decide to share your location with your contacts or view locations nearby or locations others have shared with you.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 142,
+   "document": "pinterest_privacy",
+   "text": "Technical service partners: We sometimes receive information about you from technical service partners, including from marketing firms, as well as from partners that help us power the ads we show to you on and off Pinterest (learn more here).",
+   "is_risky": true,
+   "category": "data_sharing",
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 143,
+   "document": "atlassian_privacy",
+   "text": "Further information can be found on the official DPF website: Data Privacy Framework.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 144,
+   "document": "snap_terms",
+   "text": "When you submit content to the Services, you are solely responsible for ensuring and must ensure that you own that content, or that you have received all necessary permissions, clearances, licences, and authorisations in order to submit it to the Services (including, if applicable, the right to make mechanical reproductions of the musical works embodied in any sound recordings, synchronise any compositions to any content, publicly perform any compositions or sound recordings, or any other applicable rights for any music not provided by Snap that you include in your content) and grant the rights and licences contained in these Terms for your content.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 145,
+   "document": "steam_terms",
+   "text": "Subject to Section 3.I, funds added to the Steam Wallet are non-refundable and non-transferable.",
+   "is_risky": true,
+   "category": "auto_renewal",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 146,
+   "document": "pinterest_privacy",
+   "text": "Pinterest processes, maintains, and uses this information only in a de-identified fashion for the purposes set out in this Privacy Policy and will not attempt to re-identify such information.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 147,
+   "document": "pinterest_terms",
+   "text": "If you are a consumer in the EEA, Switzerland, or the UK, however, you can file disputes in your home courts.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 148,
+   "document": "pinterest_privacy",
+   "text": "As part of improving the existing search feature, Pinterest uses machine learning technology to categorise images in Pins into different body types.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 149,
+   "document": "atlassian_privacy",
+   "text": "With your consent, we may post your name alongside the testimonial.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 150,
+   "document": "snap_terms",
+   "text": "You can learn more about the different ways we strive to keep illegal or potentially harmful content off of the Services in our Community Guidelines.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 151,
+   "document": "snap_terms",
+   "text": "attempt to access the Services through unauthorized third-party applications, solicit login credentials from other users, or buy, sell, rent, or lease access to your account, a username, Snaps, or a friend link;",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 152,
+   "document": "atlassian_privacy",
+   "text": "Should you request it, we will provide you with an electronic file of your basic account information and the information you create on the spaces under your sole control, like your personal Bitbucket repository.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 153,
+   "document": "snap_terms",
+   "text": "We implement safety-by-design features and system controls intended to mitigate the risks of users encountering content involving Severe Harms.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 154,
+   "document": "atlassian_privacy",
+   "text": "If you are an individual in the European Economic Area (EEA) or United Kingdom (UK), we collect and process information about you only where we have legal bases for doing so under applicable data protection laws.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 155,
+   "document": "snap_terms",
+   "text": "Otherwise, ADR Services sets forth fees for its services, which are available at https://www.adrservices.com/rate-fee-schedule/.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 156,
+   "document": "snap_terms",
+   "text": "Notwithstanding any other provision of this Agreement, the Arbitration Agreement or ADR Services' Rules, the party against whom an arbitration has been filed has the right to seek a judicial declaration in court regarding whether the arbitration should be dismissed for failure to comply with the informal dispute resolution process set forth in this subsection.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 157,
+   "document": "steam_terms",
+   "text": "UNDER THIS ACT ARE GUARANTEES WHICH INCLUDE THAT GOODS AND SERVICES ARE OF ACCEPTABLE QUALITY.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 158,
+   "document": "atlassian_privacy",
+   "text": "If you have a complaint or concern about your personal information, we encourage you to contact us first, and we will do our best to resolve your concern.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 159,
+   "document": "whatsapp_privacy",
+   "text": "Users, including businesses, with whom you communicate can store or reshare your information (including your phone number or messages) with others on and off our Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 160,
+   "document": "whatsapp_privacy",
+   "text": "You share your information (including messages) as you use and communicate through our Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 161,
+   "document": "snap_terms",
+   "text": "To report other forms of infringement, including trademark infringement, on the Services, please use the tool accessible here.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 162,
+   "document": "whatsapp_privacy",
+   "text": "This also includes information about when you registered to use our Services; the features you use like our messaging, calling, Status, groups (including group name, group picture, group description), payments or business features; profile photo, \"about\" information; whether you are online, when you last used our Services (your \"last seen\"); and when you last updated your \"about\" information.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 163,
+   "document": "snap_terms",
+   "text": "It will be automatically enabled, but you can control some features.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 164,
+   "document": "atlassian_privacy",
+   "text": "For complaints regarding EU-U.S. DPF, the UK Extension to the EU-U.S. DPF, and Swiss-U.S. DPF compliance not resolved by any of the other DPF mechanisms, you have the possibility, under certain conditions, to invoke binding arbitration.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 165,
+   "document": "whatsapp_privacy",
+   "text": "If you have questions or issues about our Privacy Policy, please contact us.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 166,
+   "document": "snap_terms",
+   "text": "We may also take action on content or accounts to comply with applicable law, legal orders, or valid notices alleging unlawful or prohibited content or activity.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 167,
+   "document": "steam_terms",
+   "text": "The termination of said license does not affect the rights of any sub-licensees pursuant to any sub-license granted by Valve prior to termination of the license.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 168,
+   "document": "pinterest_privacy",
+   "text": "It is in our interest to enable business accounts and advertisers to view and understand how their ads or content performed and the audience that viewed or interacted with their ads or content.",
+   "is_risky": true,
+   "category": "data_sharing",
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 169,
+   "document": "pinterest_privacy",
+   "text": "We keep your communications with us (for example, where you contact us for customer support or otherwise communicate with us) for a period of 2 years.",
+   "is_risky": true,
+   "category": "data_retention",
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 170,
+   "document": "atlassian_privacy",
+   "text": "We collect content that you submit to these websites, which include social media or social networking websites operated by us, our support and documentation websites, our Community Forums, and our Marketplace.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 171,
+   "document": "whatsapp_privacy",
+   "text": "For example, our Privacy Policy talks about what information we collect and how this affects you.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 172,
+   "document": "snap_terms",
+   "text": "There's a good reason for that: these Terms form a legally binding contract between you and Snap Group Limited (\"Snap\").",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 173,
+   "document": "snap_terms",
+   "text": "All Public Content must be appropriate for people ages 13+.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 174,
+   "document": "steam_terms",
+   "text": "However, Subscriptions are not transferable, and even if your access to a Subscription for a particular game or application is terminated, the original activation key will not be able to be registered to any other account, even if the Subscription was obtained in a retail store.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 175,
+   "document": "steam_terms",
+   "text": "This license is granted to Valve as the content is uploaded on Steam for the entire duration of the intellectual property rights.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 176,
+   "document": "pinterest_privacy",
+   "text": "You also have particular rights available to you depending on which legal basis we use, and we've explained these below.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 177,
+   "document": "snap_terms",
+   "text": "In summary: Our Services are not directed to anyone under the age of 13 or the minimum age at which a person may use the Services in your state, province or country if it is older than 13.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 178,
+   "document": "snap_terms",
+   "text": "We may take any of these actions at any time for any reason, and when we do, we may not provide you with any notice beforehand.",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 179,
+   "document": "atlassian_privacy",
+   "text": "To aggregate and/or de-identify data: We may aggregate and/or de-identify information collected through the Services so it can no longer be re-identified by us or another party.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 180,
+   "document": "snap_terms",
+   "text": "You also allow other users to view and, in some cases, use any content you make available to others on the Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 181,
+   "document": "snap_terms",
+   "text": "How broad that licence is depends on which Services you use and the settings you have selected.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 182,
+   "document": "pinterest_privacy",
+   "text": "Pinterest, Inc. is a US company with its registered office at 651 Brannan St., San Francisco, CA 94107, USA.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 183,
+   "document": "atlassian_privacy",
+   "text": "For example, we may collect device and browser information, behavioral and interaction data (such as mouse movements or interaction timing to confirm you're human), and similar data used to support secure access to the Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 184,
+   "document": "whatsapp_privacy",
+   "text": "Please see the Law, Our Rights and Protection section below for more information.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 185,
+   "document": "pinterest_privacy",
+   "text": "Show you content that is relevant to you using machine learning and generative artificial intelligence.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 186,
+   "document": "steam_terms",
+   "text": "You furthermore represent and warrant that the User Generated Content, your submission of that Content, and your granting of rights in that Content does not violate any applicable contract, law or regulation.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 187,
+   "document": "snap_terms",
+   "text": "At least ten (10) calendar days before the date set for the arbitration hearing, you or Snap may serve a written offer of judgment on the other party to allow judgment on specified terms.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 188,
+   "document": "steam_terms",
+   "text": "You agree not to export the Content and Services or Hardware or allow use of your Account by individuals of any terrorist supporting countries to which encryption exports are at the time of exportation restricted by the U.S. Bureau of Export Administration.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 189,
+   "document": "steam_terms",
+   "text": "Some third-party application software is capable of being used by businesses for business purposes - however, you may only acquire such software via Steam for private personal use.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 190,
+   "document": "snap_terms",
+   "text": "Our Services are evolving over time we may not always notify you of every change: We may also update the Snap Terms of Service when needed, and will notify you of any significant changes.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 191,
+   "document": "pinterest_terms",
+   "text": "For more information about how we enforce our policies or otherwise take action on content on Pinterest, see our Enforcement page.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 192,
+   "document": "snap_terms",
+   "text": "Notwithstanding any other provision of this Agreement, the Arbitration Agreement or ADR Services' Rules, disputes regarding the interpretation, applicability or enforceability of this waiver may be resolved only by a court and not by an arbitrator.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 193,
+   "document": "pinterest_privacy",
+   "text": "Your connected TV may allow you to manage or limit the use of data for advertising.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 194,
+   "document": "steam_terms",
+   "text": "Steam may provide links to other third-party sites.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 195,
+   "document": "snap_terms",
+   "text": "This means that your use of any AI Features and Outputs is at your own risk, and you should not rely on them for any purpose, including to make decisions or for professional, medical, legal, financial, educational or other advice.",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 196,
+   "document": "whatsapp_privacy",
+   "text": "This includes information about your activity (including how you use our Services, your Services settings, how you interact with others using our Services (including when you interact with a business), and the time, frequency, and duration of your activities and interactions), log files, and diagnostic, crash, website, and performance logs and reports.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 197,
+   "document": "snap_terms",
+   "text": "This license is for the purpose of operating, developing, providing, promoting, and improving the Services and researching and developing new ones.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 198,
+   "document": "pinterest_terms",
+   "text": "We care about the security of our users.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 199,
+   "document": "atlassian_privacy",
+   "text": "For residents of the United States, please refer to the U.S. State privacy disclosures below.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 200,
+   "document": "atlassian_privacy",
+   "text": "Delete your information, including your account: Our Services give you the ability to delete certain information about you from within the Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 201,
+   "document": "pinterest_privacy",
+   "text": "It is in our interest and in the interest of Pinterest users to learn of new features and elements that may be of interest to them.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 202,
+   "document": "atlassian_privacy",
+   "text": "We disclose information to third parties that help us operate, provide, improve, integrate, customize, support, and market our Services.",
+   "is_risky": true,
+   "category": "data_sharing",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 203,
+   "document": "pinterest_privacy",
+   "text": "It is in our interest to help you make connections you may know in order to deliver a relevant and unique Service.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 204,
+   "document": "pinterest_privacy",
+   "text": "If the changes are significant, we may provide a more prominent notice, such as by sending you an email.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 205,
+   "document": "pinterest_terms",
+   "text": "You may not permit Pinterest to be used by or for the benefit of unauthorized third parties.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 206,
+   "document": "pinterest_privacy",
+   "text": "For example, if you create a board about travel, we may infer you are a travel enthusiast.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 207,
+   "document": "atlassian_privacy",
+   "text": "This helps us, for example, to update and improve our records, provide and improve our Services, identify new customers, create more personalized advertising, and suggest services that may be of interest to you.",
+   "is_risky": true,
+   "category": "data_sharing",
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 208,
+   "document": "snap_terms",
+   "text": "Your notice must include your name and address, your Snapchat username and the email address you used to set up your Snapchat account (if you have one), and an unequivocal statement that you want to opt out of this Arbitration Agreement.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 209,
+   "document": "atlassian_privacy",
+   "text": "We need it to provide you the Services and personalise your experience, provide customer support and to maintain Service safety and security;",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 210,
+   "document": "atlassian_privacy",
+   "text": "Data portability: Data portability is the ability to obtain some of your information in a format you can move from one service provider to another (for instance, when you transfer your mobile phone number to another carrier).",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 211,
+   "document": "snap_terms",
+   "text": "You and Snap are instead electing to have claims and disputes resolved by arbitration.",
+   "is_risky": true,
+   "category": "arbitration",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 212,
+   "document": "snap_terms",
+   "text": "If those changes to these Terms are material we will provide you with reasonable advance notice (unless changes are required sooner, for example, as a result of a change in legal requirements or where we are launching new Services or features).",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 213,
+   "document": "pinterest_privacy",
+   "text": "For more information on how we recommend content to you, please visit our Terms of Service.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 214,
+   "document": "snap_terms",
+   "text": "You can find more information on personalised recommendations on our Support Site.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 215,
+   "document": "snap_terms",
+   "text": "The arbitration will be conducted by a single neutral arbitrator.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 216,
+   "document": "steam_terms",
+   "text": "You agree that this Agreement is not intended to confer and does not confer any rights or remedies upon any person other than the parties to this Agreement.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 217,
+   "document": "pinterest_terms",
+   "text": "We'll use your interests to show you content and ads on and off Pinterest that are relevant to you.",
+   "is_risky": true,
+   "category": "data_sharing",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 218,
+   "document": "atlassian_privacy",
+   "text": "We process this content in the role of a processor or service provider on behalf of our customers.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 219,
+   "document": "pinterest_terms",
+   "text": "All rights not expressly granted to you are reserved by us and our licensors.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 220,
+   "document": "whatsapp_privacy",
+   "text": "We also use your information to respond to you when you contact us.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 221,
+   "document": "whatsapp_privacy",
+   "text": "Please remember that when you delete your account, it does not affect your information related to the groups you created or the information other users have relating to you, such as their copy of the messages you sent them.",
+   "is_risky": true,
+   "category": "data_retention",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 222,
+   "document": "snap_terms",
+   "text": "We hope you'll understand any decisions we make about content or user accounts, but in some cases you can appeal our decisions.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 223,
+   "document": "atlassian_privacy",
+   "text": "For individuals in the European Economic Area, United Kingdom, or the United States: please refer to the appropriate \"Regional disclosures\" for additional details that may be relevant to you.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 224,
+   "document": "pinterest_terms",
+   "text": "If you reside outside of the EEA, Switzerland and the United Kingdom, your acceptance of these Terms constitutes your consent to the processing activities described in our Privacy Policy under the laws of your jurisdiction.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 225,
+   "document": "whatsapp_privacy",
+   "text": "If you use our payments services, or use our Services meant for purchases or other financial transactions, we process additional information about you, including payment account and transaction information.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 226,
+   "document": "whatsapp_privacy",
+   "text": "We use information we have to verify accounts and activity; combat harmful conduct; protect users against bad experiences and spam; and promote safety, security, and integrity on and off our Services, such as by investigating suspicious activity or violations of our Terms and policies, and to ensure our Services are being used legally.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 227,
+   "document": "snap_terms",
+   "text": "This includes content created using AI-enabled features.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 228,
+   "document": "pinterest_terms",
+   "text": "If you are a consumer in the EEA, Switzerland, or the United Kingdom (UK), Section 11 does not apply to you.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 229,
+   "document": "steam_terms",
+   "text": "Valve makes no representations or warranties, either express or implied, regarding any third party site.",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 230,
+   "document": "snap_terms",
+   "text": "You may be able to adjust these automatic downloads through your device's settings.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 231,
+   "document": "snap_terms",
+   "text": "This licence is for the purpose of operating, developing, providing, promoting, and improving the Services and researching and developing new ones.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 232,
+   "document": "atlassian_privacy",
+   "text": "We may disclose your information to these third parties in connection with their services, such as to assist with billing and collections, to provide localized support, and to provide customizations.",
+   "is_risky": true,
+   "category": "data_sharing",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 233,
+   "document": "steam_terms",
+   "text": "You represent and warrant to us that you have sufficient rights in all User Generated Content to grant Valve and other affected parties the licenses described under A. and B. above or in any license terms specific to the applicable Workshop-Enabled App or Workshop page.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 234,
+   "document": "snap_terms",
+   "text": "Other terms may apply to our Services which require you to be even older to use them so please review these carefully when prompted.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 235,
+   "document": "atlassian_privacy",
+   "text": "Information you provide through our support channels: The Services also include customer support, where you may submit inquiries or other information regarding a problem you are experiencing with a Service.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 236,
+   "document": "atlassian_privacy",
+   "text": "To request that we delete certain personal information we hold about you, subject to certain exceptions;",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 237,
+   "document": "whatsapp_privacy",
+   "text": "Businesses you interact with using our Services may provide us with information about their interactions with you.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 238,
+   "document": "atlassian_privacy",
+   "text": "Authenticate account credentials, as necessary to log you into the Services and help protect the security of your account; and",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 239,
+   "document": "snap_terms",
+   "text": "This step may be necessary to protect the safety of our users and others; to investigate, remedy, and enforce potential violations of our Terms; and to detect and resolve any fraud or security concerns.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 240,
+   "document": "snap_terms",
+   "text": "So please read all such terms carefully.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 241,
+   "document": "atlassian_privacy",
+   "text": "The legal bases depend on the Services you use and how you use them.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 242,
+   "document": "whatsapp_privacy",
+   "text": "When you delete your WhatsApp account, your undelivered messages are deleted from our servers as well as any of your other information we no longer need to operate and provide our Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 243,
+   "document": "pinterest_privacy",
+   "text": "We also offer features supported by generative artificial intelligence to enable our advertisers to add limited content to their ads.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 244,
+   "document": "atlassian_privacy",
+   "text": "We also keep track of your preferences when you select settings within the Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 245,
+   "document": "pinterest_privacy",
+   "text": "Location Information: We use your IP address to infer your approximate location, even if you don't choose to share your precise location, and photos you share may include information about the location where they were taken.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 246,
+   "document": "snap_terms",
+   "text": "In summary: Memories is a personalised storage service.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 247,
+   "document": "atlassian_privacy",
+   "text": "Atlassian collects information directly from you when you provide it to us, automatically when you use our Services, and from other sources including other users of the Services, other services you link to your account, other Atlassian companies, partners, and third-party providers.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 248,
+   "document": "steam_terms",
+   "text": "Some Subscriptions may impose additional terms specific to that Subscription (\"Subscription Terms\") (for example, an end user license agreement specific to a particular game, or terms of use specific to a particular product or feature of Steam).",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 249,
+   "document": "snap_terms",
+   "text": "Many of our Services let you create, upload, post, send, receive, and store content.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 250,
+   "document": "steam_terms",
+   "text": "You may cancel your Account at any time.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 251,
+   "document": "whatsapp_privacy",
+   "text": "We enable you and third parties, like businesses, to communicate and interact with each other using our Services, such as Catalogs for businesses on WhatsApp through which you can browse products and services and place orders.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 252,
+   "document": "snap_terms",
+   "text": "Additional terms and conditions listed on the Terms & Policies page or that are otherwise made available to you will apply to you depending on the specific Services you use.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 253,
+   "document": "atlassian_privacy",
+   "text": "Depending on where you live, you may have specific privacy rights that apply to you.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 254,
+   "document": "snap_terms",
+   "text": "probe, scan, or test the vulnerability of our Services or any system or network;",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 255,
+   "document": "atlassian_privacy",
+   "text": "If you don't have an Atlassian account, you can make a request to access your information here.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 256,
+   "document": "pinterest_privacy",
+   "text": "We have updated this Privacy Policy to cover additional Pinterest services and provide more information on how we may use your data including to make and keep Pinterest safe.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 257,
+   "document": "atlassian_privacy",
+   "text": "If you disagree with any changes to this privacy policy, you will need to stop using the Services and deactivate your account(s) and/or submit a request to delete your personal information, as outlined in the \"How to access and control your information\" section.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 258,
+   "document": "atlassian_privacy",
+   "text": "We encourage you to review the privacy policies of third parties before connecting to or using their applications or services to learn more about their privacy and information handling practices.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 259,
+   "document": "pinterest_terms",
+   "text": "Any use of Pinterest not expressly permitted by these Terms is a breach of these Terms and may violate copyright, trademark, and other laws.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 260,
+   "document": "snap_terms",
+   "text": "We always love to hear from our users.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 261,
+   "document": "steam_terms",
+   "text": "All title, ownership rights and intellectual property rights in and to the Content and Services and any and all copies thereof, are owned by Valve and/or its or its affiliates' licensors.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 262,
+   "document": "snap_terms",
+   "text": "do anything that could harm other users' experience or the security of the services; or break any laws when using the Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 263,
+   "document": "atlassian_privacy",
+   "text": "The Federal Trade Commission has jurisdiction over Atlassian's compliance with the EU-U.S. DPF, the UK Extension to the EU-U.S. DPF, and the Swiss-U.S. DPF.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 264,
+   "document": "whatsapp_privacy",
+   "text": "When a report is made, we collect information on both the reporting user and reported user.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 265,
+   "document": "pinterest_privacy",
+   "text": "We may change this policy from time to time and if we do, we'll post any changes on this page.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 266,
+   "document": "pinterest_privacy",
+   "text": "You can opt out of Pinterest using and disclosing your information for these purposes.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 267,
+   "document": "pinterest_terms",
+   "text": "Pinterest and each claimant shall have the right to opt-out of arbitration if JAMS declines to enforce this subsection 11(c) of the arbitration agreement, refuses to administer any portion of a Mass Filing in accordance with this subsection 11(c), refuses to consolidate Claims into one arbitration before one arbitrator with a single set of filing and administrative fees as set forth in this subsection 11(c), or otherwise finds these any portion of this subsection 11(c) is unconscionable, unenforceable, or unlawful.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 268,
+   "document": "pinterest_terms",
+   "text": "You may use Pinterest only if you follow these Terms and all applicable laws.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 269,
+   "document": "pinterest_terms",
+   "text": "As part of the Service we try to ensure that even promoted content is relevant and interesting to you.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 270,
+   "document": "atlassian_privacy",
+   "text": "You can control whether you receive these communications as described below at \"How to access and control your information\" under \"Opt-out of communications.\"",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 271,
+   "document": "pinterest_terms",
+   "text": "In all other cases, these Terms and your use of the Service shall be governed by the laws of the State of California, without respect to its conflict of laws principles.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 272,
+   "document": "whatsapp_privacy",
+   "text": "Your phone number, profile name and photo, \"about\" information, last seen information, and message receipts are available to anyone who uses our Services, although you can configure your Services settings to manage certain information available to other users, including businesses, with whom you communicate.",
+   "is_risky": true,
+   "category": "data_sharing",
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 273,
+   "document": "snap_terms",
+   "text": "The Services may also be covered by patents owned by Snap or its affiliates, including those listed at www.snap.com/patents.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 274,
+   "document": "snap_terms",
+   "text": "So we cannot - and do not - guarantee that other users or the content they provide through the Services will comply with our Terms, Community Guidelines or our other terms, policies or guidelines.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 275,
+   "document": "snap_terms",
+   "text": "use branding, logos, icons, user interface elements, product or brand look and feel, designs, photographs, videos, or any other materials Snap makes available via the Services, except as explicitly allowed by these Terms, the Snapchat Brand Guidelines, Bitmoji Brand Guidelines, or other brand guidelines published by Snap or our affiliates;",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 276,
+   "document": "pinterest_terms",
+   "text": "If you live outside the United States, these Terms are a contract between you and Pinterest Europe Ltd., an Irish company with its registered office at Waterloo Exchange, 3rd Floor, Waterloo Road, Dublin 4, Ireland.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 277,
+   "document": "snap_terms",
+   "text": "THE SERVICES ARE PROVIDED \"AS IS\" AND \"AS AVAILABLE\" AND TO THE EXTENT PERMITTED BY LAW WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT.",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 278,
+   "document": "pinterest_terms",
+   "text": "We can take action against User Content that violates these Terms or our policies or where we are permitted or required by law, such as by removing, restricting, or limiting access to, or distribution of, the content.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 279,
+   "document": "whatsapp_privacy",
+   "text": "If you interact with a third-party service or another Meta Company Product linked through our Services, such as when you use the in-app player to play content from a third-party platform, information about you, like your IP address and the fact that you are a WhatsApp user, may be provided to such third party or Meta Company Product.",
+   "is_risky": true,
+   "category": "data_sharing",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 280,
+   "document": "pinterest_privacy",
+   "text": "User Choices: We will keep a record of choices you've selected in your settings, including privacy settings and whether you have enabled notifications.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 281,
+   "document": "pinterest_privacy",
+   "text": "You can object through this form.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 282,
+   "document": "pinterest_privacy",
+   "text": "Learn more about our features supported by our generative artificial intelligence technology here.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 283,
+   "document": "steam_terms",
+   "text": "You agree that you will not tamper with the execution of Steam or Content and Services unless otherwise authorized by Valve.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 284,
+   "document": "pinterest_terms",
+   "text": "Except as set out in subsection (c) for Mass Filings, to the fullest extent permitted by law, you and Pinterest agree that each party can only bring Claims in an individual capacity and not as a plaintiff or class member in any class, consolidated, private attorney general, or representative proceeding.",
+   "is_risky": true,
+   "category": "arbitration",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 285,
+   "document": "steam_terms",
+   "text": "In the case of Hardware, we only accept your offer, and conclude the transaction for an item ordered by you, when we dispatch the Hardware to you and send e-mail confirming to you that we've dispatched the Hardware to you (the \"Dispatch Confirmation\").",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 286,
+   "document": "pinterest_privacy",
+   "text": "We may get requests for user information from law enforcement authorities like the police or courts, or from researchers to study activity on Pinterest.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 287,
+   "document": "steam_terms",
+   "text": "\"User Generated Content\" means any content you make available to other users through your use of multi-user features of Steam, or to Valve or its affiliates through your use of the Content and Services or otherwise.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 288,
+   "document": "pinterest_privacy",
+   "text": "To find out more about reporting on ads please visit the Help Center.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 289,
+   "document": "atlassian_privacy",
+   "text": "We also receive information about you from other Service users, our related companies, our business and channel partners, and third-party providers, including from social media platforms and public databases.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 290,
+   "document": "steam_terms",
+   "text": "In particular, maintain full backups of any system that you choose to install Beta Software on.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 291,
+   "document": "atlassian_privacy",
+   "text": "This information will not be shared with any third parties, excluding aggregators and providers of the text messaging services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 292,
+   "document": "pinterest_privacy",
+   "text": "For transfers of personal data of EEA, Switzerland, and UK (and Gibraltar) residents to the U.S., Pinterest relies on and has certified to the U.S. Department of Commerce that it adheres to: the EU-U.S. Data Privacy Framework (EU-U.S. DPF), the UK (and Gibraltar) Extension to the EU-U.S. DPF (UK Extension), and the Swiss-U.S. Data Privacy Framework (Swiss-U.S. DPF) (together the Data Privacy Frameworks).",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 293,
+   "document": "steam_terms",
+   "text": "This Agreement may at any time be mutually amended by your explicit consent to changes proposed by Valve.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 294,
+   "document": "pinterest_terms",
+   "text": "Unless otherwise required by law, we'll notify you of any material changes to these Terms before any update enters into effect.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 295,
+   "document": "steam_terms",
+   "text": "Workshop Contributions are Subscriptions, and therefore you agree that any Subscriber receiving distribution of your Workshop Contribution will have the same rights to use your Workshop Contribution (and will be subject to the same restrictions) as are set out in this Agreement for any other Subscriptions.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 296,
+   "document": "pinterest_terms",
+   "text": "These Terms constitute the entire agreement between you and us concerning the Service.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 297,
+   "document": "pinterest_terms",
+   "text": "Pinterest isn't liable for damages that result from a non-material breach of any other applicable duty of care.",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 298,
+   "document": "pinterest_terms",
+   "text": "If you choose to post User Content, you give us permission to use it to provide and improve Pinterest.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 299,
+   "document": "pinterest_terms",
+   "text": "If you use Pinterest for commercial purposes, you need to set up a business account.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 300,
+   "document": "atlassian_privacy",
+   "text": "We may change this privacy policy from time to time.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 301,
+   "document": "pinterest_privacy",
+   "text": "Some of the concepts below are a little technical, but we've tried our best to explain things in a simple and clear way.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 302,
+   "document": "pinterest_privacy",
+   "text": "Your communications with us: If you contact us for customer support or otherwise communicate with us, we collect the content of these communications.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 303,
+   "document": "whatsapp_privacy",
+   "text": "We store information for as long as necessary for the purposes identified in this Privacy Policy, including to provide our Services or for other legitimate purposes, such as complying with legal obligations, enforcing and preventing violations of our Terms, or protecting or defending our rights, property, and users.",
+   "is_risky": true,
+   "category": "data_retention",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 304,
+   "document": "pinterest_terms",
+   "text": "For any actions not subject to Section 11 (Arbitration), the exclusive place of jurisdiction for any claim, dispute, or controversy arising from or in connection with these Terms or the Service is San Francisco County, California, or the United States District Court for the Northern District of California, and such disputes will be determined under California law.",
+   "is_risky": true,
+   "category": "arbitration",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 305,
+   "document": "pinterest_terms",
+   "text": "This dispute resolution process is a mandatory requirement and a condition precedent.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 306,
+   "document": "snap_terms",
+   "text": "Regardless of who terminates these Terms, both you and Snap continue to be bound by Sections 2, 3 (to the extent any additional terms and conditions would, by their terms, survive), and 6 - 24 of the Terms.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 307,
+   "document": "steam_terms",
+   "text": "You understand that this Agreement (including applicable Subscription Terms) does not entitle you to future updates (unless to the extent required by applicable law), new versions or other enhancements of the Content and Services associated with a particular Subscription, although Valve may choose to provide such updates, etc. in its sole discretion.",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 308,
+   "document": "pinterest_terms",
+   "text": "If you are older than 13, you can use Pinterest if you are over the minimum age of consent in your country.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 309,
+   "document": "atlassian_privacy",
+   "text": "We use information for a range of purposes described below, including to provide the Services and personalize your experience, to develop and improve our Services, to communicate with you, to conduct marketing and promotional activities, to provide customer support, to maintain Service safety and security, to protect our interests and rights, with your consent, and to aggregate and/or de-identify data.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 310,
+   "document": "snap_terms",
+   "text": "All inputs and anything you generate using the AI features or ask the AI features to generate must comply with the Snap Terms of Service.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 311,
+   "document": "snap_terms",
+   "text": "If you opt out of only the arbitration provisions, and not also the class action waiver, the class action waiver still applies.",
+   "is_risky": true,
+   "category": "arbitration",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 312,
+   "document": "atlassian_privacy",
+   "text": "Detect and prevent fraud, illegal activity, or violations of Service policies, and to maintain the security of our IT systems, architecture, assets, customers, and networks; and",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 313,
+   "document": "steam_terms",
+   "text": "Valve may from time to time make software accessible to you via Steam prior to the general commercial release of such software (\"Beta Software\").",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 314,
+   "document": "atlassian_privacy",
+   "text": "For more information about how an Atlassian customer uses your personal information, or to exercise the rights you may have with respect to that information, please contact that organization directly.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 315,
+   "document": "pinterest_privacy",
+   "text": "The Data Privacy Frameworks are discussed in more detail below.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 316,
+   "document": "atlassian_privacy",
+   "text": "Payment Information: We collect payment and billing information when you register for certain paid Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 317,
+   "document": "pinterest_privacy",
+   "text": "It is in our interest and in the interest of Pinterest users to respond to complaints, prevent and address fraud, unauthorized use of Pinterest, violations of our Terms and policies, or other harmful or illegal activity.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 318,
+   "document": "steam_terms",
+   "text": "The term of this Agreement (the \"Term\") commences on the date you first indicate your acceptance of these terms, and will continue in effect until otherwise terminated in accordance with this Agreement.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 319,
+   "document": "whatsapp_privacy",
+   "text": "When you message with a business on WhatsApp, keep in mind that the content you share may be visible to several people in that business.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 320,
+   "document": "atlassian_privacy",
+   "text": "To maintain Service safety and security: We use information about you and your use of the Services to verify accounts and activity, to detect, prevent, and respond to potential or actual security incidents, and to monitor and protect against other malicious, deceptive, fraudulent, illegal or inappropriate activity, including violations of Service policies.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 321,
+   "document": "snap_terms",
+   "text": "For information about how to tailor who can watch your content, please take a look at our Privacy Policy and Support Site.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 322,
+   "document": "steam_terms",
+   "text": "By way of exception, they may be made available to Subscribers for a fee.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 323,
+   "document": "atlassian_privacy",
+   "text": "Cookies and Other Tracking Technologies: Atlassian and our third-party partners, such as our advertising and analytics partners, use cookies and other tracking technologies (e.g., web beacons, device identifiers and pixels) to provide functionality, to recognize you across different Services and devices, or to demonstrate that certain content was viewed or clicked.",
+   "is_risky": true,
+   "category": "data_sharing",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 324,
+   "document": "pinterest_terms",
+   "text": "A single, confidential arbitration will be held before one arbitrator, whose decision binds only the parties involved.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 325,
+   "document": "pinterest_privacy",
+   "text": "You can contact Pinterest Inc. at 651 Brannan Street, San Francisco, CA 94107, USA.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 326,
+   "document": "whatsapp_privacy",
+   "text": "Our Privacy Policy (\"Privacy Policy\") helps explain our data practices, including the information we process to provide our Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 327,
+   "document": "snap_terms",
+   "text": "YOU UNDERSTAND AND AGREE THAT YOU MAY BE EXPOSED TO CONTENT THAT MIGHT BE OFFENSIVE, ILLEGAL, MISLEADING, OR OTHERWISE INAPPROPRIATE, NONE OF WHICH WE OR OUR AFFILIATES WILL BE RESPONSIBLE FOR.",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 328,
+   "document": "pinterest_privacy",
+   "text": "This includes, for example, Pinterest's body type technology, which is trained on images in Pins posted to our Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 329,
+   "document": "atlassian_privacy",
+   "text": "We may also use generative artificial intelligence in responding to your support related requests.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 330,
+   "document": "atlassian_privacy",
+   "text": "The protections of this privacy policy apply to the information we disclose in these circumstances.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 331,
+   "document": "pinterest_terms",
+   "text": "In using Pinterest, you agree not to scrape, collect, search, copy or otherwise access data or content from Pinterest in unauthorized ways, such as by using automated means (without our express prior permission), or access or attempt to access data you do not have permission to access.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 332,
+   "document": "pinterest_terms",
+   "text": "We reserve the right to refuse service to anyone and will provide notice of termination where appropriate.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 333,
+   "document": "snap_terms",
+   "text": "In summary: Most content on the Services is owned or controlled by others and we don't have any control or responsibility over that content.",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 334,
+   "document": "atlassian_privacy",
+   "text": "UK Representative: Atlassian (UK) Operations Limited c/o Herbert Smith Freehills LLP Exchange House Primrose Street London EC2A 2EG United Kingdom E-Mail: ukrepresentative@atlassian.com",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 335,
+   "document": "whatsapp_privacy",
+   "text": "Send Your Information To Those With Whom You Choose To Communicate.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 336,
+   "document": "atlassian_privacy",
+   "text": "Where we retain information to develop and improve our Services, we take steps to de-identify the information.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 337,
+   "document": "whatsapp_privacy",
+   "text": "You can add other information to your account, such as a profile picture and \"about\" information.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 338,
+   "document": "snap_terms",
+   "text": "We collect, use, disclose, and retain Inputs and Outputs in accordance with our Privacy Policy.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 339,
+   "document": "pinterest_privacy",
+   "text": "Issues relating to the safety of our Service and to protect rights, property and users",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 340,
+   "document": "steam_terms",
+   "text": "Further instructions will be provided along with the respective product.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 341,
+   "document": "whatsapp_privacy",
+   "text": "For iPhone users, you can learn how to access, manage, and delete your information through our iPhone Help Center articles.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 342,
+   "document": "whatsapp_privacy",
+   "text": "Since we started WhatsApp, we've built our services with a set of strong privacy principles in mind.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 343,
+   "document": "pinterest_terms",
+   "text": "In case of such an assignment by us, you are entitled to terminate the agreement with immediate effect by deactivating your account.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 344,
+   "document": "whatsapp_privacy",
+   "text": "If a message cannot be delivered immediately (for example, if the recipient is offline), we keep it in encrypted form on our servers for up to 30 days as we try to deliver it.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 345,
+   "document": "whatsapp_privacy",
+   "text": "This Privacy Policy applies to all of our Services unless specified otherwise.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 346,
+   "document": "whatsapp_privacy",
+   "text": "Learn more about our contact upload feature here.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 347,
+   "document": "atlassian_privacy",
+   "text": "If you have unresolved concerns, you may have the right to complain to a data protection authority in the country where you live, where you work, or where you feel your rights were infringed.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 348,
+   "document": "steam_terms",
+   "text": "Steam Wallet funds do not constitute a personal property right, have no value outside Steam and can only be used to order Subscriptions and related content via Steam (including but not limited to games and other applications offered through the Steam Store, or in a Steam Subscription Marketplace) and Hardware.",
+   "is_risky": true,
+   "category": "auto_renewal",
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 349,
+   "document": "whatsapp_privacy",
+   "text": "We allow you to use our Services in connection with third-party services and Meta Company Products.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 350,
+   "document": "pinterest_terms",
+   "text": "Let's resolve any disputes in California.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 351,
+   "document": "pinterest_privacy",
+   "text": "While transfers to countries that don't have an adequacy decision typically take place on the basis of SCCs, in certain circumstances, transfers can also take place on the basis of exemptions provided under data protection law.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 352,
+   "document": "snap_terms",
+   "text": "So do not use our Services in a way that would distract you from obeying traffic or safety laws.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 353,
+   "document": "snap_terms",
+   "text": "use automated methods to extract data or content from our Services without our permission;",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 354,
+   "document": "snap_terms",
+   "text": "Snap honours trademark, copyright, and other intellectual property laws, including the Digital Millennium Copyright Act and takes reasonable steps to expeditiously remove from our Services any infringing material that we become aware of.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 355,
+   "document": "snap_terms",
+   "text": "We want to address any disputes without needing arbitration.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 356,
+   "document": "pinterest_privacy",
+   "text": "EU, UK and Swiss individuals with inquiries or complaints regarding our handling of personal data received in reliance on the Data Privacy Frameworks should first contact Pinterest Inc. at privacy-support@pinterest.com.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 357,
+   "document": "atlassian_privacy",
+   "text": "Refer to this page for a list of countries to which we regularly transfer personal data.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 358,
+   "document": "snap_terms",
+   "text": "Waiver of Class or Consolidated Actions.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 359,
+   "document": "pinterest_privacy",
+   "text": "This can include working with law enforcement to keep Pinterest safe.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 360,
+   "document": "pinterest_terms",
+   "text": "If you post your Content on Pinterest, it still belongs to you.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 361,
+   "document": "snap_terms",
+   "text": "This licence includes a right for us to make your content available to, and pass these rights along to, service providers with whom we have contractual relationships related to the provision of the Services, solely for the purpose of providing and improving such Services.",
+   "is_risky": true,
+   "category": "data_sharing",
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 362,
+   "document": "atlassian_privacy",
+   "text": "In some cases, we apply these learnings across our Services to improve and develop similar features, to better integrate the Services you use, or to provide you with insights based on how others use our Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 363,
+   "document": "pinterest_privacy",
+   "text": "We keep your information only so long as necessary for the purposes identified in this Privacy Policy, which include providing our Service, or for other legitimate purposes, such as complying with legal obligations, enforcing and preventing violations of our Terms, to fight spam, or protecting or defending our rights, property and users.",
+   "is_risky": true,
+   "category": "data_retention",
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 364,
+   "document": "pinterest_privacy",
+   "text": "These are decisions issued from the European Commission under Article 45 GDPR (or equivalent decisions under other laws) where they recognise that a country offers an adequate level of data protection.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 365,
+   "document": "snap_terms",
+   "text": "By using the Services, you agree that you will at all times comply with these Terms, including our Community Guidelines and any other policies Snap makes available in order to maintain the safety of the Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 366,
+   "document": "snap_terms",
+   "text": "The details are explained in the Arbitration Clause.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 367,
+   "document": "pinterest_privacy",
+   "text": "Or people can search for your account on Pinterest using your email.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 368,
+   "document": "atlassian_privacy",
+   "text": "We may aggregate or de-identify other information described in \"Information we collect,\" such as data about use of our Services, information provided to support channels, and feedbacks for a number of purposes, including to develop and improve our Services and to conduct marketing and promotional activities.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 369,
+   "document": "steam_terms",
+   "text": "Steam may make available an account balance associated with your Account (the \"Steam Wallet\").",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 370,
+   "document": "whatsapp_privacy",
+   "text": "We also use information we have to understand how people use our Services; evaluate and improve our Services; research, develop, and test new services and features; and conduct troubleshooting activities.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 371,
+   "document": "atlassian_privacy",
+   "text": "How long we keep information we collect about you depends on the type of information, the purposes for which it was collected, applicable legal or regulatory requirements, and user expectations and preferences.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 372,
+   "document": "whatsapp_privacy",
+   "text": "You can also change your profile name, profile picture, and \"about\" information at any time.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 373,
+   "document": "pinterest_privacy",
+   "text": "Decide which ads to show you based on information on our Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 374,
+   "document": "steam_terms",
+   "text": "Your Subscription(s) may contain access to the Valve Dedicated Server Software.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 375,
+   "document": "atlassian_privacy",
+   "text": "Our Services are not intended for use by anyone under the age of 16.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 376,
+   "document": "steam_terms",
+   "text": "This Steam Subscriber Agreement (\"Agreement\") is a legal document that explains your rights and obligations as a subscriber of Steam from Valve Corporation, a corporation under the laws of the State of Washington, with its registered office at 10400 NE 4th St., Bellevue, WA 98004, United States, registered with the Washington Secretary of State under number 60 22 90 773, VAT ID No. EU 8260 00671 (\"Valve\").",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 377,
+   "document": "pinterest_terms",
+   "text": "If you use Pinterest IP in breach of these Terms, your right to use Pinterest will terminate immediately and you must, at our option, return or destroy any copies of the Pinterest IP you have made.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 378,
+   "document": "snap_terms",
+   "text": "copy, modify, archive, download, upload, disclose, distribute, sell, lease, syndicate, broadcast, perform, display, make available, make derivatives of, or otherwise use the Services or the content on the Services, other than temporary files that are automatically cached by your web browser for display purposes, as otherwise expressly permitted in these Terms, as otherwise expressly permitted by us in writing, or as enabled by the Services' intended functionality;",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 379,
+   "document": "snap_terms",
+   "text": "There will be one arbitrator (to be appointed by the LCIA), the arbitration will take place in London, and the arbitration will be conducted in English.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 380,
+   "document": "snap_terms",
+   "text": "Arbitration procedures are typically more limited, more efficient and less costly than rules applicable in court and are subject to very limited review by a court.",
+   "is_risky": true,
+   "category": "arbitration",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 381,
+   "document": "pinterest_terms",
+   "text": "Some of the things we show you are promoted by advertisers.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 382,
+   "document": "steam_terms",
+   "text": "The Steam Wallet is neither a bank account nor any kind of payment instrument.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 383,
+   "document": "pinterest_privacy",
+   "text": "Any of the categories of information listed in \"We collect information in a few different ways\" except for Precise location information (which we don't collect from users in EEA, Switzerland, or the UK).",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 384,
+   "document": "atlassian_privacy",
+   "text": "With your consent: We use information about you where you have given us consent to do so for a specific purpose not listed above.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 385,
+   "document": "atlassian_privacy",
+   "text": "International transfers within the Atlassian Companies: To facilitate our global operations, we transfer information globally and allow access to that information from countries in which the Atlassian owned or operated companies have operations for the purposes described in this privacy policy.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 386,
+   "document": "whatsapp_privacy",
+   "text": "We may also use cookies to understand which of our Help Center articles are most popular and to show you relevant content related to our Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 387,
+   "document": "atlassian_privacy",
+   "text": "In some cases, we may not be able to remove your information, in which case we will let you know if we are unable to and why.",
+   "is_risky": true,
+   "category": "data_retention",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 388,
+   "document": "steam_terms",
+   "text": "Specific Workshop-Enabled Apps or Workshop web pages may contain special terms (\"App-Specific Terms\") that supplement or change the terms set out in this Section to reflect the individual requirements of the Workshop-Enabled App in question.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 389,
+   "document": "pinterest_terms",
+   "text": "A Process Arbitrator will decide any dispute over similarity of Claims.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 390,
+   "document": "snap_terms",
+   "text": "Otherwise, the company responsible for the Services outside the United States and the Asia-Pacific region is Snap Group Limited and is located in the United Kingdom at 50 Cowcross Street, Level 2, London, EC1M 6AL, United Kingdom.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 391,
+   "document": "atlassian_privacy",
+   "text": "We provide details on how to contact us with any questions or concerns, or to exercise your rights, in the \"How to contact us\" section.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 392,
+   "document": "pinterest_privacy",
+   "text": "For example, we would let an advertiser know that a particular Pin has been saved by certain people.",
+   "is_risky": true,
+   "category": "data_sharing",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 393,
+   "document": "whatsapp_privacy",
+   "text": "We do not retain your messages in the ordinary course of providing our Services to you.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 394,
+   "document": "steam_terms",
+   "text": "Valve may change or impose different Steam Wallet balance and usage limits from time to time.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 395,
+   "document": "pinterest_terms",
+   "text": "We will have no liability for any change to Pinterest or any suspension or termination of your access to, or use of Pinterest.",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 396,
+   "document": "pinterest_terms",
+   "text": "If you access any third party website, service or content, etc. from Pinterest, you do so at your own risk and you agree that we have no liability arising from your use of, purchase from or access to any third party website, service, or content, etc. By accessing YouTube content on Pinterest, you also agree to be bound by YouTube's Terms of Service.",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 397,
+   "document": "snap_terms",
+   "text": "This provision shall be binding upon and enforceable against you, your estate, heirs, executors, administrators, successors and assigns, including any party who is deceased at the time the dispute arises.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Reasonable readers could label this either way."
+    }
+   ]
+  },
+  {
+   "id": 398,
+   "document": "snap_terms",
+   "text": "There are limitations on our liability to you: We're not responsible for content or activities that aren't ours.",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 399,
+   "document": "pinterest_privacy",
+   "text": "This is so that they can make informed decisions (such as what kinds of ad campaigns they may want to run, the type of audience they want to reach and the types of content that users enjoy the most).",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  },
+  {
+   "id": 400,
+   "document": "snap_terms",
+   "text": "A Pre-Arbitration Demand is valid only if it pertains to, and is on behalf of, a single individual.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Random sentence from an unseen document."
+  }
+ ]
+}
