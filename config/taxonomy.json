@@ -53,27 +53,27 @@
      "source": "seed"
     },
     {
-     "pattern": "share ... advertising partners",
+     "pattern": "share* ... advertising partners",
      "weight": 3,
      "source": "seed"
     },
     {
-     "pattern": "share ... with advertisers",
+     "pattern": "share* ... with advertisers",
      "weight": 3,
      "source": "seed"
     },
     {
-     "pattern": "share ... personal information ... third part*",
+     "pattern": "share* ... personal information ... third part*",
      "weight": 3,
      "source": "seed"
     },
     {
-     "pattern": "disclose ... personal information ... third part*",
+     "pattern": "disclose* ... personal information ... third part*",
      "weight": 3,
      "source": "seed"
     },
     {
-     "pattern": "share ... personal data ... third part*",
+     "pattern": "share* ... personal data ... third part*",
      "weight": 3,
      "source": "seed"
     },
@@ -93,22 +93,52 @@
      "source": "seed"
     },
     {
-     "pattern": "share ... with third part*",
+     "pattern": "share* ... with third part*",
      "weight": 2,
      "source": "seed"
     },
     {
-     "pattern": "share ... with ... affiliates",
+     "pattern": "share* ... with ... affiliates",
      "weight": 2,
      "source": "seed"
     },
     {
-     "pattern": "disclose ... to third part*",
+     "pattern": "disclose* ... to ... third part*",
      "weight": 2,
      "source": "seed"
     },
     {
-     "pattern": "share ... with ... partners",
+     "pattern": "share* ... with ... partners",
+     "weight": 2,
+     "source": "seed"
+    },
+    {
+     "pattern": "business partners",
+     "weight": 2,
+     "source": "seed"
+    },
+    {
+     "pattern": "engage third-party compan*",
+     "weight": 2,
+     "source": "seed"
+    },
+    {
+     "pattern": "to these companies",
+     "weight": 2,
+     "source": "seed"
+    },
+    {
+     "pattern": "merger ... acquisition",
+     "weight": 2,
+     "source": "seed"
+    },
+    {
+     "pattern": "sale of ... assets",
+     "weight": 2,
+     "source": "seed"
+    },
+    {
+     "pattern": "assign ... transfer",
      "weight": 2,
      "source": "seed"
     },
@@ -295,6 +325,26 @@
      "source": "seed"
     },
     {
+     "pattern": "judge or jury",
+     "weight": 3,
+     "source": "seed"
+    },
+    {
+     "pattern": "judge or a jury",
+     "weight": 3,
+     "source": "seed"
+    },
+    {
+     "pattern": "waive* ... to sue",
+     "weight": 3,
+     "source": "seed"
+    },
+    {
+     "pattern": "claim on behalf of",
+     "weight": 3,
+     "source": "seed"
+    },
+    {
      "pattern": "arbitration",
      "weight": 2,
      "source": "seed"
@@ -467,7 +517,7 @@
      "source": "seed"
     },
     {
-     "pattern": "authorize ... to charge",
+     "pattern": "authoriz* ... to charge",
      "weight": 3,
      "source": "seed"
     },
@@ -523,6 +573,11 @@
     },
     {
      "pattern": "early termination fee",
+     "weight": 2,
+     "source": "seed"
+    },
+    {
+     "pattern": "cancellation fee*",
      "weight": 2,
      "source": "seed"
     },
@@ -670,6 +725,16 @@
      "source": "seed"
     },
     {
+     "pattern": "sole risk",
+     "weight": 3,
+     "source": "seed"
+    },
+    {
+     "pattern": "entire risk",
+     "weight": 3,
+     "source": "seed"
+    },
+    {
      "pattern": "liable",
      "weight": 2,
      "source": "seed"
@@ -721,6 +786,16 @@
     },
     {
      "pattern": "no liability",
+     "weight": 2,
+     "source": "seed"
+    },
+    {
+     "pattern": "no responsibility",
+     "weight": 2,
+     "source": "seed"
+    },
+    {
+     "pattern": "remain* liable",
      "weight": 2,
      "source": "seed"
     },
@@ -870,6 +945,16 @@
     },
     {
      "pattern": "irrevocable",
+     "weight": 2,
+     "source": "seed"
+    },
+    {
+     "pattern": "no longer needed",
+     "weight": 2,
+     "source": "seed"
+    },
+    {
+     "pattern": "will be deleted",
      "weight": 2,
      "source": "seed"
     },

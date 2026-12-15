@@ -1,0 +1,325 @@
+{
+ "labelling": "Curated and labelled by an AI assistant (Claude), not verified by a human or a lawyer. Sentences are verbatim from the cleaned corpus.",
+ "sentences": [
+  {
+   "id": 1,
+   "document": "zoom_terms",
+   "text": "We may assign our rights or transfer any or all of our obligations under this Agreement at any time, without prior notice to you, (i) in the event of a merger, acquisition, or sale of all or substantially all of our assets, or (ii) to our affiliate.",
+   "is_risky": true,
+   "category": "data_sharing",
+   "rationale": "Provider can hand the contract to a buyer or affiliate without notice. Paraphrased; no sharing vocabulary."
+  },
+  {
+   "id": 2,
+   "document": "github_privacy",
+   "text": "Engaging with these buttons, tools, or content may automatically send certain browser information to these companies.",
+   "is_risky": true,
+   "category": "data_sharing",
+   "rationale": "Browser data flows to other companies automatically. Paraphrased."
+  },
+  {
+   "id": 3,
+   "document": "github_privacy",
+   "text": "We disclosed each category to third-party business partners and service providers, third-party sites or platforms such as social networking sites, and other third parties as described in the Sharing of Personal Data section of our Privacy Statement.",
+   "is_risky": true,
+   "category": "data_sharing",
+   "rationale": "States that each data category was disclosed to partners and other third parties."
+  },
+  {
+   "id": 4,
+   "document": "slack_privacy",
+   "text": "We may engage third-party companies or individuals as service providers or business partners to process Information and support our business.",
+   "is_risky": true,
+   "category": "data_sharing",
+   "rationale": "Outside companies process user information."
+  },
+  {
+   "id": 5,
+   "document": "netflix_terms",
+   "text": "THIS MEANS THAT YOU WILL NOT BE ABLE TO HAVE A JUDGE OR JURY DECIDE THE DISPUTE.",
+   "is_risky": true,
+   "category": "arbitration",
+   "rationale": "Gives up judge and jury. Paraphrased."
+  },
+  {
+   "id": 6,
+   "document": "paypal_terms",
+   "text": "THIS MEANS THAT YOU AND PAYPAL MAY NOT BRING A CLAIM ON BEHALF OF A CLASS OR GROUP AND MAY NOT BRING A CLAIM ON BEHALF OF ANOTHER PERSON.",
+   "is_risky": true,
+   "category": "arbitration",
+   "rationale": "Class action waiver without using the usual label."
+  },
+  {
+   "id": 7,
+   "document": "spotify_terms",
+   "text": "To the fullest extent permitted by applicable law, you and Spotify agree that each party may bring claims (whether in court or in arbitration) against the other only in an individual capacity.",
+   "is_risky": true,
+   "category": "arbitration",
+   "rationale": "Individual-capacity-only restriction."
+  },
+  {
+   "id": 8,
+   "document": "zoom_terms",
+   "text": "You and Zoom hereby waive any constitutional and statutory rights to sue in court and have a trial in front of a judge or a jury.",
+   "is_risky": true,
+   "category": "arbitration",
+   "rationale": "Waiver of court and jury trial."
+  },
+  {
+   "id": 9,
+   "document": "netflix_terms",
+   "text": "Your Netflix subscription will continue and automatically renew until terminated.",
+   "is_risky": true,
+   "category": "auto_renewal",
+   "rationale": "Explicit automatic renewal."
+  },
+  {
+   "id": 10,
+   "document": "nytimes_terms",
+   "text": "Your non-termination or continued use of a subscription reaffirms that we are authorized to charge your TA Payment Method for the applicable subscription fees.",
+   "is_risky": true,
+   "category": "auto_renewal",
+   "rationale": "Doing nothing authorises further charges. Paraphrased."
+  },
+  {
+   "id": 11,
+   "document": "github_terms",
+   "text": "Payment Based on Plan For monthly or yearly payment plans, the Service is billed in advance on a monthly or yearly basis respectively and is non-refundable.",
+   "is_risky": true,
+   "category": "auto_renewal",
+   "rationale": "Billed in advance and non-refundable."
+  },
+  {
+   "id": 12,
+   "document": "nytimes_terms",
+   "text": "Your right to a refund is subject to NYTimes' right to charge you a cancellation fee of up to 10% of the pro-rata amount for the remaining portion of your billing period.",
+   "is_risky": true,
+   "category": "auto_renewal",
+   "rationale": "Cancellation fee taken out of a refund."
+  },
+  {
+   "id": 13,
+   "document": "zoom_terms",
+   "text": "THE ENTIRE RISK ARISING OUT OF USE OR PERFORMANCE OF THE SERVICES OR SOFTWARE REMAINS WITH YOU.",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "All risk shifted to the user. Paraphrased."
+  },
+  {
+   "id": 14,
+   "document": "nytimes_terms",
+   "text": "YOU HEREBY ACKNOWLEDGE THAT USE OF THE SERVICES IS AT YOUR SOLE RISK.",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "Use at the user's sole risk."
+  },
+  {
+   "id": 15,
+   "document": "discord_terms",
+   "text": "We take no responsibility for any of your content, and we are not responsible for others' use of your content.",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "Disclaims responsibility. Paraphrased."
+  },
+  {
+   "id": 16,
+   "document": "github_terms",
+   "text": "Short version: We will not be liable for damages or losses arising from your use or inability to use the service or otherwise arising under this agreement.",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "Excludes liability for damages."
+  },
+  {
+   "id": 17,
+   "document": "wikimedia_privacy",
+   "text": "Non-Personal Information may be retained indefinitely as appropriate.",
+   "is_risky": true,
+   "category": "data_retention",
+   "rationale": "Indefinite retention."
+  },
+  {
+   "id": 18,
+   "document": "zoom_terms",
+   "text": "For thirty (30) calendar days following expiration or termination of this Agreement, Zoom will provide you access to retrieve your Customer Content, after which time your Customer Content will be deleted according to applicable Law, this Agreement, and our regularly scheduled deletion protocols, policies, and procedures.",
+   "is_risky": true,
+   "category": "data_retention",
+   "rationale": "Content is deleted shortly after termination, so users can lose it."
+  },
+  {
+   "id": 19,
+   "document": "automattic_privacy",
+   "text": "We generally discard information about you when it's no longer needed for the purposes for which we collect and use it - described in the section above on How and Why We Use Information - and we're not legally required to keep it.",
+   "is_risky": true,
+   "category": "data_retention",
+   "rationale": "Open-ended retention with no fixed period. Paraphrased."
+  },
+  {
+   "id": 20,
+   "document": "paypal_terms",
+   "text": "You may close your PayPal account and terminate your relationship with us at any time without cost, but you will remain liable for all obligations related to your PayPal account even after the PayPal account is closed.",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "Obligations and liability survive account closure."
+  },
+  {
+   "id": 21,
+   "document": "automattic_privacy",
+   "text": "We never directly sell your personal information in the conventional sense (i.e., for money).",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Reassurance about not selling. Hard negative."
+  },
+  {
+   "id": 22,
+   "document": "wikimedia_privacy",
+   "text": "We do not rent or sell your Personal Information to third parties.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Reassurance about not selling. Hard negative."
+  },
+  {
+   "id": 23,
+   "document": "zoom_terms",
+   "text": "For Zoom Workplace (including Meetings), ZfG and ZfD, it remains the case that Zoom does not use any customer audio, video, chat, screen sharing, attachments or other communications-like Customer Content (such as poll results, whiteboard and reactions) to train Zoom's or its third-party artificial intelligence models.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Commitment not to train on customer content."
+  },
+  {
+   "id": 24,
+   "document": "netflix_terms",
+   "text": "If you opt out of this Arbitration Agreement, all other parts of the Terms of Use will continue to apply to you.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Describes the effect of opting out. Hard negative."
+  },
+  {
+   "id": 25,
+   "document": "zoom_terms",
+   "text": "If you have a gross monthly income of less than 300% of the federal poverty guidelines, you may be entitled to a waiver of certain arbitration costs.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Fee waiver that helps the user. Hard negative."
+  },
+  {
+   "id": 26,
+   "document": "github_terms",
+   "text": "We are responsible for communicating those fees to you clearly and accurately, and letting you know well in advance if those prices change.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Provider promises clear notice of fees. Hard negative."
+  },
+  {
+   "id": 27,
+   "document": "discord_terms",
+   "text": "We won't charge you a fee to use the basic functionality of our services, but you may be able to pay for additional features and products.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Basic service is free."
+  },
+  {
+   "id": 28,
+   "document": "paypal_terms",
+   "text": "When you purchase something from a seller who accepts PayPal or make a donation, you don't pay a fee to PayPal.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "No buyer fee."
+  },
+  {
+   "id": 29,
+   "document": "signal_legal",
+   "text": "You own the information you submit through our Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "User keeps ownership."
+  },
+  {
+   "id": 30,
+   "document": "github_privacy",
+   "text": "Even so, GitHub remains dedicated to preserving your privacy rights.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "General statement."
+  },
+  {
+   "id": 31,
+   "document": "netflix_terms",
+   "text": "If any provision or provisions of these Terms of Use shall be held to be invalid, illegal, or unenforceable, the validity, legality and enforceability of the remaining provisions shall remain in full force and effect.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Standard severability boilerplate."
+  },
+  {
+   "id": 32,
+   "document": "discord_terms",
+   "text": "They apply to your use of our services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Scope boilerplate."
+  },
+  {
+   "id": 33,
+   "document": "wikimedia_privacy",
+   "text": "This policy is approved by the Wikimedia Foundation Board of Trustees.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Document history."
+  },
+  {
+   "id": 34,
+   "document": "duckduckgo_privacy",
+   "text": "We will indicate the date it was last modified below with an update message on top.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Change notice mechanics."
+  },
+  {
+   "id": 35,
+   "document": "dropbox_terms",
+   "text": "Safeguard your password to the Services, and keep your account information current.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Ordinary account hygiene."
+  },
+  {
+   "id": 36,
+   "document": "github_privacy",
+   "text": "Persistent cookies stay until they expire or are deleted.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Explains cookie mechanics."
+  },
+  {
+   "id": 37,
+   "document": "paypal_terms",
+   "text": "If a holiday falls on a Saturday, PayPal observes the holiday on the prior Friday.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Business-day definition."
+  },
+  {
+   "id": 38,
+   "document": "automattic_privacy",
+   "text": "You can grab a copy of this Privacy Policy and other legal documents on GitHub.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Where to find documents."
+  },
+  {
+   "id": 39,
+   "document": "paypal_terms",
+   "text": "You may ask for copies of any documents we used in our investigation.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "A user right."
+  },
+  {
+   "id": 40,
+   "document": "zoom_terms",
+   "text": "Please read these terms of service (\"Terms of Service\") and the Zoom Services Description (collectively, this \"Agreement\") carefully.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Introductory boilerplate."
+  }
+ ]
+}
