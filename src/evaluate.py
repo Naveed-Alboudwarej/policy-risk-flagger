@@ -198,6 +198,11 @@ def render_report(result: dict) -> str:
         f"The operating threshold is {result['threshold']}. It was chosen on the development sets "
         "before the test set was scored and was not moved afterwards. The app's threshold control "
         "gives access to the other rows below.", "",
+        "## Changes after the test set was scored", "",
+        "Two narrow fixes were made afterwards: \"passed to\" is now read as data sharing, and a "
+        "provider paying filing fees is no longer read as a cost to the user. Both came from "
+        "hand-written examples, not from test errors, and left every figure in this report "
+        "unchanged at every threshold. The test set is still no longer strictly untouched.", "",
         "## Label audit", "",
         "The 150 former holdout sentences were re-checked before the latest tuning, without "
         "looking at predictions. No label was changed, so scores on that set were the same before "

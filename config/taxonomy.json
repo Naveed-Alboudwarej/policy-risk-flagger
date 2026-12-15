@@ -25,6 +25,9 @@
    "sends",
    "sent",
    "pass",
+   "passes",
+   "passed",
+   "passing",
    "exchange*"
   ],
   "DATA": [
@@ -243,6 +246,16 @@
    "regex": "\\b(aggregated or de-?identified|standard contractual clauses|(require|requires) [\\w ,]+ to (follow|agree))\\b"
   }
  ],
+ "exclusions": [
+  {
+   "category": "liability",
+   "regex": "\\b(we|the company)(\\s+(will|shall)(\\s+also)?|'ll)\\s+(pay|bear|cover|reimburse)\\b"
+  },
+  {
+   "category": "liability",
+   "regex": "\\b(?!(?:you|user|customer|subscriber|member|claimant|party)\\b)[\\w']+\\s+(will|shall)\\s+(pay|bear|cover|reimburse)\\b[\\w' ]{0,30}?\\b(filing|arbitration|administrative|arbitrator'?s?)\\s+(fees?|costs?)\\b"
+  }
+ ],
  "negation": {
   "factor": 0.25,
   "negators": [
@@ -263,7 +276,10 @@
     "rent",
     "disclos",
     "use",
-    "train"
+    "train",
+    "passed",
+    "passing",
+    "pass on"
    ],
    "data_retention": [
     "retain",

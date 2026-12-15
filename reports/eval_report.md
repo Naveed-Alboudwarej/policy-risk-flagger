@@ -30,6 +30,10 @@ Leaving out sentences marked ambiguous: recall 0.70, precision 0.65 (361 sentenc
 
 The operating threshold is 2.0. It was chosen on the development sets before the test set was scored and was not moved afterwards. The app's threshold control gives access to the other rows below.
 
+## Changes after the test set was scored
+
+Two narrow fixes were made afterwards: "passed to" is now read as data sharing, and a provider paying filing fees is no longer read as a cost to the user. Both came from hand-written examples, not from test errors, and left every figure in this report unchanged at every threshold. The test set is still no longer strictly untouched.
+
 ## Label audit
 
 The 150 former holdout sentences were re-checked before the latest tuning, without looking at predictions. No label was changed, so scores on that set were the same before and after the audit. Ambiguous items and sentence fragments are flagged in `data/holdout_sentences.json`; ambiguous test sentences are flagged in `data/test_sentences.json`.

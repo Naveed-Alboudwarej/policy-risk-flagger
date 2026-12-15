@@ -127,7 +127,8 @@ SEEDS: dict[str, dict] = {
 LEXICONS = {
     "SHARE": ["share", "shares", "shared", "sharing", "disclose*", "disclosing", "disclosure*",
               "sell", "sells", "sold", "selling", "sale", "rent", "transfer*", "provide",
-              "provides", "provided", "give", "send", "sends", "sent", "pass", "exchange*"],
+              "provides", "provided", "give", "send", "sends", "sent", "pass", "passes",
+              "passed", "passing", "exchange*"],
     "DATA": ["information", "data", "email address*", "content", "details", "activity"],
     "RECIPIENT": ["third part*", "partners", "advertis*", "affiliate*", "vendor*", "contractor*",
                   "subsidiar*", "service provider*", "processors", "companies", "organi?ations",
@@ -229,9 +230,20 @@ SUPPRESSORS = [
      r"(require|requires) [\w ,]+ to (follow|agree))\b"),
 ]
 
+# A match containing this wording is dropped: the cost falls on the provider.
+# (category, regular expression)
+EXCLUSIONS = [
+    ("liability", r"\b(we|the company)(\s+(will|shall)(\s+also)?|'ll)\s+(pay|bear|cover|reimburse)\b"),
+    # A named company absorbing dispute fees, e.g. "Acme will pay the filing fees".
+    ("liability", r"\b(?!(?:you|user|customer|subscriber|member|claimant|party)\b)[\w']+\s+"
+     r"(will|shall)\s+(pay|bear|cover|reimburse)\b[\w' ]{0,30}?"
+     r"\b(filing|arbitration|administrative|arbitrator'?s?)\s+(fees?|costs?)\b"),
+]
+
 NEGATORS = ["do not", "don't", "does not", "doesn't", "will not", "won't", "never", "not"]
 # Only these categories are reassuring when negated; "will not be liable" is not.
-NEGATABLE = {"data_sharing": ["sell", "share", "rent", "disclos", "use", "train"],
+NEGATABLE = {"data_sharing": ["sell", "share", "rent", "disclos", "use", "train", "passed",
+                              "passing", "pass on"],
              "data_retention": ["retain", "keep", "store", "save"]}
 
 
@@ -296,6 +308,7 @@ def build_taxonomy(counts: dict[int, Counter]) -> dict:
     return {"threshold": THRESHOLD, "gap_words": GAP_WORDS, "lexicons": LEXICONS,
             "suppressors": [{"category": c, "factor": f, "max_weight": w, "regex": r}
                             for c, f, w, r in SUPPRESSORS],
+            "exclusions": [{"category": c, "regex": r} for c, r in EXCLUSIONS],
             "negation": {"factor": NEGATION_FACTOR, "negators": NEGATORS,
                          "unless": r"\b(but|however)\b", "verbs_by_category": NEGATABLE},
             "categories": categories}

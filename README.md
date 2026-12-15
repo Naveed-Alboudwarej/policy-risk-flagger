@@ -83,7 +83,7 @@ Overlapping matches count once and weak hints add at most 1.5. A sentence is fla
 ## Limitations
 
 - Pattern matching does not understand meaning. It misses new wording and flags sentences that only mention a topic.
-- Known gaps: data that third parties send to the company for advertising, retention worded as "only as long as we need it", and a provider offering to pay arbitration fees being read as a cost to you.
+- Known gaps: data that third parties send to the company for advertising, and retention worded as "only as long as we need it". A company offering to pay your costs is recognised only when it says "we" or "the company", or when the costs are filing or arbitration fees.
 - Sentences are judged one at a time, so clauses spread over several sentences or a list can be missed.
 - English only, and aimed at US-style consumer terms.
 - The evaluation is small in some categories and unreviewed (see above).

@@ -40,9 +40,15 @@ Choices made during an unattended build.
 | v3 | Hyphenation and quoted negation fixed; bare "arbitration" made a weak hint | development 0.95 / 0.91; holdout 0.55 / 0.65 |
 | v4 | Frames and suppressors, tuned on the former holdout and both other sets | development sets 0.90 to 1.00 recall; **unseen test 0.58 / 0.64** |
 
-- No rule was changed after the test set was scored.
+- No rule was changed between freezing v4 and scoring the test set. Two narrow fixes followed (below).
 - The gap between development (0.97 pooled recall) and test (0.58) shows that hand-written patterns fit the wording they were written around. More rules of this kind are unlikely to reach 80% on new documents.
 - To go further: have a person check the labels, then try a trained text classifier on a few thousand labelled sentences, using these rules as one input. Any change needs a new untouched test set.
+
+## Two fixes after the test was scored
+- **"passed to":** `passed`, `passes` and `passing` were added to the share verbs, and matching forms to the negation verbs so "never passed to third parties" stays unflagged.
+- **Provider paying fees:** "we will pay the filing fees" was flagged as a cost to the user. A new taxonomy key, `exclusions`, drops a liability match when "we" or "the company" is paying, or when another non-user subject pays filing, arbitration or administrative fees. Other matches in the sentence still count. A named company paying some other kind of cost is still flagged.
+- **Effect:** every figure on all four labelled sets is unchanged at every threshold, so the headline stays 0.58 recall and 0.64 precision. Both gaps came from hand-written test sentences, not test-set errors, but the test set is no longer strictly untouched.
+- **Threshold:** stays at 2.0. Moving to 1.5 would trade precision (0.64 to 0.54 on the test set) for recall (0.58 to 0.65).
 
 ## What the test errors look like
 - **Missed data sharing (the weakest):** information flowing in from advertisers and partners, disclosure to other users or administrators, "we would let an advertiser know", and public profile visibility.
@@ -53,3 +59,4 @@ Choices made during an unattended build.
 ## Attribution and wording
 - Commit history was rewritten once to remove trailer lines from earlier commit messages. File contents and authorship did not change; commit hashes did.
 - All labelled sets are 40 to 400 sentences, unreviewed by a human or a lawyer.
+- The local backup of the pre-rewrite history (`policy-risk-flagger-backup-before-rewrite.bundle`, kept beside the project folder) was deleted once the rewritten history had been pushed and verified.

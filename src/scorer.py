@@ -9,6 +9,8 @@ A taxonomy may also define:
   suppressors  wording (procedure, exemptions, reassurances) that scales a
                category's score down unless a stronger phrase than the
                suppressor's max_weight matched
+  exclusions   wording that shows a match does not apply (the provider paying
+               a cost); such a match is dropped and other matches still count
 Older taxonomy files without these keys score exactly as they used to.
 """
 from __future__ import annotations
@@ -78,11 +80,16 @@ class Scorer:
         self.contrast = re.compile(contrast, re.I) if contrast else None
         self.suppressors = [(s["category"], re.compile(s["regex"], re.I), s["factor"],
                              s["max_weight"]) for s in taxonomy.get("suppressors", [])]
+        self.exclusions: dict[str, list[re.Pattern]] = {}
+        for rule in taxonomy.get("exclusions", []):
+            self.exclusions.setdefault(rule["category"], []).append(re.compile(rule["regex"], re.I))
 
     def _score_category(self, name: str, text: str):
         matches = []
         for regex, pattern, weight in self.patterns[name]:
             for found in regex.finditer(text):
+                if any(rule.search(found.group()) for rule in self.exclusions.get(name, [])):
+                    continue
                 matches.append((found.start(), found.end(), pattern, weight))
         matches.sort(key=lambda m: (-m[3], -(m[1] - m[0]), m[0]))
         chosen, seen_patterns = [], set()

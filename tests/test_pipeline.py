@@ -72,17 +72,35 @@ def test_suppressors_discount_favourable_wording(scorer, sentence):
     assert not scorer.score(sentence).is_risky
 
 
-# Gaps found after the test set was scored. Fixing them changes the rules, so it
-# needs a new untouched test; strict xfail makes sure the fix is not silent.
-@pytest.mark.xfail(strict=True, reason='"passed" is not in the share verbs')
-def test_known_gap_passed_to(scorer):
-    sentence = "Your contact details are sometimes passed to our marketing affiliates."
-    assert scorer.score(sentence).is_risky
+@pytest.mark.parametrize("sentence", [
+    "Your contact details are sometimes passed to our marketing affiliates.",
+    "Your information may be passed to third parties.",
+    "The company passes your data to its advertising partners.",
+])
+def test_passed_to_is_data_sharing(scorer, sentence):
+    assert "data_sharing" in scorer.score(sentence).categories
 
 
-@pytest.mark.xfail(strict=True, reason="the provider paying fees reads as the user paying")
-def test_known_gap_provider_pays_fees(scorer):
-    assert not scorer.score("If you start an arbitration, we will pay the filing fees.").is_risky
+def test_never_passed_on_is_a_reassurance(scorer):
+    assert not scorer.score("Your data is never passed to third parties.").is_risky
+
+
+@pytest.mark.parametrize("sentence", [
+    "If you start an arbitration, we will pay the filing fees.",
+    "If you bring a claim, we'll pay the filing fees.",
+    "If you start an arbitration, Acme will pay the filing fees.",
+])
+def test_provider_paying_fees_is_not_a_user_cost(scorer, sentence):
+    assert "liability" not in scorer.score(sentence).categories
+
+
+@pytest.mark.parametrize("sentence", [
+    "You will pay the filing fees and our legal costs.",
+    "We will pay the filing fees, but you must reimburse our losses and expenses.",
+    "You agree that we will not be liable for any costs.",
+])
+def test_user_costs_are_still_flagged(scorer, sentence):
+    assert "liability" in scorer.score(sentence).categories
 
 
 def test_contrast_cancels_a_reassurance(scorer):
