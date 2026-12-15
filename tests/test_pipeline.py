@@ -5,8 +5,11 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from src.clean import process, split_sentences
-from src.paths import (DEV_FILE, EVAL_FILE, HOLDOUT_FILE, PROCESSED_DIR, ROOT, TAXONOMY_FILE)
+from src.evaluate import load_items, metrics, predict
+from src.paths import (DEV_FILE, EVAL_FILE, HOLDOUT_FILE, PROCESSED_DIR, ROOT, SOURCES_FILE,
+                       TAXONOMY_FILE, TAXONOMY_V1_FILE, TAXONOMY_V3_FILE, TEST_FILE)
 from src.scorer import Scorer
+from src.taxonomy import load_corpus
 
 CATEGORIES = {"data_sharing", "arbitration", "auto_renewal", "liability", "data_retention"}
 
@@ -26,9 +29,67 @@ def test_artifacts_are_populated():
 
 
 def test_labelled_sets_do_not_overlap():
-    texts = [{i["text"] for i in json.loads(p.read_text(encoding="utf-8"))["sentences"]}
-             for p in (HOLDOUT_FILE, DEV_FILE, EVAL_FILE)]
+    texts = [{i["text"] for i in load_items(p)}
+             for p in (TEST_FILE, HOLDOUT_FILE, DEV_FILE, EVAL_FILE)]
     assert len(set().union(*texts)) == sum(map(len, texts))
+
+
+def test_test_documents_are_not_mined_or_reused():
+    documents = json.loads(SOURCES_FILE.read_text(encoding="utf-8"))["documents"]
+    held_out = {d["id"] for d in documents if d.get("role") == "test"}
+    items = load_items(TEST_FILE)
+    assert {i["document"] for i in items} <= held_out
+    assert not {i["text"] for i in items} & set(load_corpus())
+
+
+@pytest.mark.parametrize("path, recall, precision", [
+    (TAXONOMY_V1_FILE, 0.65, 0.351),
+    (TAXONOMY_V3_FILE, 0.55, 0.647),
+])
+def test_earlier_rules_reproduce_their_scores(path, recall, precision):
+    result = metrics(predict(Scorer(path=path), load_items(HOLDOUT_FILE)))
+    assert (result["recall"], result["precision"]) == (recall, precision)
+
+
+# Wording with no fixed phrase behind it, so only the concept frames can catch it.
+@pytest.mark.parametrize("sentence, category", [
+    ("Your contact details are sometimes sent to our marketing affiliates.", "data_sharing"),
+    ("Any disagreement shall be settled by confidential arbitration.", "arbitration"),
+    ("We will bill your card every month.", "auto_renewal"),
+    ("The company is not in any way accountable for what happens next.", "liability"),
+    ("We may hold on to these records and keep them for as long as we like.", "data_retention"),
+])
+def test_frames_catch_paraphrases(scorer, sentence, category):
+    assert category in scorer.score(sentence).categories
+
+
+@pytest.mark.parametrize("sentence", [
+    "These limitations of liability do not apply to residents of Ruritania.",
+    "If you start an arbitration, we will pay the administrator directly.",
+    "You can cancel before the trial ends and you will not be charged.",
+])
+def test_suppressors_discount_favourable_wording(scorer, sentence):
+    assert not scorer.score(sentence).is_risky
+
+
+# Gaps found after the test set was scored. Fixing them changes the rules, so it
+# needs a new untouched test; strict xfail makes sure the fix is not silent.
+@pytest.mark.xfail(strict=True, reason='"passed" is not in the share verbs')
+def test_known_gap_passed_to(scorer):
+    sentence = "Your contact details are sometimes passed to our marketing affiliates."
+    assert scorer.score(sentence).is_risky
+
+
+@pytest.mark.xfail(strict=True, reason="the provider paying fees reads as the user paying")
+def test_known_gap_provider_pays_fees(scorer):
+    assert not scorer.score("If you start an arbitration, we will pay the filing fees.").is_risky
+
+
+def test_contrast_cancels_a_reassurance(scorer):
+    reassurance = "We do not sell your personal information."
+    contrast = "We do not sell your data, but we share it with advertising partners."
+    assert not scorer.score(reassurance).is_risky
+    assert scorer.score(contrast).is_risky
 
 
 def test_cleaning_removes_boilerplate_and_keeps_abbreviations():

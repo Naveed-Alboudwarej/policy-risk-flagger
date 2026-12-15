@@ -124,16 +124,20 @@ def show_benchmark() -> None:
         st.warning("No evaluation report yet. Run `python -m src.evaluate`.")
         return
     data = json.loads(metrics_file.read_text(encoding="utf-8"))
-    holdout = data["current"]["holdout"]
-    st.markdown("**Unseen random sentences (holdout), at the default threshold**")
+    test, previous = data["current"]["test"], data["v3"]["test"]["overall"]
+    st.markdown("**400 random sentences from unseen documents, at the default threshold**")
     for column, (name, key) in zip(st.columns(3), (("Recall", "recall"),
                                                    ("Precision", "precision"), ("F1", "f1"))):
-        column.metric(name, f"{holdout['overall'][key]:.2f}")
-    st.caption("Small, AI-labelled sample. Expect the tool to miss a substantial share of risky "
-               "clauses.")
-    st.markdown("**Holdout results by threshold**")
+        column.metric(name, f"{test['overall'][key]:.2f}",
+                      delta=f"{test['overall'][key] - previous[key]:+.2f} vs previous rules")
+    st.caption("Labels were not assigned or reviewed by a human or a lawyer. Expect the tool to "
+               "miss a substantial share of risky clauses.")
+    st.markdown("**Recall by category**")
+    st.dataframe([{"Category": c["label"], "Flagged": c["flagged"], "Risky sentences": c["n"]}
+                  for c in test["by_category"].values()], hide_index=True, width="stretch")
+    st.markdown("**Results by threshold**")
     st.dataframe([{"Threshold": s["threshold"], "Recall": s["recall"], "Precision": s["precision"],
-                   "F1": s["f1"]} for s in holdout["sweep"]], hide_index=True, width="stretch")
+                   "F1": s["f1"]} for s in test["sweep"]], hide_index=True, width="stretch")
     with st.expander("Full evaluation report"):
         st.markdown(report_file.read_text(encoding="utf-8").replace("$", "\\$"))
 

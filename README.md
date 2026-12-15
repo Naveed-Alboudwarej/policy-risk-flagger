@@ -29,23 +29,27 @@ The repository includes the collected documents and built artifacts, so the app 
 - **Red flags:** the top 5–7 sentences with category badges and the phrases that triggered them. Fewer appear if fewer sentences are flagged.
 - **Full text:** flagged sentences highlighted, with a category filter.
 - **Score breakdown:** flagged sentences and total score per category.
-- **Benchmark:** recall and precision from the evaluation.
+- **Benchmark:** recall, precision and per-category recall on the unseen test set.
 - **Flag threshold:** lower it to catch more, at the cost of more false alarms.
 
 ## Results
 
-On 150 random sentences that no rule was tuned on:
+On 400 random sentences from six documents (Pinterest, Snap, Atlassian, Steam, WhatsApp) that were downloaded only after the rules were frozen. 60 of the sentences are risky.
 
-| Threshold | Recall | Precision |
+| Threshold | Previous rules (v3): recall / precision | Current rules (v4): recall / precision |
 |---|---|---|
-| 1.0 | 0.90 | 0.24 |
-| 1.5 | 0.70 | 0.36 |
-| **2.0 (default)** | **0.55** | **0.65** |
-| 2.5 | 0.35 | 0.58 |
+| 1.0 | 0.73 / 0.35 | 0.78 / 0.36 |
+| 1.5 | 0.53 / 0.58 | 0.65 / 0.54 |
+| **2.0 (default)** | 0.45 / 0.77 | **0.58 / 0.64** |
+| 2.5 | 0.35 / 0.84 | 0.45 / 0.77 |
 
-**At the default setting the tool misses almost half of the risky sentences.** Lower the threshold if missing a clause matters more to you than reading extra ones.
+**The goal of 80% recall was not reached.** At the default setting the tool misses about four in ten risky sentences, and about a third of what it flags is not risky. The 95% interval for recall is roughly 0.46 to 0.70.
 
-Scores on the sets used for tuning are much higher (recall 0.95 and 1.00) and should not be read as real-world performance. The first, untuned taxonomy scored 0.65 recall and 0.35 precision on the same holdout, and 0.40 and 0.80 on the 40-sentence benchmark. Full tables and every error are in [reports/eval_report.md](reports/eval_report.md).
+Recall by category at 2.0: arbitration 6 of 8, liability 14 of 19, auto-renewal 3 of 4, data sharing 8 of 19, data retention 4 of 10. Data sharing and retention are the weakest.
+
+On the sets used for tuning, the same rules score 0.90 to 1.00 recall. Those figures show fit, not real-world performance. Full tables and every error are in [reports/eval_report.md](reports/eval_report.md).
+
+Labels were not assigned or reviewed by a human or a lawyer, and were produced by the same process that wrote the rules.
 
 ## Pipeline
 
@@ -63,20 +67,26 @@ python -m pytest -q               # tests (no network needed)
 | Score | `src/scorer.py` | used by the app and evaluation |
 | Evaluate | `src/evaluate.py` | `reports/eval_report.md`, `reports/eval_metrics.json` |
 
-To change the rules, edit `SEEDS` in `src/taxonomy.py` (the JSON is regenerated), then rerun the pipeline. To add a document, add it to `config/sources.json`.
+To change the rules, edit `SEEDS`, `LEXICONS`, `FRAMES` or `SUPPRESSORS` in `src/taxonomy.py` (the JSON is regenerated), then rerun the pipeline. To add a document, add it to `config/sources.json`.
 
 ## How scoring works
 
-Each category lists phrases with weights: 3 for high-signal wording, 2 for clear signals, 1 for weak hints. `...` allows a few words in between and `*` matches word endings. Overlapping matches count once, weak hints add at most 1.5, and reassurances such as "we do not sell" are down-weighted. A sentence is flagged when any category reaches the threshold.
+Each category lists patterns with weights: 3 for high-signal wording, 2 for clear signals, 1 for weak hints.
 
-The corpus n-grams are added to the taxonomy with weight 1 only. Most of the signal comes from hand-written patterns.
+- **Phrases** such as "binding arbitration". `...` allows a few words in between and `*` matches word endings.
+- **Concept frames** combine named word lists, for example `<SHARE> ... <DATA> ... <RECIPIENT>`.
+- **Suppressors** lower the score for arbitration mechanics, exemptions, definitions and wording that helps the user. Each has a limit on how strong a match it can override.
+- **Negation** discounts reassurances such as "we do not sell", unless the sentence continues with "but" or "however".
+
+Overlapping matches count once and weak hints add at most 1.5. A sentence is flagged when any category reaches the threshold.
 
 ## Limitations
 
-- Phrase matching does not understand meaning. It misses paraphrases and flags sentences that only mention a topic, including exemptions such as "these disclaimers do not apply to you".
+- Pattern matching does not understand meaning. It misses new wording and flags sentences that only mention a topic.
+- Known gaps: data that third parties send to the company for advertising, retention worded as "only as long as we need it", and a provider offering to pay arbitration fees being read as a cost to you.
 - Sentences are judged one at a time, so clauses spread over several sentences or a list can be missed.
 - English only, and aimed at US-style consumer terms.
-- The evaluation labels were written by the same AI assistant that wrote the rules. No human or lawyer has checked them.
+- The evaluation is small in some categories and unreviewed (see above).
 - Saved policies are snapshots and will go out of date.
 - Policy text belongs to the respective companies. Check their terms before making this repository public or redistributing the data.
 
