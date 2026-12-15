@@ -1,0 +1,729 @@
+{
+ "sentences": 4298,
+ "unigrams": [
+  {
+   "ngram": "information",
+   "count": 941
+  },
+  {
+   "ngram": "services",
+   "count": 920
+  },
+  {
+   "ngram": "account",
+   "count": 883
+  },
+  {
+   "ngram": "paypal",
+   "count": 754
+  },
+  {
+   "ngram": "use",
+   "count": 744
+  },
+  {
+   "ngram": "terms",
+   "count": 532
+  },
+  {
+   "ngram": "arbitration",
+   "count": 492
+  },
+  {
+   "ngram": "agreement",
+   "count": 450
+  },
+  {
+   "ngram": "service",
+   "count": 431
+  },
+  {
+   "ngram": "payment",
+   "count": 416
+  },
+  {
+   "ngram": "content",
+   "count": 374
+  },
+  {
+   "ngram": "personal",
+   "count": 353
+  },
+  {
+   "ngram": "applicable",
+   "count": 353
+  },
+  {
+   "ngram": "data",
+   "count": 353
+  },
+  {
+   "ngram": "provide",
+   "count": 295
+  },
+  {
+   "ngram": "agree",
+   "count": 285
+  },
+  {
+   "ngram": "access",
+   "count": 276
+  },
+  {
+   "ngram": "law",
+   "count": 269
+  },
+  {
+   "ngram": "dispute",
+   "count": 249
+  },
+  {
+   "ngram": "zoom",
+   "count": 248
+  },
+  {
+   "ngram": "subscription",
+   "count": 244
+  },
+  {
+   "ngram": "time",
+   "count": 244
+  },
+  {
+   "ngram": "privacy",
+   "count": 242
+  },
+  {
+   "ngram": "about",
+   "count": 242
+  },
+  {
+   "ngram": "through",
+   "count": 230
+  },
+  {
+   "ngram": "spotify",
+   "count": 230
+  },
+  {
+   "ngram": "business",
+   "count": 229
+  },
+  {
+   "ngram": "users",
+   "count": 228
+  },
+  {
+   "ngram": "section",
+   "count": 228
+  },
+  {
+   "ngram": "rights",
+   "count": 227
+  },
+  {
+   "ngram": "user",
+   "count": 209
+  },
+  {
+   "ngram": "parties",
+   "count": 209
+  },
+  {
+   "ngram": "github",
+   "count": 198
+  },
+  {
+   "ngram": "using",
+   "count": 195
+  },
+  {
+   "ngram": "third",
+   "count": 194
+  },
+  {
+   "ngram": "notice",
+   "count": 194
+  },
+  {
+   "ngram": "software",
+   "count": 193
+  },
+  {
+   "ngram": "policy",
+   "count": 188
+  },
+  {
+   "ngram": "right",
+   "count": 188
+  },
+  {
+   "ngram": "party",
+   "count": 185
+  },
+  {
+   "ngram": "netflix",
+   "count": 179
+  },
+  {
+   "ngram": "third-party",
+   "count": 178
+  },
+  {
+   "ngram": "email",
+   "count": 175
+  },
+  {
+   "ngram": "make",
+   "count": 174
+  },
+  {
+   "ngram": "provided",
+   "count": 166
+  },
+  {
+   "ngram": "balance",
+   "count": 165
+  },
+  {
+   "ngram": "address",
+   "count": 164
+  },
+  {
+   "ngram": "only",
+   "count": 163
+  },
+  {
+   "ngram": "fees",
+   "count": 161
+  },
+  {
+   "ngram": "court",
+   "count": 161
+  },
+  {
+   "ngram": "otherwise",
+   "count": 157
+  },
+  {
+   "ngram": "method",
+   "count": 157
+  },
+  {
+   "ngram": "available",
+   "count": 156
+  },
+  {
+   "ngram": "transaction",
+   "count": 156
+  },
+  {
+   "ngram": "claims",
+   "count": 156
+  },
+  {
+   "ngram": "please",
+   "count": 153
+  },
+  {
+   "ngram": "example",
+   "count": 151
+  },
+  {
+   "ngram": "legal",
+   "count": 150
+  },
+  {
+   "ngram": "without",
+   "count": 148
+  },
+  {
+   "ngram": "s",
+   "count": 146
+  }
+ ],
+ "bigrams": [
+  {
+   "ngram": "paypal account",
+   "count": 186
+  },
+  {
+   "ngram": "payment method",
+   "count": 147
+  },
+  {
+   "ngram": "personal information",
+   "count": 143
+  },
+  {
+   "ngram": "applicable law",
+   "count": 132
+  },
+  {
+   "ngram": "privacy policy",
+   "count": 104
+  },
+  {
+   "ngram": "personal data",
+   "count": 103
+  },
+  {
+   "ngram": "third parties",
+   "count": 97
+  },
+  {
+   "ngram": "information about",
+   "count": 95
+  },
+  {
+   "ngram": "arbitration agreement",
+   "count": 94
+  },
+  {
+   "ngram": "business account",
+   "count": 91
+  },
+  {
+   "ngram": "third party",
+   "count": 88
+  },
+  {
+   "ngram": "spotify service",
+   "count": 86
+  },
+  {
+   "ngram": "wikimedia sites",
+   "count": 84
+  },
+  {
+   "ngram": "u s",
+   "count": 79
+  },
+  {
+   "ngram": "email address",
+   "count": 76
+  },
+  {
+   "ngram": "balance account",
+   "count": 71
+  },
+  {
+   "ngram": "paypal services",
+   "count": 67
+  },
+  {
+   "ngram": "set forth",
+   "count": 65
+  },
+  {
+   "ngram": "user agreement",
+   "count": 60
+  },
+  {
+   "ngram": "united states",
+   "count": 46
+  },
+  {
+   "ngram": "sole discretion",
+   "count": 43
+  },
+  {
+   "ngram": "bank account",
+   "count": 41
+  },
+  {
+   "ngram": "dispute resolution",
+   "count": 41
+  },
+  {
+   "ngram": "personal account",
+   "count": 40
+  },
+  {
+   "ngram": "service providers",
+   "count": 39
+  },
+  {
+   "ngram": "extent permitted",
+   "count": 39
+  },
+  {
+   "ngram": "debit card",
+   "count": 38
+  },
+  {
+   "ngram": "intellectual property",
+   "count": 38
+  },
+  {
+   "ngram": "send money",
+   "count": 38
+  },
+  {
+   "ngram": "credit card",
+   "count": 37
+  },
+  {
+   "ngram": "currency conversion",
+   "count": 36
+  },
+  {
+   "ngram": "third-party services",
+   "count": 33
+  },
+  {
+   "ngram": "wordpress com",
+   "count": 31
+  },
+  {
+   "ngram": "e g",
+   "count": 31
+  },
+  {
+   "ngram": "data protection",
+   "count": 31
+  },
+  {
+   "ngram": "payment methods",
+   "count": 31
+  },
+  {
+   "ngram": "contact information",
+   "count": 30
+  },
+  {
+   "ngram": "netflix service",
+   "count": 30
+  },
+  {
+   "ngram": "end users",
+   "count": 29
+  },
+  {
+   "ngram": "order form",
+   "count": 28
+  },
+  {
+   "ngram": "arbitration provider",
+   "count": 27
+  },
+  {
+   "ngram": "section below",
+   "count": 26
+  },
+  {
+   "ngram": "card issuer",
+   "count": 26
+  },
+  {
+   "ngram": "customer content",
+   "count": 26
+  },
+  {
+   "ngram": "days after",
+   "count": 25
+  },
+  {
+   "ngram": "injunctive relief",
+   "count": 25
+  },
+  {
+   "ngram": "additional terms",
+   "count": 24
+  },
+  {
+   "ngram": "parties agree",
+   "count": 24
+  },
+  {
+   "ngram": "competent jurisdiction",
+   "count": 24
+  },
+  {
+   "ngram": "authorized users",
+   "count": 24
+  },
+  {
+   "ngram": "additional information",
+   "count": 23
+  },
+  {
+   "ngram": "ip address",
+   "count": 23
+  },
+  {
+   "ngram": "mass filing",
+   "count": 23
+  },
+  {
+   "ngram": "confidential information",
+   "count": 23
+  },
+  {
+   "ngram": "customer data",
+   "count": 23
+  },
+  {
+   "ngram": "made available",
+   "count": 22
+  },
+  {
+   "ngram": "user content",
+   "count": 22
+  },
+  {
+   "ngram": "small claims",
+   "count": 21
+  },
+  {
+   "ngram": "please see",
+   "count": 20
+  },
+  {
+   "ngram": "good faith",
+   "count": 20
+  }
+ ],
+ "trigrams": [
+  {
+   "ngram": "terms of service",
+   "count": 65
+  },
+  {
+   "ngram": "services or software",
+   "count": 53
+  },
+  {
+   "ngram": "terms and conditions",
+   "count": 52
+  },
+  {
+   "ngram": "agreement to arbitrate",
+   "count": 43
+  },
+  {
+   "ngram": "terms of sale",
+   "count": 37
+  },
+  {
+   "ngram": "permitted by applicable",
+   "count": 34
+  },
+  {
+   "ngram": "use the services",
+   "count": 32
+  },
+  {
+   "ngram": "notice of dispute",
+   "count": 31
+  },
+  {
+   "ngram": "services and software",
+   "count": 30
+  },
+  {
+   "ngram": "use our services",
+   "count": 26
+  },
+  {
+   "ngram": "information we collect",
+   "count": 26
+  },
+  {
+   "ngram": "reserve the right",
+   "count": 26
+  },
+  {
+   "ngram": "time to time",
+   "count": 26
+  },
+  {
+   "ngram": "terms of use",
+   "count": 25
+  },
+  {
+   "ngram": "court of competent",
+   "count": 24
+  },
+  {
+   "ngram": "cancel your subscription",
+   "count": 24
+  },
+  {
+   "ngram": "products and services",
+   "count": 22
+  },
+  {
+   "ngram": "learn more about",
+   "count": 21
+  },
+  {
+   "ngram": "products or services",
+   "count": 21
+  },
+  {
+   "ngram": "small claims court",
+   "count": 20
+  },
+  {
+   "ngram": "goods or services",
+   "count": 20
+  },
+  {
+   "ngram": "goods and services",
+   "count": 19
+  },
+  {
+   "ngram": "information you provide",
+   "count": 17
+  },
+  {
+   "ngram": "required by applicable",
+   "count": 17
+  },
+  {
+   "ngram": "reserves the right",
+   "count": 17
+  },
+  {
+   "ngram": "using our services",
+   "count": 16
+  },
+  {
+   "ngram": "email address associated",
+   "count": 16
+  },
+  {
+   "ngram": "fullest extent permitted",
+   "count": 16
+  },
+  {
+   "ngram": "dispute resolution process",
+   "count": 16
+  },
+  {
+   "ngram": "preferred payment method",
+   "count": 16
+  },
+  {
+   "ngram": "intellectual property rights",
+   "count": 15
+  },
+  {
+   "ngram": "demand for arbitration",
+   "count": 15
+  },
+  {
+   "ngram": "required by law",
+   "count": 14
+  },
+  {
+   "ngram": "initial subscription term",
+   "count": 14
+  },
+  {
+   "ngram": "transaction exchange rate",
+   "count": 14
+  },
+  {
+   "ngram": "product or service",
+   "count": 13
+  },
+  {
+   "ngram": "suspend or terminate",
+   "count": 13
+  },
+  {
+   "ngram": "informal dispute resolution",
+   "count": 13
+  },
+  {
+   "ngram": "u s dollars",
+   "count": 13
+  },
+  {
+   "ngram": "currency conversion spread",
+   "count": 13
+  },
+  {
+   "ngram": "used to provide",
+   "count": 13
+  },
+  {
+   "ngram": "taxes and fees",
+   "count": 13
+  },
+  {
+   "ngram": "required to provide",
+   "count": 12
+  },
+  {
+   "ngram": "class action waiver",
+   "count": 12
+  },
+  {
+   "ngram": "backup payment method",
+   "count": 12
+  },
+  {
+   "ngram": "share your information",
+   "count": 11
+  },
+  {
+   "ngram": "private attorney general",
+   "count": 11
+  },
+  {
+   "ngram": "rules and procedures",
+   "count": 11
+  },
+  {
+   "ngram": "except as provided",
+   "count": 11
+  },
+  {
+   "ngram": "u s department",
+   "count": 11
+  },
+  {
+   "ngram": "prohibited by applicable",
+   "count": 11
+  },
+  {
+   "ngram": "required identifying information",
+   "count": 11
+  },
+  {
+   "ngram": "linked balance account",
+   "count": 11
+  },
+  {
+   "ngram": "paypal debit card",
+   "count": 11
+  },
+  {
+   "ngram": "paypal's seller protection",
+   "count": 11
+  },
+  {
+   "ngram": "seller protection program",
+   "count": 11
+  },
+  {
+   "ngram": "networks and servers",
+   "count": 11
+  },
+  {
+   "ngram": "paypal services operated",
+   "count": 11
+  },
+  {
+   "ngram": "collect information about",
+   "count": 10
+  },
+  {
+   "ngram": "accordance with applicable",
+   "count": 10
+  }
+ ]
+}

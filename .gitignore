@@ -1,0 +1,26 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches and build output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+.streamlit/secrets.toml
+
+# Logs, editors, OS
+*.log
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

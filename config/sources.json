@@ -1,0 +1,21 @@
+{
+  "documents": [
+    {"id": "dropbox_terms", "name": "Dropbox Terms of Service", "type": "terms", "urls": ["https://www.dropbox.com/terms", "https://www.dropbox.com/terms2023"]},
+    {"id": "discord_terms", "name": "Discord Terms of Service", "type": "terms", "urls": ["https://discord.com/terms", "https://discord.com/terms/terms-of-service-march-2024"]},
+    {"id": "spotify_terms", "name": "Spotify Terms of Use", "type": "terms", "urls": ["https://www.spotify.com/us/legal/end-user-agreement/", "https://www.spotify.com/legal/end-user-agreement/"]},
+    {"id": "netflix_terms", "name": "Netflix Terms of Use", "type": "terms", "urls": ["https://help.netflix.com/legal/termsofuse", "https://help.netflix.com/en/legal/termsofuse"]},
+    {"id": "hulu_terms", "name": "Hulu Subscriber Agreement", "type": "terms", "urls": ["https://www.hulu.com/subscriber_agreement", "https://www.hulu.com/terms"]},
+    {"id": "zoom_terms", "name": "Zoom Terms of Service", "type": "terms", "urls": ["https://www.zoom.com/en/trust/terms/", "https://explore.zoom.us/en/terms/"]},
+    {"id": "github_terms", "name": "GitHub Terms of Service", "type": "terms", "urls": ["https://docs.github.com/en/site-policy/github-terms/github-terms-of-service"]},
+    {"id": "github_privacy", "name": "GitHub Privacy Statement", "type": "privacy", "urls": ["https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement", "https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement"]},
+    {"id": "mozilla_privacy", "name": "Mozilla Privacy Policy", "type": "privacy", "urls": ["https://www.mozilla.org/en-US/privacy/websites/", "https://www.mozilla.org/en-US/privacy/firefox/"]},
+    {"id": "wikimedia_privacy", "name": "Wikimedia Privacy Policy", "type": "privacy", "urls": ["https://foundation.wikimedia.org/wiki/Policy:Privacy_policy"]},
+    {"id": "duckduckgo_privacy", "name": "DuckDuckGo Privacy Policy", "type": "privacy", "urls": ["https://duckduckgo.com/privacy"]},
+    {"id": "reddit_privacy", "name": "Reddit Privacy Policy", "type": "privacy", "urls": ["https://www.reddit.com/policies/privacy-policy", "https://redditinc.com/policies/privacy-policy"]},
+    {"id": "automattic_privacy", "name": "Automattic Privacy Policy", "type": "privacy", "urls": ["https://automattic.com/privacy/"]},
+    {"id": "signal_legal", "name": "Signal Terms & Privacy Policy", "type": "terms", "urls": ["https://signal.org/legal/"]},
+    {"id": "slack_privacy", "name": "Slack Privacy Policy", "type": "privacy", "urls": ["https://slack.com/trust/privacy/privacy-policy", "https://slack.com/privacy-policy"]},
+    {"id": "nytimes_terms", "name": "New York Times Terms of Sale", "type": "terms", "urls": ["https://help.nytimes.com/hc/en-us/articles/115014893968-Terms-of-Sale", "https://help.nytimes.com/115014893968-Terms-of-sale"]},
+    {"id": "paypal_terms", "name": "PayPal User Agreement", "type": "terms", "urls": ["https://www.paypal.com/us/legalhub/paypal/useragreement-full", "https://www.paypal.com/us/legalhub/useragreement-full"]}
+  ]
+}

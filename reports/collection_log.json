@@ -1,0 +1,129 @@
+{
+  "collected_at": "2026-12-14T23:59:22+00:00",
+  "available_documents": 15,
+  "results": [
+    {
+      "id": "dropbox_terms",
+      "status": "fetched",
+      "url": "https://www.dropbox.com/terms",
+      "characters": 25305,
+      "errors": []
+    },
+    {
+      "id": "discord_terms",
+      "status": "fetched",
+      "url": "https://discord.com/terms",
+      "characters": 60572,
+      "errors": []
+    },
+    {
+      "id": "spotify_terms",
+      "status": "fetched",
+      "url": "https://www.spotify.com/us/legal/end-user-agreement/",
+      "characters": 55021,
+      "errors": []
+    },
+    {
+      "id": "netflix_terms",
+      "status": "fetched",
+      "url": "https://help.netflix.com/legal/termsofuse",
+      "characters": 55934,
+      "errors": []
+    },
+    {
+      "id": "hulu_terms",
+      "status": "failed",
+      "url": null,
+      "errors": [
+        "https://www.hulu.com/subscriber_agreement: disallowed by robots.txt",
+        "https://www.hulu.com/terms: disallowed by robots.txt"
+      ]
+    },
+    {
+      "id": "zoom_terms",
+      "status": "fetched",
+      "url": "https://www.zoom.com/en/trust/terms/",
+      "characters": 88390,
+      "errors": []
+    },
+    {
+      "id": "github_terms",
+      "status": "fetched",
+      "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+      "characters": 45643,
+      "errors": []
+    },
+    {
+      "id": "github_privacy",
+      "status": "fetched",
+      "url": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
+      "characters": 40562,
+      "errors": []
+    },
+    {
+      "id": "mozilla_privacy",
+      "status": "fetched",
+      "url": "https://www.mozilla.org/en-US/privacy/websites/",
+      "characters": 9323,
+      "errors": []
+    },
+    {
+      "id": "wikimedia_privacy",
+      "status": "fetched",
+      "url": "https://foundation.wikimedia.org/wiki/Policy:Privacy_policy",
+      "characters": 51590,
+      "errors": []
+    },
+    {
+      "id": "duckduckgo_privacy",
+      "status": "fetched",
+      "url": "https://duckduckgo.com/privacy",
+      "characters": 12596,
+      "errors": []
+    },
+    {
+      "id": "reddit_privacy",
+      "status": "failed",
+      "url": null,
+      "errors": [
+        "https://www.reddit.com/policies/privacy-policy: disallowed by robots.txt",
+        "https://redditinc.com/policies/privacy-policy: only 0 characters of text (JavaScript shell or error page)"
+      ]
+    },
+    {
+      "id": "automattic_privacy",
+      "status": "fetched",
+      "url": "https://automattic.com/privacy/",
+      "characters": 51929,
+      "errors": []
+    },
+    {
+      "id": "signal_legal",
+      "status": "fetched",
+      "url": "https://signal.org/legal/",
+      "characters": 13153,
+      "errors": []
+    },
+    {
+      "id": "slack_privacy",
+      "status": "fetched",
+      "url": "https://slack.com/trust/privacy/privacy-policy",
+      "characters": 38961,
+      "errors": []
+    },
+    {
+      "id": "nytimes_terms",
+      "status": "fetched",
+      "url": "https://help.nytimes.com/hc/en-us/articles/115014893968-Terms-of-Sale",
+      "characters": 51951,
+      "errors": []
+    },
+    {
+      "id": "paypal_terms",
+      "status": "fetched",
+      "url": "https://www.paypal.com/us/legalhub/paypal/useragreement-full",
+      "characters": 172470,
+      "errors": []
+    }
+  ]
+}
