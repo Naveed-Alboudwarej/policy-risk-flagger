@@ -1,6 +1,248 @@
 {
  "threshold": 2.0,
- "gap_words": 6,
+ "gap_words": 8,
+ "lexicons": {
+  "SHARE": [
+   "share",
+   "shares",
+   "shared",
+   "sharing",
+   "disclose*",
+   "disclosing",
+   "disclosure*",
+   "sell",
+   "sells",
+   "sold",
+   "selling",
+   "sale",
+   "rent",
+   "transfer*",
+   "provide",
+   "provides",
+   "provided",
+   "give",
+   "send",
+   "sends",
+   "sent",
+   "pass",
+   "exchange*"
+  ],
+  "DATA": [
+   "information",
+   "data",
+   "email address*",
+   "content",
+   "details",
+   "activity"
+  ],
+  "RECIPIENT": [
+   "third part*",
+   "partners",
+   "advertis*",
+   "affiliate*",
+   "vendor*",
+   "contractor*",
+   "subsidiar*",
+   "service provider*",
+   "processors",
+   "companies",
+   "organi?ations",
+   "law enforcement",
+   "authorities",
+   "government*",
+   "other platforms",
+   "buyer",
+   "acquirer",
+   "successor"
+  ],
+  "RECEIVE": [
+   "collect",
+   "collects",
+   "access",
+   "accesses",
+   "receive",
+   "receives",
+   "obtain",
+   "obtains",
+   "use",
+   "uses",
+   "track",
+   "tracks"
+  ],
+  "PROVIDER": [
+   "we",
+   "company",
+   "licensors",
+   "suppliers",
+   "affiliates",
+   "distributors"
+  ],
+  "NOT": [
+   "not",
+   "no",
+   "never",
+   "cannot",
+   "can't",
+   "won't",
+   "don't",
+   "doesn't",
+   "aren't",
+   "isn't",
+   "neither",
+   "nor"
+  ],
+  "ANSWERABLE": [
+   "liable",
+   "responsible",
+   "liability",
+   "responsibility",
+   "accountable",
+   "obligation*",
+   "obligated"
+  ],
+  "PROMISE": [
+   "guarantee*",
+   "warrant*",
+   "promise*",
+   "ensure",
+   "represent",
+   "representation*",
+   "assurance*",
+   "endorse*",
+   "control",
+   "vouch"
+  ],
+  "HARM": [
+   "loss",
+   "losses",
+   "damage*",
+   "claim",
+   "claims",
+   "cost",
+   "costs",
+   "expenses",
+   "liabilities",
+   "fees",
+   "charges",
+   "risk*"
+  ],
+  "BEAR": [
+   "responsible for",
+   "liable for",
+   "bear",
+   "pay",
+   "reimburse",
+   "cover",
+   "compensate"
+  ],
+  "CHARGE": [
+   "charge",
+   "charged",
+   "charges",
+   "bill",
+   "billed",
+   "billing",
+   "debit",
+   "deduct"
+  ],
+  "PERIOD": [
+   "monthly",
+   "annual*",
+   "yearly",
+   "weekly",
+   "recurring",
+   "periodic*",
+   "each month",
+   "each year",
+   "every month",
+   "every year",
+   "billing period",
+   "billing cycle",
+   "subscription*",
+   "renewal*",
+   "automatic*"
+  ],
+  "MONEY_BACK": [
+   "refund*",
+   "credit*",
+   "reimbursement*"
+  ],
+  "KEEP": [
+   "keep",
+   "keeps",
+   "kept",
+   "retain*",
+   "store",
+   "stores",
+   "stored",
+   "preserve*",
+   "maintain*",
+   "hold"
+  ],
+  "LASTING": [
+   "as long as",
+   "indefinitely",
+   "after you",
+   "even after",
+   "even if",
+   "longer",
+   "period of time",
+   "forever",
+   "permanent*",
+   "until we",
+   "for up to"
+  ]
+ },
+ "suppressors": [
+  {
+   "category": "arbitration",
+   "factor": 0.4,
+   "max_weight": 2,
+   "regex": "\\b(serve[sd]? (the|a) demand|demand for arbitration|hearing|tolled|filing fees?|arbitration (rules|provider|fees?|award)|mediat\\w+|bellwether|JAMS|AAA)\\b"
+  },
+  {
+   "category": "arbitration",
+   "factor": 0.25,
+   "max_weight": 3,
+   "regex": "\\b(may participate in (a )?[\\w, -]*settlement|we will pay|will pay the [\\w' ]*fees?|waiver of certain [\\w ]*costs|does not prevent you)\\b"
+  },
+  {
+   "category": "arbitration",
+   "factor": 0.3,
+   "max_weight": 3,
+   "regex": "\\b(opt[- ]?out of (this |the )?(agreement|arbitration)|(attempt|try) to resolve [\\w ]*informally)\\b"
+  },
+  {
+   "category": "arbitration",
+   "factor": 0.4,
+   "max_weight": 2,
+   "regex": "^(please read|read this|\\W?[\\w ]+\\W? (means|has the meaning))"
+  },
+  {
+   "category": "liability",
+   "factor": 0.3,
+   "max_weight": 3,
+   "regex": "\\b((do|does|will|shall) not apply|may not apply to you|(do|does) not (limit|exclude|affect)|nothing in (these|this) [\\w ]+ (limits|excludes)|do not have to indemnify|we are responsible (to you|for))\\b"
+  },
+  {
+   "category": "auto_renewal",
+   "factor": 0.3,
+   "max_weight": 2,
+   "regex": "\\b(you (can|may) cancel|without (any )?(cost|charge)|free of charge|(will not|won't) (be )?charge|no (additional )?fee|we will refund|in advance of)\\b"
+  },
+  {
+   "category": "data_retention",
+   "factor": 0.3,
+   "max_weight": 2,
+   "regex": "\\b(shortest possible|you (can|may) delete|anonymous|on your (own )?device)\\b"
+  },
+  {
+   "category": "data_sharing",
+   "factor": 0.3,
+   "max_weight": 2,
+   "regex": "\\b(aggregated or de-?identified|standard contractual clauses|(require|requires) [\\w ,]+ to (follow|agree))\\b"
+  }
+ ],
  "negation": {
   "factor": 0.25,
   "negators": [
@@ -13,12 +255,15 @@
    "never",
    "not"
   ],
+  "unless": "\\b(but|however)\\b",
   "verbs_by_category": {
    "data_sharing": [
     "sell",
     "share",
     "rent",
-    "disclos"
+    "disclos",
+    "use",
+    "train"
    ],
    "data_retention": [
     "retain",
@@ -248,6 +493,91 @@
      "source": "seed"
     },
     {
+     "pattern": "<SHARE> ... <DATA> ... <RECIPIENT>",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "<SHARE> ... <RECIPIENT> ... <DATA>",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "<SHARE> ... with ... <RECIPIENT>",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "<DATA> ... <SHARE> ... <RECIPIENT>",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "<RECIPIENT> ... may <RECEIVE> ... <DATA>",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "<RECIPIENT> ... <RECEIVE> your",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "advertis* ... on other",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "cookies ... advertis*",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "advertis* ... cookies",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "targeted ... advertis*",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "personalized ... advertis*",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "tailored ... advertis*",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "ad campaigns",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "disclose* ... for a business purpose",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "<DATA> ... to train ... models",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "bankruptcy ... <DATA>",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "acquisition ... <DATA>",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
      "pattern": "third parties",
      "weight": 1,
      "source": "corpus_ngram",
@@ -448,6 +778,121 @@
      "pattern": "courts",
      "weight": 1,
      "source": "seed"
+    },
+    {
+     "pattern": "will arbitrate",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "shall be arbitrated",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "resolved ... through ... arbitration",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "resolved ... by ... arbitrator",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "settled by ... arbitration",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "individual basis",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "individual capacity",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "no ... class action*",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "not ... class action*",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "waive* ... trial",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "waive* ... court",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "give up ... right",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "instead of ... court",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "rather than ... court",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "arbitrator ... exclusive authority",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "must be <SHARE> within",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "claim ... within one year",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "permanently barred",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "forever barred",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "waive* ... claim*",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "release* ... from ... claim*",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "only ... on an individual",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "no judge",
+     "weight": 2,
+     "source": "frame"
     },
     {
      "pattern": "arbitration agreement",
@@ -653,6 +1098,101 @@
      "source": "seed"
     },
     {
+     "pattern": "renew* automatically",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "automatically ... renew*",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "nonrefundable",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "<NOT> ... <MONEY_BACK> ... partial*",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "will not be refunded",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "<CHARGE> ... <PERIOD>",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "<PERIOD> ... <CHARGE>",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "you authorize ... <CHARGE>",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "authoriz* us ... <CHARGE>",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "<NOT> ... <MONEY_BACK>",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "non-refundable ... fee*",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "cancellation ... fee*",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "late ... fee*",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "trial ... <CHARGE>",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "will be <CHARGE>",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "change* ... fees",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "increase* ... price*",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "cancel* ... before ... renew*",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "continue* ... <CHARGE>",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
      "pattern": "cancel your subscription",
      "weight": 1,
      "source": "corpus_ngram",
@@ -762,11 +1302,6 @@
     },
     {
      "pattern": "at your own risk",
-     "weight": 3,
-     "source": "seed"
-    },
-    {
-     "pattern": "maximum extent permitted",
      "weight": 3,
      "source": "seed"
     },
@@ -899,6 +1434,131 @@
      "pattern": "damages",
      "weight": 1,
      "source": "seed"
+    },
+    {
+     "pattern": "maximum extent permitted",
+     "weight": 1,
+     "source": "seed"
+    },
+    {
+     "pattern": "<PROVIDER> ... <NOT> ... <ANSWERABLE>",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "<NOT> ... <ANSWERABLE> ... for",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "<PROVIDER> ... <NOT> ... <PROMISE>",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "without ... <ANSWERABLE>",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "without ... <PROMISE> of",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "liability ... limited",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "limit* ... liability",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "exclu* ... liability",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "disclaim*",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "sole remedy",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "liability ... exceed",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "release* ... from ... <HARM>",
+     "weight": 3,
+     "source": "frame"
+    },
+    {
+     "pattern": "<NOT> ... <PROMISE>",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "you ... <BEAR> ... <HARM>",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "you ... <BEAR> ... amount*",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "<ANSWERABLE> for ... full amount",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "at your ... risk",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "rely ... own risk",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "has no obligation",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "have no obligation",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "only liable",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "not ... a party to",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "defend ... harmless",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "remove ... without notice",
+     "weight": 2,
+     "source": "frame"
     },
     {
      "pattern": "implied warranties",
@@ -1058,6 +1718,61 @@
      "pattern": "archiv*",
      "weight": 1,
      "source": "seed"
+    },
+    {
+     "pattern": "<KEEP> ... <DATA> ... <LASTING>",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "<KEEP> ... <LASTING>",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "<LASTING> ... <KEEP>",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "<DATA> ... <KEEP> ... <LASTING>",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "<DATA> ... <LASTING> ... delet*",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "may not ... be ... delet*",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "not ... able to delete",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "copies ... remain",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "remain* ... after ... delet*",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "delet* ... after ... terminat*",
+     "weight": 2,
+     "source": "frame"
+    },
+    {
+     "pattern": "content ... will be ... delet*",
+     "weight": 2,
+     "source": "frame"
     },
     {
      "pattern": "suspend or terminate",

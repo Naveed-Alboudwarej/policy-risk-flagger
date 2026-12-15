@@ -3,6 +3,13 @@
 Within a category, overlapping matches count once (the heaviest wins), so
 "binding arbitration" does not also score "arbitration". A sentence's overall
 score is the sum of its category scores.
+
+A taxonomy may also define:
+  lexicons     named word lists, used in patterns as <NAME>
+  suppressors  wording (procedure, exemptions, reassurances) that scales a
+               category's score down unless a stronger phrase than the
+               suppressor's max_weight matched
+Older taxonomy files without these keys score exactly as they used to.
 """
 from __future__ import annotations
 
@@ -29,14 +36,18 @@ class ScoredSentence:
         return asdict(self)
 
 
-def compile_pattern(pattern: str, gap_words: int) -> re.Pattern:
+def compile_pattern(pattern: str, gap_words: int, lexicons: dict | None = None) -> re.Pattern:
     def word(token: str) -> str:
+        if token.startswith("<") and token.endswith(">"):
+            return "(?:" + "|".join(phrase(entry) for entry in lexicons[token[1:-1]]) + ")"
         # A hyphen is optional: "non-refundable" also matches "nonrefundable".
         stem = re.escape(token.rstrip("*")).replace(r"\-", "-?")
         return stem + (r"[\w'-]*" if token.endswith("*") else "")
 
-    segments = [r"[\s-]+".join(word(t) for t in segment.split())
-                for segment in pattern.split("...")]
+    def phrase(words: str) -> str:
+        return r"[\s-]+".join(word(t) for t in words.split())
+
+    segments = [phrase(segment) for segment in pattern.split("...")]
     # The gap may contain words and commas but never ends a sentence.
     gap = rf"(?:[^\w.!?;]+[\w'-]+){{0,{gap_words}}}?[^\w.!?;]+"
     return re.compile(rf"(?<![\w-]){gap.join(segments)}(?![\w-])", re.I)
@@ -48,8 +59,9 @@ class Scorer:
         self.threshold: float = taxonomy["threshold"]
         self.labels = {name: c["label"] for name, c in taxonomy["categories"].items()}
         gap = taxonomy["gap_words"]
+        lexicons = taxonomy.get("lexicons")
         self.patterns = {
-            name: [(compile_pattern(t["pattern"], gap), t["pattern"], t["weight"])
+            name: [(compile_pattern(t["pattern"], gap, lexicons), t["pattern"], t["weight"])
                    for t in category["terms"]]
             for name, category in taxonomy["categories"].items()
         }
@@ -61,6 +73,11 @@ class Scorer:
                              rf"(?:{'|'.join(map(re.escape, verbs))})", re.I)
             for name, verbs in negation["verbs_by_category"].items()
         }
+        # A contrast ("we don't sell it, but ...") cancels the reassurance.
+        contrast = negation.get("unless")
+        self.contrast = re.compile(contrast, re.I) if contrast else None
+        self.suppressors = [(s["category"], re.compile(s["regex"], re.I), s["factor"],
+                             s["max_weight"]) for s in taxonomy.get("suppressors", [])]
 
     def _score_category(self, name: str, text: str):
         matches = []
@@ -80,7 +97,13 @@ class Scorer:
         score = float(strong + min(weak, 1.5))
         negation = self.negations.get(name)
         if score and negation and negation.search(text):
-            score *= self.negation_factor
+            if not (self.contrast and self.contrast.search(text)):
+                score *= self.negation_factor
+        if score:
+            strongest = max(m[3] for m in chosen)
+            factors = [factor for category, regex, factor, max_weight in self.suppressors
+                       if category == name and strongest <= max_weight and regex.search(text)]
+            score *= min(factors, default=1.0)
         return score, chosen
 
     def score(self, text: str, index: int = 0) -> ScoredSentence:

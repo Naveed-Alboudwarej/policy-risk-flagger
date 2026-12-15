@@ -6,6 +6,7 @@ Pattern syntax (matched case-insensitively on whole words):
   "sell your data"      exact phrase
   "retain*"             "*" matches any word ending
   "sell ... data"       "..." allows up to GAP_WORDS words in between
+  "<SHARE> ... <DATA>"  "<NAME>" is any entry of LEXICONS[NAME]
 Weights: 3 = high signal on its own, 2 = clear signal, 1 = weak hint.
 """
 from __future__ import annotations
@@ -17,7 +18,7 @@ from collections import Counter
 
 from src.paths import PROCESSED_DIR, REPORTS_DIR, TAXONOMY_FILE
 
-GAP_WORDS = 6
+GAP_WORDS = 8
 # A sentence is flagged when its score reaches this value.
 THRESHOLD = 2.0
 # Score multiplier for negated matches such as "we do not sell".
@@ -94,7 +95,7 @@ SEEDS: dict[str, dict] = {
             3: ["as is", "as available", "disclaim* ... warrant*", "without warrant* of any kind",
                 "limitation of liability", "shall not be liable", "will not be liable",
                 "not be liable", "indemnify", "hold harmless", "aggregate liability",
-                "at your own risk", "maximum extent permitted", "sole risk", "entire risk"],
+                "at your own risk", "sole risk", "entire risk"],
             2: ["liable", "indemnification", "consequential damages", "punitive damages",
                 "incidental ... damages", "no warrant*", "implied warrant*", "merchantability",
                 "we do not guarantee", "not responsible for", "no liability", "no responsibility",
@@ -102,7 +103,7 @@ SEEDS: dict[str, dict] = {
                 "not providing any representations", "no representation*", "not a party to",
                 "recover ... legal fees",
                 "fullest extent permitted"],
-            1: ["liability", "warrant*", "damages"],
+            1: ["liability", "warrant*", "damages", "maximum extent permitted"],
         },
     },
     "data_retention": {
@@ -122,9 +123,115 @@ SEEDS: dict[str, dict] = {
     },
 }
 
+# Concepts that clauses are built from. Frames combine them in either order.
+LEXICONS = {
+    "SHARE": ["share", "shares", "shared", "sharing", "disclose*", "disclosing", "disclosure*",
+              "sell", "sells", "sold", "selling", "sale", "rent", "transfer*", "provide",
+              "provides", "provided", "give", "send", "sends", "sent", "pass", "exchange*"],
+    "DATA": ["information", "data", "email address*", "content", "details", "activity"],
+    "RECIPIENT": ["third part*", "partners", "advertis*", "affiliate*", "vendor*", "contractor*",
+                  "subsidiar*", "service provider*", "processors", "companies", "organi?ations",
+                  "law enforcement", "authorities", "government*", "other platforms", "buyer",
+                  "acquirer", "successor"],
+    "RECEIVE": ["collect", "collects", "access", "accesses", "receive", "receives", "obtain",
+                "obtains", "use", "uses", "track", "tracks"],
+    "PROVIDER": ["we", "company", "licensors", "suppliers", "affiliates", "distributors"],
+    "NOT": ["not", "no", "never", "cannot", "can't", "won't", "don't", "doesn't", "aren't",
+            "isn't", "neither", "nor"],
+    "ANSWERABLE": ["liable", "responsible", "liability", "responsibility", "accountable",
+                   "obligation*", "obligated"],
+    "PROMISE": ["guarantee*", "warrant*", "promise*", "ensure", "represent", "representation*",
+                "assurance*", "endorse*", "control", "vouch"],
+    "HARM": ["loss", "losses", "damage*", "claim", "claims", "cost", "costs", "expenses",
+             "liabilities", "fees", "charges", "risk*"],
+    "BEAR": ["responsible for", "liable for", "bear", "pay", "reimburse", "cover", "compensate"],
+    "CHARGE": ["charge", "charged", "charges", "bill", "billed", "billing", "debit", "deduct"],
+    "PERIOD": ["monthly", "annual*", "yearly", "weekly", "recurring", "periodic*",
+               "each month", "each year", "every month", "every year", "billing period",
+               "billing cycle", "subscription*", "renewal*", "automatic*"],
+    "MONEY_BACK": ["refund*", "credit*", "reimbursement*"],
+    "KEEP": ["keep", "keeps", "kept", "retain*", "store", "stores", "stored", "preserve*",
+             "maintain*", "hold"],
+    "LASTING": ["as long as", "indefinitely", "after you", "even after", "even if", "longer",
+                "period of time", "forever", "permanent*", "until we", "for up to"],
+}
+
+FRAMES: dict[str, dict[int, list[str]]] = {
+    "data_sharing": {
+        2: ["<SHARE> ... <DATA> ... <RECIPIENT>", "<SHARE> ... <RECIPIENT> ... <DATA>",
+            "<SHARE> ... with ... <RECIPIENT>", "<DATA> ... <SHARE> ... <RECIPIENT>",
+            "<RECIPIENT> ... may <RECEIVE> ... <DATA>", "<RECIPIENT> ... <RECEIVE> your",
+            "advertis* ... on other", "cookies ... advertis*", "advertis* ... cookies",
+            "targeted ... advertis*", "personalized ... advertis*", "tailored ... advertis*",
+            "ad campaigns", "disclose* ... for a business purpose",
+            "<DATA> ... to train ... models", "bankruptcy ... <DATA>", "acquisition ... <DATA>"],
+    },
+    "arbitration": {
+        3: ["will arbitrate", "shall be arbitrated", "resolved ... through ... arbitration",
+            "resolved ... by ... arbitrator", "settled by ... arbitration",
+            "individual basis", "individual capacity", "no ... class action*",
+            "not ... class action*", "waive* ... trial", "waive* ... court",
+            "give up ... right", "instead of ... court", "rather than ... court",
+            "arbitrator ... exclusive authority"],
+        2: ["must be <SHARE> within", "claim ... within one year", "permanently barred",
+            "forever barred", "waive* ... claim*", "release* ... from ... claim*",
+            "only ... on an individual", "no judge"],
+    },
+    "auto_renewal": {
+        3: ["renew* automatically", "automatically ... renew*", "nonrefundable",
+            "<NOT> ... <MONEY_BACK> ... partial*", "will not be refunded"],
+        2: ["<CHARGE> ... <PERIOD>", "<PERIOD> ... <CHARGE>", "you authorize ... <CHARGE>",
+            "authoriz* us ... <CHARGE>", "<NOT> ... <MONEY_BACK>", "non-refundable ... fee*",
+            "cancellation ... fee*", "late ... fee*", "trial ... <CHARGE>",
+            "will be <CHARGE>", "change* ... fees", "increase* ... price*",
+            "cancel* ... before ... renew*", "continue* ... <CHARGE>"],
+    },
+    "liability": {
+        3: ["<PROVIDER> ... <NOT> ... <ANSWERABLE>", "<NOT> ... <ANSWERABLE> ... for",
+            "<PROVIDER> ... <NOT> ... <PROMISE>", "without ... <ANSWERABLE>",
+            "without ... <PROMISE> of", "liability ... limited", "limit* ... liability",
+            "exclu* ... liability", "disclaim*", "sole remedy", "liability ... exceed",
+            "release* ... from ... <HARM>"],
+        2: ["<NOT> ... <PROMISE>", "you ... <BEAR> ... <HARM>", "you ... <BEAR> ... amount*",
+            "<ANSWERABLE> for ... full amount", "at your ... risk", "rely ... own risk",
+            "has no obligation", "have no obligation", "only liable", "not ... a party to",
+            "defend ... harmless", "remove ... without notice"],
+    },
+    "data_retention": {
+        2: ["<KEEP> ... <DATA> ... <LASTING>", "<KEEP> ... <LASTING>",
+            "<LASTING> ... <KEEP>", "<DATA> ... <KEEP> ... <LASTING>",
+            "<DATA> ... <LASTING> ... delet*", "may not ... be ... delet*",
+            "not ... able to delete", "copies ... remain", "remain* ... after ... delet*",
+            "delet* ... after ... terminat*", "content ... will be ... delet*"],
+    },
+}
+
+# (category, factor, strongest weight it can override, regular expression)
+SUPPRESSORS = [
+    # Arbitration mechanics: who files what, where, and who pays.
+    ("arbitration", 0.4, 2, r"\b(serve[sd]? (the|a) demand|demand for arbitration|hearing|tolled|"
+     r"filing fees?|arbitration (rules|provider|fees?|award)|mediat\w+|bellwether|JAMS|AAA)\b"),
+    # Wording that helps the user.
+    ("arbitration", 0.25, 3, r"\b(may participate in (a )?[\w, -]*settlement|we will pay|"
+     r"will pay the [\w' ]*fees?|waiver of certain [\w ]*costs|does not prevent you)\b"),
+    ("arbitration", 0.3, 3, r"\b(opt[- ]?out of (this |the )?(agreement|arbitration)|"
+     r"(attempt|try) to resolve [\w ]*informally)\b"),
+    # Definitions, headings and pointers to other sections.
+    ("arbitration", 0.4, 2, r"^(please read|read this|\W?[\w ]+\W? (means|has the meaning))"),
+    ("liability", 0.3, 3, r"\b((do|does|will|shall) not apply|may not apply to you|"
+     r"(do|does) not (limit|exclude|affect)|nothing in (these|this) [\w ]+ (limits|excludes)|"
+     r"do not have to indemnify|we are responsible (to you|for))\b"),
+    ("auto_renewal", 0.3, 2, r"\b(you (can|may) cancel|without (any )?(cost|charge)|free of charge|"
+     r"(will not|won't) (be )?charge|no (additional )?fee|we will refund|in advance of)\b"),
+    ("data_retention", 0.3, 2, r"\b(shortest possible|you (can|may) delete|"
+     r"anonymous|on your (own )?device)\b"),
+    ("data_sharing", 0.3, 2, r"\b(aggregated or de-?identified|standard contractual clauses|"
+     r"(require|requires) [\w ,]+ to (follow|agree))\b"),
+]
+
 NEGATORS = ["do not", "don't", "does not", "doesn't", "will not", "won't", "never", "not"]
 # Only these categories are reassuring when negated; "will not be liable" is not.
-NEGATABLE = {"data_sharing": ["sell", "share", "rent", "disclos"],
+NEGATABLE = {"data_sharing": ["sell", "share", "rent", "disclos", "use", "train"],
              "data_retention": ["retain", "keep", "store", "save"]}
 
 
@@ -172,15 +279,20 @@ def build_taxonomy(counts: dict[int, Counter]) -> dict:
         terms = [{"pattern": pattern, "weight": weight, "source": "seed"}
                  for weight, patterns in sorted(seed["terms"].items(), reverse=True)
                  for pattern in patterns]
+        terms += [{"pattern": pattern, "weight": weight, "source": "frame"}
+                  for weight, patterns in sorted(FRAMES[name].items(), reverse=True)
+                  for pattern in patterns]
         listed = {term["pattern"] for term in terms}
         # Mined n-grams are hints only: weight 1 cannot flag a sentence alone.
         terms += [{"pattern": item["ngram"], "weight": 1, "source": "corpus_ngram",
                    "corpus_count": item["count"]}
                   for item in mine_terms(counts, name) if item["ngram"] not in listed]
         categories[name] = {"label": seed["label"], "terms": terms}
-    return {"threshold": THRESHOLD, "gap_words": GAP_WORDS,
+    return {"threshold": THRESHOLD, "gap_words": GAP_WORDS, "lexicons": LEXICONS,
+            "suppressors": [{"category": c, "factor": f, "max_weight": w, "regex": r}
+                            for c, f, w, r in SUPPRESSORS],
             "negation": {"factor": NEGATION_FACTOR, "negators": NEGATORS,
-                         "verbs_by_category": NEGATABLE},
+                         "unless": r"\b(but|however)\b", "verbs_by_category": NEGATABLE},
             "categories": categories}
 
 
