@@ -1,190 +1,192 @@
 # Evaluation report
 
-All labels were written by an AI assistant that also wrote the rules. They have not been verified by a human or a lawyer. Both sets are small, so treat the figures as indicative.
+All labels were written by an AI assistant that also wrote the rules. They have not been verified by a human or a lawyer. The sets are small (about 20 risky sentences each), so one sentence moves recall by about 0.05. Treat the figures as indicative.
 
-Threshold: **2.0**.
+**Headline, on unseen random sentences: recall 0.55, precision 0.65, F1 0.59** (threshold 2.0).
 
 ## Summary
 
-| Set | Taxonomy | Recall | Precision | F1 |
-|---|---|---|---|---|
-| Holdout (150 random) | v1, frozen | 0.524 | 0.423 | 0.468 |
-| Holdout (150 random) | v2, current | 0.524 | 0.423 | 0.468 |
-| Benchmark (40 picked) | v1, frozen | 0.400 | 0.800 | 0.533 |
-| Benchmark (40 picked) | v2, current | 1.000 | 0.909 | 0.952 |
+| Set | Used to tune current rules? | Taxonomy | Recall | Precision | F1 |
+|---|---|---|---|---|---|
+| Holdout (150 random) | No | v1, frozen | 0.650 | 0.351 | 0.456 |
+| Holdout (150 random) | No | current | 0.550 | 0.647 | 0.595 |
+| Development (150 random) | Yes | v1, frozen | 0.571 | 0.462 | 0.511 |
+| Development (150 random) | Yes | current | 0.952 | 0.909 | 0.930 |
+| Benchmark (40 picked) | Yes | v1, frozen | 0.400 | 0.800 | 0.533 |
+| Benchmark (40 picked) | Yes | current | 1.000 | 1.000 | 1.000 |
 
-**Read the holdout v2 row as the estimate of real performance.** v2 was tuned by looking at the benchmark errors, so its benchmark score is in-sample and optimistic. The holdout was drawn and labelled after v2 was fixed, and nothing was changed afterwards. The benchmark is also half risky, far above the rate in real documents, which flatters precision.
+- **Only the holdout rows estimate performance on new text.** The high development and benchmark scores come from fitting rules to those sentences; the gap between them and the holdout is the size of that overfitting.
+- The benchmark is half risky, far above the rate in real documents, which also flatters its precision.
+- On the holdout, v1 scores recall 0.65 and precision 0.35, against 0.55 and 0.65 for the current rules.
 
 ## Recall versus precision
 
-Recall is the priority: a missed clause is worse for the reader than an extra one to skim. A lower threshold lets combinations of weak hints flag a sentence, which raises recall and costs precision. A higher one requires a high-signal phrase or a clear one. The sweeps below show the effect.
+A missed clause is worse for the reader than an extra one to skim, so recall is the metric to watch. A lower threshold lets single clear hints or combinations of weak ones flag a sentence. The default threshold was chosen before the holdout was scored and was not moved to suit it. The app's sensitivity control lets a reader pick another point on the holdout sweep below.
 
 ## Holdout set
 
-### Confusion matrix (v2)
+### Confusion matrix (current)
 
 | | Predicted risky | Predicted benign |
 |---|---|---|
-| **Labelled risky** | 11 (TP) | 10 (FN) |
-| **Labelled benign** | 15 (FP) | 114 (TN) |
+| **Labelled risky** | 11 (TP) | 9 (FN) |
+| **Labelled benign** | 6 (FP) | 124 (TN) |
 
 ### By category (risky sentences only)
 
 | Category | Sentences | Flagged | With the right category |
 |---|---|---|---|
-| Data sharing | 4 | 0 | 0 |
-| Arbitration & disputes | 2 | 2 | 1 |
-| Auto-renewal & billing | 6 | 5 | 3 |
-| Liability & warranties | 8 | 3 | 3 |
-| Data retention | 1 | 1 | 1 |
+| Data sharing | 3 | 1 | 1 |
+| Arbitration & disputes | 6 | 3 | 3 |
+| Auto-renewal & billing | 3 | 2 | 2 |
+| Liability & warranties | 8 | 5 | 5 |
+| Data retention | 0 | 0 | 0 |
 
-### Threshold sweep (v2)
+### Threshold sweep (current)
 
 | Threshold | Recall | Precision | F1 | FP | FN |
 |---|---|---|---|---|---|
-| 1.0 | 0.810 | 0.270 | 0.405 | 46 | 4 |
-| 1.5 | 0.524 | 0.355 | 0.423 | 20 | 10 |
-| 2.0 | 0.524 | 0.423 | 0.468 | 15 | 10 |
-| 2.5 | 0.429 | 0.429 | 0.429 | 12 | 12 |
-| 3.0 | 0.429 | 0.429 | 0.429 | 12 | 12 |
+| 1.0 | 0.900 | 0.243 | 0.383 | 56 | 2 |
+| 1.5 | 0.700 | 0.359 | 0.475 | 25 | 6 |
+| 2.0 | 0.550 | 0.647 | 0.595 | 6 | 9 |
+| 2.5 | 0.350 | 0.583 | 0.438 | 5 | 13 |
+| 3.0 | 0.350 | 0.583 | 0.438 | 5 | 13 |
 
 ### False negatives (risky, missed)
 
-**#7 · spotify_terms** (score 0, labelled: liability)
-> WHILE USING THE SPOTIFY SERVICE, YOU MAY HAVE ACCESS TO EXPLICIT CONTENT FILTERING FEATURES, BUT USE OF THESE FEATURES MAY STILL RESULT IN SOME EXPLICIT CONTENT BEING SERVED AND YOU SHOULD NOT RELY ON SUCH FEATURES TO FILTER ALL EXPLICIT CONTENT.
+**#6 · slack_privacy** (score 1.0, labelled: data_sharing)
+> For Workspaces registered to corporate entities, Slack may share Information with consent of the Workspace primary owner or authorized corporate officer, or their designee.
+- Matched: nothing at or above threshold
+- Category scores: {'data_sharing': 1.0}
+
+**#30 · automattic_privacy** (score 0, labelled: data_sharing)
+> For instance, we may publish aggregate statistics about the use of our Services, or share a hashed version of your email address to facilitate customized ad campaigns on other platforms.
 - Matched: nothing at or above threshold
 - Category scores: none
+
+**#31 · nytimes_terms** (score 1.0, labelled: auto_renewal)
+> subject to applicable law (which may include the Province of Quebec), subscriptions are renewed automatically;
+- Matched: nothing at or above threshold
+- Category scores: {'auto_renewal': 1.0}
+
+**#54 · netflix_terms** (score 1.0, labelled: arbitration)
+> THE ARBITRATION PROCEEDINGS IN THIS SECTION WILL BE CONDUCTED ON AN INDIVIDUAL BASIS ONLY.
+- Matched: nothing at or above threshold
+- Category scores: {'arbitration': 1.0}
+
+**#81 · paypal_terms** (score 2.0, labelled: arbitration)
+> The arbitrator may award on an individual basis any relief that would be available in court, including injunctive or declaratory relief only in favor of the individual party seeking relief and only to the extent necessary to provide relief warranted by that party's individual claim.
+- Matched: nothing at or above threshold
+- Category scores: {'arbitration': 1.0, 'liability': 1.0}
+
+**#88 · paypal_terms** (score 2.5, labelled: liability)
+> If you receive a payment for selling goods or services that is later refunded or invalidated for any reason, you are responsible for the full amount of the payment sent to you plus any fees (including any applicable chargeback fee or Dispute fee).
+- Matched: nothing at or above threshold
+- Category scores: {'arbitration': 1.0, 'auto_renewal': 1.5}
+
+**#116 · discord_terms** (score 1.5, labelled: arbitration)
+> The Parties clearly and unmistakably agree that the arbitrator, and not any federal, state, or local court or agency, shall have exclusive authority to resolve any question, dispute, or controversy concerning the existence, scope, validity, enforceability, or applicability of this Agreement to Arbitrate, including whether any particular claim or dispute is subject to arbitration and whether all or any part of this Agreement to Arbitrate is void or voidable.
+- Matched: nothing at or above threshold
+- Category scores: {'arbitration': 1.5}
+
+**#139 · spotify_terms** (score 0, labelled: liability)
+> Spotify has no obligation to provide any specific content through the Spotify Service, and Spotify or the applicable owners may remove access to particular songs, videos, podcasts, audiobooks and other Content without notice.
+- Matched: nothing at or above threshold
+- Category scores: none
+
+**#141 · slack_privacy** (score 1.5, labelled: liability)
+> When you click a link to a third-party site, you will be leaving our site and we don't control or endorse what is on third-party sites.
+- Matched: nothing at or above threshold
+- Category scores: {'data_sharing': 1.5}
+
+### False positives (benign, flagged)
+
+**#1 · paypal_terms** (score 3.0, labelled: benign)
+> If you have a personal account, you may cancel a recurring automatic payment 3 Business Days or more before the date of the next scheduled payment from your account settings or by contacting us through the PayPal Help Center, or by calling PayPal at (888) 221-1161.
+- Matched: cancel, recurring
+- Category scores: {'auto_renewal': 3.0}
+
+**#3 · dropbox_terms** (score 4.0, labelled: benign)
+> This includes disputes arising out of or relating to the interpretation or application of this "Mandatory Arbitration Provisions" section, including its scope, enforceability, revocability, or validity.
+- Matched: disputes, mandatory arbitration
+- Category scores: {'arbitration': 4.0}
+
+**#4 · spotify_terms** (score 4.0, labelled: benign)
+> Unless we inform you otherwise, we will allow you to retain access to the Paid Subscription for the remainder of the then-current billing period, after which we will downgrade your account to the free version of the Spotify Service.
+- Matched: paid subscription, billing period
+- Category scores: {'auto_renewal': 3.0, 'data_retention': 1.0}
+
+**#89 · nytimes_terms** (score 9.5, labelled: benign)
+> Under Section 5.1 (Representation and warranties; Indemnification; Limitations of Liabilities) of the Terms of Service, you do not have to indemnify and hold harmless NYTimes or any Indemnified Parties to the extent any fraud, negligence or misconduct by NYTimes or any Indemnified Party contributed to the liability and costs.
+- Matched: warranties, indemnification, indemnify, hold harmless, liability
+- Category scores: {'liability': 9.5}
+
+**#114 · wikimedia_privacy** (score 2.0, labelled: benign)
+> Under this Policy, we may share your information only under particular situations, which you can learn more about in the "When May We Share Your Information" section of this Privacy Policy.
+- Matched: share your information
+- Category scores: {'data_sharing': 2.0}
+
+**#123 · nytimes_terms** (score 3.0, labelled: benign)
+> All parts of these Terms of Sale and the Terms of Service apply to the maximum extent permitted by applicable law.
+- Matched: maximum extent permitted
+- Category scores: {'liability': 3.0}
+
+## Development set (in-sample)
+
+### Confusion matrix (current)
+
+| | Predicted risky | Predicted benign |
+|---|---|---|
+| **Labelled risky** | 20 (TP) | 1 (FN) |
+| **Labelled benign** | 2 (FP) | 127 (TN) |
+
+### By category (risky sentences only)
+
+| Category | Sentences | Flagged | With the right category |
+|---|---|---|---|
+| Data sharing | 4 | 4 | 4 |
+| Arbitration & disputes | 2 | 2 | 1 |
+| Auto-renewal & billing | 6 | 6 | 4 |
+| Liability & warranties | 8 | 7 | 7 |
+| Data retention | 1 | 1 | 1 |
+
+### Threshold sweep (current)
+
+| Threshold | Recall | Precision | F1 | FP | FN |
+|---|---|---|---|---|---|
+| 1.0 | 1.000 | 0.313 | 0.477 | 46 | 0 |
+| 1.5 | 0.952 | 0.556 | 0.702 | 16 | 1 |
+| 2.0 | 0.952 | 0.909 | 0.930 | 2 | 1 |
+| 2.5 | 0.619 | 0.929 | 0.743 | 1 | 8 |
+| 3.0 | 0.619 | 0.929 | 0.743 | 1 | 8 |
+
+### False negatives (risky, missed)
 
 **#28 · paypal_terms** (score 1.0, labelled: liability)
 > If any proceeding by or against you is commenced under any provision of the United States Bankruptcy Code, as amended, or under any other bankruptcy or insolvency law, we'll be entitled to recover all reasonable costs or expenses (including reasonable legal fees and expenses) incurred in connection with the enforcement of this user agreement.
 - Matched: nothing at or above threshold
 - Category scores: {'auto_renewal': 1.0}
 
-**#54 · nytimes_terms** (score 2.0, labelled: liability)
-> We are not providing any representations, warranties or undertaking any contractual covenants on the quality of service provided by any Third Party Payment Provider to you.
-- Matched: nothing at or above threshold
-- Category scores: {'data_sharing': 1.0, 'liability': 1.0}
-
-**#60 · zoom_terms** (score 1.0, labelled: data_sharing)
-> You are solely responsible for your and your End Users' compliance with all Laws that apply to your and your End Users' access to and use of the Services and Software, including Laws requiring you to provide proper End User notifications and to obtain proper End User consents, which may be necessary to allow Zoom and Zoom's authorized third parties to access, use, and share Customer Content.
-- Matched: nothing at or above threshold
-- Category scores: {'data_sharing': 1.0}
-
-**#64 · wikimedia_privacy** (score 0, labelled: liability)
-> Unfortunately, there is no such thing as completely secure data transmission or storage, so we cannot guarantee that our security will not be breached (by technical measures or through violation of our policies and procedures).
-- Matched: nothing at or above threshold
-- Category scores: none
-
-**#75 · automattic_privacy** (score 0, labelled: data_sharing)
-> Automattic uses cookies and other technologies like pixel tags to help us identify and track visitors, usage, and access preferences for our Services, as well as track and understand email campaign effectiveness and to deliver targeted ads.
-- Matched: nothing at or above threshold
-- Category scores: none
-
-**#86 · zoom_terms** (score 1.0, labelled: liability)
-> Zoom does not guarantee the interoperation, integration, or support of any Third-Party Offerings.
-- Matched: nothing at or above threshold
-- Category scores: {'data_sharing': 1.0}
-
-**#107 · automattic_privacy** (score 1.0, labelled: data_sharing)
-> Subsidiaries and independent contractors: We may disclose information about you to our subsidiaries and independent contractors who need the information to help us provide our Services or process the information on our behalf.
-- Matched: nothing at or above threshold
-- Category scores: {'data_sharing': 1.0}
-
-**#122 · github_privacy** (score 1.0, labelled: data_sharing)
-> We disclosed the following categories of personal information for a business purpose in the last 12 months: identifiers/contact information, demographic information (such as gender and rough geographic location), payment information, commercial information, Internet or other electronic network activity information, geolocation data, audio, electronic, visual or similar information, and inferences drawn from the above.
-- Matched: nothing at or above threshold
-- Category scores: {'data_sharing': 1.0}
-
-**#123 · nytimes_terms** (score 0, labelled: auto_renewal)
-> Unless expressly specified otherwise in these Terms of Sale, all charges are nonrefundable.
-- Matched: nothing at or above threshold
-- Category scores: none
-
 ### False positives (benign, flagged)
 
-**#3 · zoom_terms** (score 3.0, labelled: benign)
-> If the Dispute is not resolved within sixty (60) calendar days of when either you or Zoom submitted a Pre-Arbitration Demand, an arbitration can be brought.
-- Matched: dispute, arbitration
-- Category scores: {'arbitration': 3.0}
-
-**#8 · zoom_terms** (score 3.0, labelled: benign)
-> Each Order Form will specify your Initial Subscription Term and any applicable Renewal Term for the Services.
-- Matched: initial subscription term, renewal
-- Category scores: {'auto_renewal': 3.0}
-
-**#20 · netflix_terms** (score 3.0, labelled: benign)
-> The arbitrator has the authority to grant motions dispositive of all or part of any claim or Dispute and is encouraged to resolve matters as efficiently as possible under the circumstances of the Dispute.
-- Matched: arbitrator, dispute
-- Category scores: {'arbitration': 3.0}
-
-**#23 · paypal_terms** (score 2.0, labelled: benign)
-> The arbitrator is authorized to impose any sanctions available under Federal Rule of Civil Procedure 11 and the JAMS Rules on represented parties and their counsel.
-- Matched: arbitrator
-- Category scores: {'arbitration': 2.0}
-
-**#57 · spotify_terms** (score 2.0, labelled: benign)
-> The arbitrator may consider rulings in other arbitrations involving different users, but an arbitrator's ruling will not be binding or have preclusive effect in any proceeding involving different users.
-- Matched: arbitrator
-- Category scores: {'arbitration': 2.0}
+**#12 · dropbox_terms** (score 2.0, labelled: benign)
+> You hereby acknowledge that Dropbox is not a party to any agreement that you enter into as a result of the use of any document that you create or use through the Services.
+- Matched: not a party to
+- Category scores: {'liability': 2.0}
 
 **#65 · nytimes_terms** (score 3.0, labelled: benign)
 > We will give you reasonable notice (of at least 30 days) if we do so and provide you an opportunity to cancel or change your subscription before applying those changes to your subscription, product or service.
 - Matched: cancel or change your subscription before, subscription
 - Category scores: {'auto_renewal': 3.0}
 
-**#68 · zoom_terms** (score 3.0, labelled: benign)
-> If you have a Dispute with Zoom, prior to initiating arbitration, you agree to mail an individualized request ("Pre-Arbitration Demand") to ATTN: Litigation Department, Zoom Communications, Inc., 55 Almaden Blvd., San Jose, CA 95113 so that we can work together to resolve the Dispute.
-- Matched: dispute, arbitration
-- Category scores: {'arbitration': 3.0}
+## Benchmark set (in-sample)
 
-**#71 · spotify_terms** (score 3.5, labelled: benign)
-> But if a court of competent jurisdiction decides that the staging process set forth in this "Mass arbitration" section applies to your Dispute and is not enforceable (and after exhaustion of all appeals), then your Dispute will proceed in a court of competent jurisdiction, consistent with the remainder of the Terms, and will not proceed in arbitration.
-- Matched: court of competent, arbitration, dispute
-- Category scores: {'arbitration': 3.5}
-
-**#81 · netflix_terms** (score 3.0, labelled: benign)
-> Any arguments that one or more of the waivers described in this section are void, voidable, unconscionable, or otherwise unenforceable as written must be resolved by a court of competent jurisdiction, not by an arbitrator.
-- Matched: court of competent, arbitrator
-- Category scores: {'arbitration': 3.0}
-
-**#99 · discord_terms** (score 6.5, labelled: benign)
-> The Parties also agree that a good-faith challenge by either Party to the fees imposed by an arbitration provider does not constitute a default, waiver, or breach of this Section while such challenge remains pending before the arbitration provider, the arbitrator, and/or a court of competent jurisdiction and all due dates for those fees shall be tolled during the pendency of such challenge.
-- Matched: arbitration, arbitration provider, arbitrator, court of competent
-- Category scores: {'arbitration': 5.5, 'auto_renewal': 1.0}
-
-**#108 · dropbox_terms** (score 4.5, labelled: benign)
-> For all other claims, the costs and fees of arbitration shall be allocated in accordance with the arbitration provider's rules, including rules regarding frivolous or improper claims.
-- Matched: claims, arbitration, arbitration provider
-- Category scores: {'arbitration': 3.5, 'auto_renewal': 1.0}
-
-**#126 · zoom_terms** (score 2.0, labelled: benign)
-> Any arbitration award may be enforced (such as through a judgment) in any court with jurisdiction.
-- Matched: arbitration
-- Category scores: {'arbitration': 2.0}
-
-**#131 · github_privacy** (score 3.0, labelled: benign)
-> We do not "sell" or "share" the personal information of known minors under 16 years of age.
-- Matched: sell" or "share" the personal information
-- Category scores: {'data_sharing': 3.0}
-
-**#133 · zoom_terms** (score 4.0, labelled: benign)
-> The parties shall work in good faith with the arbitrator to complete each Bellwether Arbitration within one hundred and twenty (120) calendar days of its initial pre-hearing conference.
-- Matched: arbitrator, arbitration
-- Category scores: {'arbitration': 4.0}
-
-**#145 · paypal_terms** (score 3.0, labelled: benign)
-> You can choose to opt-out of the Arbitration Agreement by following the Opt-Out Procedure and sending us a written notice postmarked no later than 30 days after the date you accept the user agreement for the first time.
-- Matched: arbitration agreement
-- Category scores: {'arbitration': 3.0}
-
-## Benchmark set (in-sample for v2)
-
-### Confusion matrix (v2)
+### Confusion matrix (current)
 
 | | Predicted risky | Predicted benign |
 |---|---|---|
 | **Labelled risky** | 20 (TP) | 0 (FN) |
-| **Labelled benign** | 2 (FP) | 18 (TN) |
+| **Labelled benign** | 0 (FP) | 20 (TN) |
 
 ### By category (risky sentences only)
 
@@ -196,15 +198,15 @@ Recall is the priority: a missed clause is worse for the reader than an extra on
 | Liability & warranties | 5 | 5 | 5 |
 | Data retention | 3 | 3 | 3 |
 
-### Threshold sweep (v2)
+### Threshold sweep (current)
 
 | Threshold | Recall | Precision | F1 | FP | FN |
 |---|---|---|---|---|---|
 | 1.0 | 1.000 | 0.769 | 0.870 | 6 | 0 |
-| 1.5 | 1.000 | 0.909 | 0.952 | 2 | 0 |
-| 2.0 | 1.000 | 0.909 | 0.952 | 2 | 0 |
-| 2.5 | 0.850 | 0.944 | 0.895 | 1 | 3 |
-| 3.0 | 0.850 | 0.944 | 0.895 | 1 | 3 |
+| 1.5 | 1.000 | 1.000 | 1.000 | 0 | 0 |
+| 2.0 | 1.000 | 1.000 | 1.000 | 0 | 0 |
+| 2.5 | 0.850 | 1.000 | 0.919 | 0 | 3 |
+| 3.0 | 0.850 | 1.000 | 0.919 | 0 | 3 |
 
 ### False negatives (risky, missed)
 
@@ -212,12 +214,4 @@ None.
 
 ### False positives (benign, flagged)
 
-**#24 · netflix_terms** (score 3.0, labelled: benign)
-> If you opt out of this Arbitration Agreement, all other parts of the Terms of Use will continue to apply to you.
-- Matched: arbitration agreement
-- Category scores: {'arbitration': 3.0}
-
-**#25 · zoom_terms** (score 2.0, labelled: benign)
-> If you have a gross monthly income of less than 300% of the federal poverty guidelines, you may be entitled to a waiver of certain arbitration costs.
-- Matched: arbitration
-- Category scores: {'arbitration': 2.0}
+None.
