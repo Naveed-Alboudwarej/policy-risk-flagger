@@ -193,6 +193,36 @@
      "source": "seed"
     },
     {
+     "pattern": "targeted ads",
+     "weight": 2,
+     "source": "seed"
+    },
+    {
+     "pattern": "personalized advertising",
+     "weight": 2,
+     "source": "seed"
+    },
+    {
+     "pattern": "share* ... information about you",
+     "weight": 2,
+     "source": "seed"
+    },
+    {
+     "pattern": "disclose* ... information about you",
+     "weight": 2,
+     "source": "seed"
+    },
+    {
+     "pattern": "disclose* ... categories of personal information",
+     "weight": 2,
+     "source": "seed"
+    },
+    {
+     "pattern": "share* customer content",
+     "weight": 2,
+     "source": "seed"
+    },
+    {
      "pattern": "third part*",
      "weight": 1,
      "source": "seed"
@@ -320,17 +350,27 @@
      "source": "seed"
     },
     {
-     "pattern": "arbitration agreement",
-     "weight": 3,
-     "source": "seed"
-    },
-    {
      "pattern": "judge or jury",
      "weight": 3,
      "source": "seed"
     },
     {
      "pattern": "judge or a jury",
+     "weight": 3,
+     "source": "seed"
+    },
+    {
+     "pattern": "mandatory arbitration",
+     "weight": 3,
+     "source": "seed"
+    },
+    {
+     "pattern": "resolve* ... in arbitration",
+     "weight": 3,
+     "source": "seed"
+    },
+    {
+     "pattern": "determined by ... arbitration",
      "weight": 3,
      "source": "seed"
     },
@@ -342,16 +382,6 @@
     {
      "pattern": "claim on behalf of",
      "weight": 3,
-     "source": "seed"
-    },
-    {
-     "pattern": "arbitration",
-     "weight": 2,
-     "source": "seed"
-    },
-    {
-     "pattern": "arbitrator",
-     "weight": 2,
      "source": "seed"
     },
     {
@@ -390,6 +420,16 @@
      "source": "seed"
     },
     {
+     "pattern": "arbitration",
+     "weight": 1,
+     "source": "seed"
+    },
+    {
+     "pattern": "arbitrator",
+     "weight": 1,
+     "source": "seed"
+    },
+    {
      "pattern": "dispute*",
      "weight": 1,
      "source": "seed"
@@ -408,6 +448,12 @@
      "pattern": "courts",
      "weight": 1,
      "source": "seed"
+    },
+    {
+     "pattern": "arbitration agreement",
+     "weight": 1,
+     "source": "corpus_ngram",
+     "corpus_count": 94
     },
     {
      "pattern": "agreement to arbitrate",
@@ -527,11 +573,6 @@
      "source": "seed"
     },
     {
-     "pattern": "renewal",
-     "weight": 2,
-     "source": "seed"
-    },
-    {
      "pattern": "cancel ... before",
      "weight": 2,
      "source": "seed"
@@ -579,6 +620,11 @@
     {
      "pattern": "cancellation fee*",
      "weight": 2,
+     "source": "seed"
+    },
+    {
+     "pattern": "renewal",
+     "weight": 1,
      "source": "seed"
     },
     {
@@ -796,6 +842,41 @@
     },
     {
      "pattern": "remain* liable",
+     "weight": 2,
+     "source": "seed"
+    },
+    {
+     "pattern": "cannot guarantee",
+     "weight": 2,
+     "source": "seed"
+    },
+    {
+     "pattern": "not guarantee",
+     "weight": 2,
+     "source": "seed"
+    },
+    {
+     "pattern": "should not rely",
+     "weight": 2,
+     "source": "seed"
+    },
+    {
+     "pattern": "not providing any representations",
+     "weight": 2,
+     "source": "seed"
+    },
+    {
+     "pattern": "no representation*",
+     "weight": 2,
+     "source": "seed"
+    },
+    {
+     "pattern": "not a party to",
+     "weight": 2,
+     "source": "seed"
+    },
+    {
+     "pattern": "recover ... legal fees",
      "weight": 2,
      "source": "seed"
     },

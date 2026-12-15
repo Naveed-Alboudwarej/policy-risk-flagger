@@ -31,7 +31,8 @@ class ScoredSentence:
 
 def compile_pattern(pattern: str, gap_words: int) -> re.Pattern:
     def word(token: str) -> str:
-        stem = re.escape(token.rstrip("*"))
+        # A hyphen is optional: "non-refundable" also matches "nonrefundable".
+        stem = re.escape(token.rstrip("*")).replace(r"\-", "-?")
         return stem + (r"[\w'-]*" if token.endswith("*") else "")
 
     segments = [r"[\s-]+".join(word(t) for t in segment.split())
@@ -56,7 +57,7 @@ class Scorer:
         self.negation_factor = negation["factor"]
         negators = "|".join(map(re.escape, negation["negators"]))
         self.negations = {
-            name: re.compile(rf"\b(?:{negators})\b(?:\s+[\w'-]+){{0,2}}?\s+"
+            name: re.compile(rf"\b(?:{negators})\b(?:\s+[\w'-]+){{0,2}}?\s+[\"']?"
                              rf"(?:{'|'.join(map(re.escape, verbs))})", re.I)
             for name, verbs in negation["verbs_by_category"].items()
         }

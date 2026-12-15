@@ -1,0 +1,1206 @@
+{
+ "labelling": "150 sentences drawn at random (seed 2026) from the cleaned corpus, excluding the benchmark set. Labelled by an AI assistant (Claude) after taxonomy v2 was committed and before any of them were scored. Not verified by a human or a lawyer. No rule was changed after scoring them.",
+ "criterion": "Risky means the sentence itself states a term against the user's interest in one of the five categories. Procedure, definitions and reassurances are benign.",
+ "sentences": [
+  {
+   "id": 1,
+   "document": "github_privacy",
+   "text": "European users can find authority contacts on the European Data Protection Board website, and UK users on the Information Commissioner's Office website.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 2,
+   "document": "paypal_terms",
+   "text": "Unless otherwise noted, if we take any of the actions described here, we'll provide you with notice of our actions, but we retain the sole discretion to take these actions.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 3,
+   "document": "zoom_terms",
+   "text": "If the Dispute is not resolved within sixty (60) calendar days of when either you or Zoom submitted a Pre-Arbitration Demand, an arbitration can be brought.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 4,
+   "document": "zoom_terms",
+   "text": "This commercial computer software and related Documentation is provided to you and your End Users for use, by you and on your behalf, with only those rights as are granted to all other end users pursuant to the terms and conditions herein.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 5,
+   "document": "duckduckgo_privacy",
+   "text": "If you voluntarily provide personal information to us directly, we protect and limit its use.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 6,
+   "document": "nytimes_terms",
+   "text": "We may receive updated credit card information (new credit card number or updated expiration date) from your credit card issuer.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 7,
+   "document": "spotify_terms",
+   "text": "WHILE USING THE SPOTIFY SERVICE, YOU MAY HAVE ACCESS TO EXPLICIT CONTENT FILTERING FEATURES, BUT USE OF THESE FEATURES MAY STILL RESULT IN SOME EXPLICIT CONTENT BEING SERVED AND YOU SHOULD NOT RELY ON SUCH FEATURES TO FILTER ALL EXPLICIT CONTENT.",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 8,
+   "document": "zoom_terms",
+   "text": "Each Order Form will specify your Initial Subscription Term and any applicable Renewal Term for the Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 9,
+   "document": "wikimedia_privacy",
+   "text": "To help ensure your understanding of some particular key terms, here is a table of translations:",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 10,
+   "document": "nytimes_terms",
+   "text": "You can also find these cancellation methods described in our \"Cancel Your Subscription\" help desk article.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 11,
+   "document": "automattic_privacy",
+   "text": "We've decided to make this Privacy Policy available under a Creative Commons Sharealike license.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 12,
+   "document": "dropbox_terms",
+   "text": "You hereby acknowledge that Dropbox is not a party to any agreement that you enter into as a result of the use of any document that you create or use through the Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 13,
+   "document": "github_privacy",
+   "text": "Services you linked to your GitHub account: When you or your administrator integrate third-party apps or services with our Services, we receive information based on your settings with those services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 14,
+   "document": "paypal_terms",
+   "text": "If you used Pay with Rewards to fund your transaction, your refund will be processed back as a dollar amount: depending on your card agreement with your issuer, your issuer may or may not credit your purchase back to your reward balance.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 15,
+   "document": "duckduckgo_privacy",
+   "text": "At a technical level, we achieve this by calling for content (for example, images) on your behalf from our servers and then ensuring that content is securely delivered to you through an end-to-end encrypted connection.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 16,
+   "document": "wikimedia_privacy",
+   "text": "However, if you choose not to provide an email address, we cannot help you recover your password.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 17,
+   "document": "automattic_privacy",
+   "text": "For example, by targeting our marketing messages to groups of our users (like those who have a particular plan with us or have been users for a certain length of time), advertising our Services, analyzing the results of our marketing campaigns (like how many people purchased a paid plan after receiving a marketing message), and understanding and forecasting user retention.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 18,
+   "document": "zoom_terms",
+   "text": "Zoom reserves the right to cross reference this location against other available evidence to validate whether your location is accurate.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 19,
+   "document": "paypal_terms",
+   "text": "Post or present PayPal content on social media networks or platforms or anywhere else, unless authorized by PayPal in writing.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 20,
+   "document": "netflix_terms",
+   "text": "The arbitrator has the authority to grant motions dispositive of all or part of any claim or Dispute and is encouraged to resolve matters as efficiently as possible under the circumstances of the Dispute.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 21,
+   "document": "slack_privacy",
+   "text": "Slack works hard to protect Information you provide from loss, misuse, and unauthorized access or disclosure.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 22,
+   "document": "nytimes_terms",
+   "text": "Under Section 1.9 (Third Parties) of the Terms of Sale, we will not be liable to you for any claims related to purchases made through third parties, except to the extent of our fraud, negligence or misconduct.",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 23,
+   "document": "paypal_terms",
+   "text": "The arbitrator is authorized to impose any sanctions available under Federal Rule of Civil Procedure 11 and the JAMS Rules on represented parties and their counsel.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 24,
+   "document": "paypal_terms",
+   "text": "You may not rent, lease or otherwise transfer your rights in the software to a third party.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 25,
+   "document": "signal_legal",
+   "text": "Additional technical information is stored on our servers, including randomly generated authentication tokens, keys, push tokens, and other material that is necessary to establish calls and transmit messages.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 26,
+   "document": "zoom_terms",
+   "text": "Notwithstanding the above, you and Zoom agree that this paragraph does not preclude either you or us from initiating any proceedings (including nullity proceedings) before the United States Patent Trial and Appeal Board (PTAB), United States Trademark Trial and Appeal Boards (TTAB), the United States Patent and Trademark Office (PTO), the United States Copyright Office, or any foreign patent, trademark, or copyright office, as long as any such proceeding relates to the validity, enforceability, or unenforceability of any copyright, patent, trademark, or other intellectual property right owned or assigned to either you or Zoom.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 27,
+   "document": "dropbox_terms",
+   "text": "These Terms don't give us any rights to Your Stuff except for the limited rights that enable us to offer the Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 28,
+   "document": "paypal_terms",
+   "text": "If any proceeding by or against you is commenced under any provision of the United States Bankruptcy Code, as amended, or under any other bankruptcy or insolvency law, we'll be entitled to recover all reasonable costs or expenses (including reasonable legal fees and expenses) incurred in connection with the enforcement of this user agreement.",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 29,
+   "document": "dropbox_terms",
+   "text": "Before filing a claim against Dropbox, you agree to try to resolve the dispute informally by sending us a written Notice of Dispute at dispute-notice@dropbox.com that includes your name, a detailed description of the dispute, and the relief you seek.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 30,
+   "document": "paypal_terms",
+   "text": "If you use your PayPal account to make a purchase that exceeds the balance in your linked bank account, you could incur overdraft fees, even if you chose not to allow overdrafts with your bank.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 31,
+   "document": "paypal_terms",
+   "text": "Money will be refunded in the currency you paid; or if we are unable to refund in the currency you paid, in your primary holding currency; or we are unable to refund in your primary holding currency, then in U.S. dollars.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 32,
+   "document": "wikimedia_privacy",
+   "text": "To arrange access to your account and provide you with related service.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 33,
+   "document": "github_terms",
+   "text": "You should know what we mean when we use each of the terms.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 34,
+   "document": "paypal_terms",
+   "text": "Otherwise, you will be charged the Standard Dispute fee for each dispute.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 35,
+   "document": "automattic_privacy",
+   "text": "Our ads program also allows our users to earn revenue to support and grow their own sites.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 36,
+   "document": "signal_legal",
+   "text": "Please read our Privacy Policy to understand how we safeguard the information you provide when using our Services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 37,
+   "document": "paypal_terms",
+   "text": "asking you for further information, such as your date of birth, a taxpayer identification number, your physical address and other information that will allow us to reasonably identify you;",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 38,
+   "document": "wikimedia_privacy",
+   "text": "When you visit any Wikimedia Site, we automatically receive the IP address of the device (or your proxy server) you are using to access the Internet, which could be used to infer your geographical location.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 39,
+   "document": "spotify_terms",
+   "text": "Apple is not responsible for addressing any claims by you or any third party relating to the Spotify Service or your possession or use of the Spotify Service, including: (1) product liability claims; (2) any claim that the Spotify Service fails to conform to any applicable legal or regulatory requirement; (3) claims arising under consumer protection or similar legislation; and (4) claims with respect to intellectual property infringement.",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 40,
+   "document": "dropbox_terms",
+   "text": "IF YOU'RE A U.S. RESIDENT, YOU ALSO AGREE TO THE FOLLOWING MANDATORY ARBITRATION PROVISIONS:",
+   "is_risky": true,
+   "category": "arbitration",
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 41,
+   "document": "slack_privacy",
+   "text": "If you disagree with the changes to this Privacy Policy, you should deactivate your Services account.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 42,
+   "document": "zoom_terms",
+   "text": "You are solely responsible for complying with the Export Control and Sanctions Laws and monitoring them for any modifications.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 43,
+   "document": "github_privacy",
+   "text": "To adjust your settings, visit User Settings in your profile.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 44,
+   "document": "spotify_terms",
+   "text": "After a Notice containing all of the information required above is received, the parties agree to engage in good faith for a period of sixty (60) days in an effort to resolve the Dispute (this time period may be extended by agreement of the parties) (\"Informal Resolution Period\").",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 45,
+   "document": "zoom_terms",
+   "text": "This subsection does not prevent you or Zoom from participating in a class-wide settlement of claims.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 46,
+   "document": "zoom_terms",
+   "text": "Unless your Order Form expressly states otherwise or applicable Law prohibits automatic renewal, each Renewal Term for the Services will begin automatically at the end of the then-current Initial Subscription Term or Renewal Term, as the case may be, unless either party provides written notice of termination or modification of the Services provided under such Order Form (i) at least thirty (30) calendar days prior to the commencement of the next Renewal Term, or (ii) within the notice period required by applicable Law (collectively, (i) and (ii), the \"Renewal Notice Period\").",
+   "is_risky": true,
+   "category": "auto_renewal",
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 47,
+   "document": "slack_privacy",
+   "text": "If you learn that anyone younger than 16 has unlawfully provided us with personal data, please contact us and we will take steps to delete such information.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 48,
+   "document": "paypal_terms",
+   "text": "If the activity associated with your business account demonstrates that the account was established primarily for personal, family, or household activity, PayPal may close your account unless you agree to cease the personal, family, or household activity or convert your business account to a personal account.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 49,
+   "document": "spotify_terms",
+   "text": "THE SPOTIFY SERVICE IS PROVIDED \"AS IS\" AND \"AS AVAILABLE,\" WITHOUT ANY WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED, OR STATUTORY.",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 50,
+   "document": "zoom_terms",
+   "text": "Under no circumstances will you be deemed to receive, have, or be granted title to all or any portion of the Services, Software, or Documentation, title to which at all times vests exclusively in Zoom.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 51,
+   "document": "zoom_terms",
+   "text": "Any purported assignment or transfer in violation of this section is null and void.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 52,
+   "document": "zoom_terms",
+   "text": "\"Services\" means (i) any services described in the Services Description and made available to you as set forth in an Order Form that references this Agreement, (ii) any free services provided by Zoom to you, in its sole discretion, in connection with this Agreement and whether or not described in the Services Description, (iii) any support services provided by Zoom to you in accordance with our then-current Documentation, an Order Form that references this Agreement, or both, and (iv) the Zoom Website, including any access to or use of the Zoom Web-based Application.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 53,
+   "document": "automattic_privacy",
+   "text": "Learn how you can opt out by going to Advertising on WordPress.com Sites and Sites in the WordAds Program.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 54,
+   "document": "nytimes_terms",
+   "text": "We are not providing any representations, warranties or undertaking any contractual covenants on the quality of service provided by any Third Party Payment Provider to you.",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 55,
+   "document": "github_privacy",
+   "text": "Cookies also track which ads you click or purchases you make after clicking an ad.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 56,
+   "document": "discord_terms",
+   "text": "You may report content that you think violates any of our policies.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 57,
+   "document": "spotify_terms",
+   "text": "The arbitrator may consider rulings in other arbitrations involving different users, but an arbitrator's ruling will not be binding or have preclusive effect in any proceeding involving different users.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 58,
+   "document": "wikimedia_privacy",
+   "text": "Once we receive Personal Information from you, we keep it for the shortest possible time that is consistent with the maintenance, understanding, and improvement of the Wikimedia Sites, and our obligations under applicable law.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 59,
+   "document": "github_terms",
+   "text": "\"Content\" means code, text, data, documentation, images, graphics, software, packages, and other materials made available through the Service.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 60,
+   "document": "zoom_terms",
+   "text": "You are solely responsible for your and your End Users' compliance with all Laws that apply to your and your End Users' access to and use of the Services and Software, including Laws requiring you to provide proper End User notifications and to obtain proper End User consents, which may be necessary to allow Zoom and Zoom's authorized third parties to access, use, and share Customer Content.",
+   "is_risky": true,
+   "category": "data_sharing",
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 61,
+   "document": "nytimes_terms",
+   "text": "You authorize us to charge your first subscription fee and any applicable taxes on or after the date you purchase your subscription or after your free trial ends.",
+   "is_risky": true,
+   "category": "auto_renewal",
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 62,
+   "document": "github_privacy",
+   "text": "We'll retain your Personal Data as long as your account is active and as needed to fulfill contractual obligations, comply with legal requirements, resolve disputes, and enforce agreements.",
+   "is_risky": true,
+   "category": "data_retention",
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 63,
+   "document": "wikimedia_privacy",
+   "text": "While the examples above concerning information about you collected through the use of data collection tools are kept confidential in accordance with this Policy, please note that some information about the actions taken by your username is made publicly available through public logs alongside actions taken by other users.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 64,
+   "document": "wikimedia_privacy",
+   "text": "Unfortunately, there is no such thing as completely secure data transmission or storage, so we cannot guarantee that our security will not be breached (by technical measures or through violation of our policies and procedures).",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 65,
+   "document": "nytimes_terms",
+   "text": "We will give you reasonable notice (of at least 30 days) if we do so and provide you an opportunity to cancel or change your subscription before applying those changes to your subscription, product or service.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 66,
+   "document": "slack_privacy",
+   "text": "Slack may also process Other Information that constitutes your Personal Data for direct marketing purposes and you have a right to object to Slack's use of your Personal Data for this purpose at any time.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 67,
+   "document": "paypal_terms",
+   "text": "The Dispute fee will be charged in the currency which you selected for the original transaction listing.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 68,
+   "document": "zoom_terms",
+   "text": "If you have a Dispute with Zoom, prior to initiating arbitration, you agree to mail an individualized request (\"Pre-Arbitration Demand\") to ATTN: Litigation Department, Zoom Communications, Inc., 55 Almaden Blvd., San Jose, CA 95113 so that we can work together to resolve the Dispute.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 69,
+   "document": "zoom_terms",
+   "text": "The Software may include code that is licensed to you under third party license agreements, including open source software made available or provided with the Software.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 70,
+   "document": "slack_privacy",
+   "text": "In response to your objection, we will stop processing your information for the relevant purposes unless we have compelling grounds in the circumstances or the processing is necessary in the context of legal claims.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 71,
+   "document": "spotify_terms",
+   "text": "But if a court of competent jurisdiction decides that the staging process set forth in this \"Mass arbitration\" section applies to your Dispute and is not enforceable (and after exhaustion of all appeals), then your Dispute will proceed in a court of competent jurisdiction, consistent with the remainder of the Terms, and will not proceed in arbitration.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 72,
+   "document": "netflix_terms",
+   "text": "YOU HAVE A TIME-LIMITED RIGHT TO OPT OUT OF THIS REQUIREMENT TO ARBITRATE DISPUTES, AS EXPLAINED BELOW.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 73,
+   "document": "paypal_terms",
+   "text": "If you use the PayPal application on your mobile phone, you may store loyalty card numbers or bar codes, where applicable, for certain sellers in your PayPal account.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 74,
+   "document": "paypal_terms",
+   "text": "There are daily, weekly, and monthly limits on the amounts you can transfer to your business account.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 75,
+   "document": "automattic_privacy",
+   "text": "Automattic uses cookies and other technologies like pixel tags to help us identify and track visitors, usage, and access preferences for our Services, as well as track and understand email campaign effectiveness and to deliver targeted ads.",
+   "is_risky": true,
+   "category": "data_sharing",
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 76,
+   "document": "automattic_privacy",
+   "text": "October 18, 2022: Added wp.cloud to the list of our websites.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 77,
+   "document": "github_terms",
+   "text": "You agree that you will not under any circumstances violate our Acceptable Use Policies or Community Guidelines.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 78,
+   "document": "wikimedia_privacy",
+   "text": "We will customize the Services, in some instances, with your consent; or in keeping with our legitimate interest.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 79,
+   "document": "zoom_terms",
+   "text": "If Taxes and Fees are due towards the taxing authorities by you instead of Zoom, through the reverse charge or other similar mechanism, you will provide Zoom with all appropriate evidence for Zoom to demonstrate your business nature, such as a valid VAT registration number (or similar information required under the relevant VAT Laws).",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 80,
+   "document": "paypal_terms",
+   "text": "Phishing: a scammer sends forged or faked electronic documents or emails falsely claiming to be PayPal or coming from PayPal but asks you to send money outside your PayPal account.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 81,
+   "document": "netflix_terms",
+   "text": "Any arguments that one or more of the waivers described in this section are void, voidable, unconscionable, or otherwise unenforceable as written must be resolved by a court of competent jurisdiction, not by an arbitrator.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 82,
+   "document": "paypal_terms",
+   "text": "If you have a Balance Account linked to a personal account, you must withdraw or transfer any funds held in your Balance Account before closing your personal account, and closing a personal account will result in PayPal automatically closing any linked Balance Account.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 83,
+   "document": "zoom_terms",
+   "text": "By adding a backup Payment Method, you authorize Zoom to process any applicable Charges on your backup Payment Method if your primary Payment Method is declined.",
+   "is_risky": true,
+   "category": "auto_renewal",
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 84,
+   "document": "wikimedia_privacy",
+   "text": "If you are visiting Wikimedia Sites with your mobile device, we use your IP address to provide anonymized or aggregated information to service providers regarding the volume of usage in certain areas.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 85,
+   "document": "zoom_terms",
+   "text": "Where we process your personal data, personal information, or personally identifiable information in the provision of Services to you, you acknowledge that Zoom is acting on your behalf and you determine the means and purposes of the processing.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 86,
+   "document": "zoom_terms",
+   "text": "Zoom does not guarantee the interoperation, integration, or support of any Third-Party Offerings.",
+   "is_risky": true,
+   "category": "liability",
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 87,
+   "document": "spotify_terms",
+   "text": "This opt-out notice must be sent within thirty (30) days of when we notify users of the change and include: (1) your name, address, email address associated with your Spotify account, phone number, and Spotify username.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 88,
+   "document": "automattic_privacy",
+   "text": "Updated the \"Controllers and Responsible Companies\" section to reflect changes affecting WooCommerce users.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 89,
+   "document": "paypal_terms",
+   "text": "Often, this entails creating an agreement with the seller that permits them to request that we charge your PayPal account each time you make a purchase.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 90,
+   "document": "paypal_terms",
+   "text": "Access the PayPal services from a country that is not included on PayPal's permitted countries list;",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 91,
+   "document": "wikimedia_privacy",
+   "text": "To allow you to send messages to another person if you choose to do so.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 92,
+   "document": "duckduckgo_privacy",
+   "text": "The Internet works by routing information to you via your device's IP address.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 93,
+   "document": "wikimedia_privacy",
+   "text": "This Privacy Policy does not apply to all sites and services run by the Wikimedia Foundation, such as sites or services that have their own privacy policy (like the Wikimedia Shop) or sites or services run by third parties (like third-party developer projects on Wikimedia Cloud Services).",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 94,
+   "document": "zoom_terms",
+   "text": "You agree that any notice sent to the then-current email or property address in our systems is adequate and binding notice upon you.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 95,
+   "document": "paypal_terms",
+   "text": "You will be deemed to have accepted such additional terms and conditions in the event, and at the time, either of the following occurs, whichever is first:",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 96,
+   "document": "wikimedia_privacy",
+   "text": "We also want this Policy and our practices to reflect our community's values.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 97,
+   "document": "netflix_terms",
+   "text": "To use the Netflix service you must have Internet access and a Netflix supported device.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 98,
+   "document": "spotify_terms",
+   "text": "The Informal Settlement Conference, if any, will take place at a mutually agreeable time, which can be after the sixty (60) day Informal Resolution Period if needed to accommodate the parties' schedules.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 99,
+   "document": "discord_terms",
+   "text": "The Parties also agree that a good-faith challenge by either Party to the fees imposed by an arbitration provider does not constitute a default, waiver, or breach of this Section while such challenge remains pending before the arbitration provider, the arbitrator, and/or a court of competent jurisdiction and all due dates for those fees shall be tolled during the pendency of such challenge.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 100,
+   "document": "paypal_terms",
+   "text": "Additionally, if you have bought or received cryptocurrency with a Crypto Account linked to your PayPal business account, we will place your U.S. dollar business account funds at one or more Program Banks.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 101,
+   "document": "signal_legal",
+   "text": "Signal embraces privacy by design and does not have the ability to access your messages.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 102,
+   "document": "duckduckgo_privacy",
+   "text": "When you visit our search engine or our other websites, your device sends some information about itself automatically, like its IP address, browser type, and language, and may send additional information upon request like its screen size, operating system, and preferences.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 103,
+   "document": "netflix_terms",
+   "text": "Payments are nonrefundable and there are no refunds or credits for partially used subscription periods.",
+   "is_risky": true,
+   "category": "auto_renewal",
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 104,
+   "document": "spotify_terms",
+   "text": "You may purchase a Paid Subscription directly from Spotify or through a third party either by:",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 105,
+   "document": "github_terms",
+   "text": "You may maintain no more than one free machine account in addition to your free Personal Account.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 106,
+   "document": "wikimedia_privacy",
+   "text": "However, if you contribute without signing in, your contribution will be publicly attributed to a temporary account associated with your browser.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 107,
+   "document": "automattic_privacy",
+   "text": "Subsidiaries and independent contractors: We may disclose information about you to our subsidiaries and independent contractors who need the information to help us provide our Services or process the information on our behalf.",
+   "is_risky": true,
+   "category": "data_sharing",
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 108,
+   "document": "dropbox_terms",
+   "text": "For all other claims, the costs and fees of arbitration shall be allocated in accordance with the arbitration provider's rules, including rules regarding frivolous or improper claims.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 109,
+   "document": "automattic_privacy",
+   "text": "We are thoughtful about the personal information we ask you to provide and the personal information that we collect about you through the operation of our services.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 110,
+   "document": "wikimedia_privacy",
+   "text": "Some features we offer work better if we know what area you are in.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 111,
+   "document": "dropbox_terms",
+   "text": "We welcome feedback, but note that we may use comments or suggestions without any obligation to you.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 112,
+   "document": "netflix_terms",
+   "text": "To the maximum extent permitted by applicable law, for any disputes between you and Netflix that are not subject to the requirement to arbitrate explained below, you and Netflix expressly agree to pursue those non-arbitrable disputes on an individual basis only.",
+   "is_risky": true,
+   "category": "arbitration",
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 113,
+   "document": "nytimes_terms",
+   "text": "The above limitations of liability do not apply in the case of personal injury or death.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 114,
+   "document": "github_privacy",
+   "text": "In compliance with the EU-U.S. DPF, the UK Extension to the EU-U.S. DPF, and the Swiss-U.S. DPF, GitHub commits to resolve DPF Principles-related complaints about our collection and use of your personal information.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 115,
+   "document": "discord_terms",
+   "text": "If your account is compromised or you do not have access to the email account or phone number associated with your account, we may not be able to restore your access to your account or the servers you've created.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 116,
+   "document": "paypal_terms",
+   "text": "Your balance may also be used to fund payments or money owed to PayPal, such as payments on your PayPal Working Capital account or monies owed for refunds or chargebacks.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 117,
+   "document": "paypal_terms",
+   "text": "You agree not to modify, alter, tamper with, repair, copy, reproduce, adapt, distribute, display, publish, reverse engineer, translate, disassemble, decompile or otherwise attempt to create any source code that is derived from the software or any third-party materials or technology, or otherwise create any derivative works from any of the software or third-party materials or technology.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 118,
+   "document": "github_terms",
+   "text": "GitHub will protect the contents of private repositories from unauthorized use, access, or disclosure in the same manner that we would use to protect our own confidential information of a similar nature and in no event with less than a reasonable degree of care.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 119,
+   "document": "automattic_privacy",
+   "text": "Business Profile: Some of our products collect additional information from you as part of creating a user/customer profile.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 120,
+   "document": "paypal_terms",
+   "text": "Comply with all integration and PayPal Advertising Program requirements provided by PayPal or each authorized third party, including those with respect to accurate presentation of all PayPal related information.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 121,
+   "document": "zoom_terms",
+   "text": "If Zoom chooses to suspend your Services and the failure to comply continues, Zoom may exercise any or all of its termination rights in this Section 14.3.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 122,
+   "document": "github_privacy",
+   "text": "We disclosed the following categories of personal information for a business purpose in the last 12 months: identifiers/contact information, demographic information (such as gender and rough geographic location), payment information, commercial information, Internet or other electronic network activity information, geolocation data, audio, electronic, visual or similar information, and inferences drawn from the above.",
+   "is_risky": true,
+   "category": "data_sharing",
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 123,
+   "document": "nytimes_terms",
+   "text": "Unless expressly specified otherwise in these Terms of Sale, all charges are nonrefundable.",
+   "is_risky": true,
+   "category": "auto_renewal",
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 124,
+   "document": "wikimedia_privacy",
+   "text": "Prior to the start of any comment period, we will provide notice of such changes and the opportunity to comment via the Wikimedia Sites, and via a notification on WikimediaAnnounce-L or a similar mailing list.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 125,
+   "document": "github_privacy",
+   "text": "This section provides extra information specifically for residents of certain US states that have distinct data privacy laws and regulations.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 126,
+   "document": "zoom_terms",
+   "text": "Any arbitration award may be enforced (such as through a judgment) in any court with jurisdiction.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 127,
+   "document": "paypal_terms",
+   "text": "If you have not set a preferred payment method for an automatic payment agreement, or if your preferred or selected payment method cannot be charged for the full amount of your automatic payment transaction (for example, due to fraud risk, insufficient funds, or because it is expired) you authorize PayPal to first charge your preferred or selected payment method for the available amount, and then charge the remaining amount due to complete that transaction to your backup payment method in the following order, if applicable: 1.",
+   "is_risky": true,
+   "category": "auto_renewal",
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 128,
+   "document": "dropbox_terms",
+   "text": "For example, users living in the European Union have the right to cancel their Paid Account subscriptions and obtain a refund within 14 days of signing up for, upgrading to, or renewing a Paid Account by clicking here.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 129,
+   "document": "spotify_terms",
+   "text": "In any part of the Spotify Service, the Content that you access, including its selection and placement, may be influenced by commercial considerations, including Spotify's agreements with third parties.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 130,
+   "document": "github_terms",
+   "text": "You are responsible for determining whether your use of Output requires a third-party license and for complying with any such license.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 131,
+   "document": "github_privacy",
+   "text": "We do not \"sell\" or \"share\" the personal information of known minors under 16 years of age.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 132,
+   "document": "paypal_terms",
+   "text": "The card issuer, not PayPal, determines whether a buyer is successful when they pursue a chargeback related to a card-funded transaction.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 133,
+   "document": "zoom_terms",
+   "text": "The parties shall work in good faith with the arbitrator to complete each Bellwether Arbitration within one hundred and twenty (120) calendar days of its initial pre-hearing conference.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 134,
+   "document": "spotify_terms",
+   "text": "If you purchase Audiobook Content outside of your Paid Subscription, your purchase will be governed by the Audiobook Purchase Terms and Conditions.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 135,
+   "document": "slack_privacy",
+   "text": "Customers determine their own policies and practices for the sharing and disclosure of Information to third parties.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 136,
+   "document": "github_terms",
+   "text": "You will promptly notify GitHub by contacting us through the GitHub Support portal if you become aware of any unauthorized use of, or access to, our Service through your Account, including any unauthorized use of your password or Account.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 137,
+   "document": "netflix_terms",
+   "text": "By allowing others to access the account (which includes access to information on viewing activity for the account), you also agree that such individuals are acting on your behalf and that you are bound by any changes that they may make to the account, including changes to subscription plans.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 138,
+   "document": "signal_legal",
+   "text": "Signal cannot decrypt or otherwise access the content of your messages or calls.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 139,
+   "document": "automattic_privacy",
+   "text": "We require our subsidiaries and independent contractors to follow this Privacy Policy for any personal information that we share with them.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 140,
+   "document": "github_privacy",
+   "text": "Manage and administer your GitHub account, including adjusting privacy settings.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 141,
+   "document": "slack_privacy",
+   "text": "Slack may need to contact you for invoicing, account management, and similar reasons and we use account data to administer accounts and keep track of billing and payments.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 142,
+   "document": "discord_terms",
+   "text": "These terms grant a non-transferable license to use the Discord App on any Apple/Mac product that you might own or control and as permitted by Apple's policies.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 143,
+   "document": "discord_terms",
+   "text": "We have the right, but not the obligation, to review such reports and take enforcement actions at our discretion.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 144,
+   "document": "paypal_terms",
+   "text": "The JAMS Rules are available at www.jamsadr.com.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 145,
+   "document": "paypal_terms",
+   "text": "You can choose to opt-out of the Arbitration Agreement by following the Opt-Out Procedure and sending us a written notice postmarked no later than 30 days after the date you accept the user agreement for the first time.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 146,
+   "document": "automattic_privacy",
+   "text": "You can also designate an authorized agent to make a request on your behalf by giving us written authorization.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 147,
+   "document": "automattic_privacy",
+   "text": "When you contact us about one of your rights under this section, we'll need to verify that you are the right person before we disclose or delete anything.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 148,
+   "document": "zoom_terms",
+   "text": "An opt-out notice that purports to opt out multiple parties will be invalid as to all such parties.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 149,
+   "document": "zoom_terms",
+   "text": "You may also be asked to choose a username and password to access or use the Services and Software.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  },
+  {
+   "id": 150,
+   "document": "paypal_terms",
+   "text": "For unauthorized transfers involving your PayPal business account, PayPal generally follows the procedures described below, with exception for unauthorized transfers or debits in excess of the authorized amount associated with outgoing payments (or debits) using your assigned account number and routing number.",
+   "is_risky": false,
+   "category": null,
+   "rationale": "Held-out random sample."
+  }
+ ]
+}
