@@ -1,5 +1,5 @@
 {
- "labelling": "150 sentences drawn at random (seed 1214) from the cleaned corpus, excluding the other two sets. Labelled by an AI assistant (Claude) after taxonomy v3 was committed and before any of them were scored. Not verified by a human or a lawyer. No rule was changed after scoring them.",
+ "labelling": "150 sentences drawn at random (seed 1214) from the cleaned corpus. Labels were not assigned or reviewed by a human or a lawyer, and were produced by the same process that wrote the rules. Used once as an untouched holdout for taxonomy v3 (recall 0.550, precision 0.647); audited and used as development data since.",
  "criterion": "Risky means the sentence itself states a term against the user's interest in one of the five categories. Procedure, definitions, headings and reassurances are benign.",
  "sentences": [
   {
@@ -96,7 +96,13 @@
    "text": "For example, if you put your mailing address on your talk page, that is public, and not specifically protected by this Policy.",
    "is_risky": false,
    "category": null,
-   "rationale": "Held-out random sample."
+   "rationale": "Held-out random sample.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Says public posts are not protected by the policy; could be read as a disclaimer."
+    }
+   ]
   },
   {
    "id": 13,
@@ -176,7 +182,13 @@
    "text": "You are responsible for the data you instruct us to share with these applications.",
    "is_risky": false,
    "category": null,
-   "rationale": "Held-out random sample."
+   "rationale": "Held-out random sample.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Shifts responsibility for shared data to the user, but only for sharing the user requests."
+    }
+   ]
   },
   {
    "id": 23,
@@ -224,7 +236,13 @@
    "text": "PLEASE READ THIS SECTION CAREFULLY - IT MAY SIGNIFICANTLY AFFECT YOUR LEGAL RIGHTS, INCLUDING YOUR RIGHT TO FILE A LAWSUIT IN COURT.",
    "is_risky": false,
    "category": null,
-   "rationale": "Held-out random sample."
+   "rationale": "Held-out random sample.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Warning heading about legal rights; states no term itself."
+    }
+   ]
   },
   {
    "id": 29,
@@ -296,7 +314,13 @@
    "text": "(viii) upload, post, e-mail or otherwise send or transmit any material designed to interrupt, destroy or limit the functionality of any computer software or hardware or telecommunications equipment associated with the Netflix service, including any software viruses or any other computer code, files or programs; or",
    "is_risky": false,
    "category": null,
-   "rationale": "Held-out random sample."
+   "rationale": "Held-out random sample.",
+   "audit": [
+    {
+     "flag": "fragment",
+     "note": "List item cut from its lead-in."
+    }
+   ]
   },
   {
    "id": 38,
@@ -344,7 +368,13 @@
    "text": "If you use your PayPal account to accept donations, including using the Donate Button or PayPal Checkout for Donations, you must:",
    "is_risky": false,
    "category": null,
-   "rationale": "Held-out random sample."
+   "rationale": "Held-out random sample.",
+   "audit": [
+    {
+     "flag": "fragment",
+     "note": "Lead-in without its list."
+    }
+   ]
   },
   {
    "id": 44,
@@ -496,7 +526,13 @@
    "text": "\"Arbitration\" means that any Dispute between you and Netflix will be resolved by a neutral arbitrator in arbitration instead of in a court by a judge or jury.",
    "is_risky": true,
    "category": "arbitration",
-   "rationale": "Held-out random sample."
+   "rationale": "Held-out random sample.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "A definition, which the criterion treats as benign, but it also states the forum restriction."
+    }
+   ]
   },
   {
    "id": 63,
@@ -536,7 +572,13 @@
    "text": "Spotify shall not be required to act in any way that is prohibited under applicable Trade Control Laws, and it shall be in the sole discretion of Spotify to refrain from being directly or indirectly involved in the provision of products or services that may be prohibited under applicable Trade Control Laws.",
    "is_risky": false,
    "category": null,
-   "rationale": "Held-out random sample."
+   "rationale": "Held-out random sample.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Discretion not to provide services; close to a disclaimer of obligation."
+    }
+   ]
   },
   {
    "id": 68,
@@ -712,7 +754,13 @@
    "text": "Under Section 5.1 (Representation and warranties; Indemnification; Limitations of Liabilities) of the Terms of Service, you do not have to indemnify and hold harmless NYTimes or any Indemnified Parties to the extent any fraud, negligence or misconduct by NYTimes or any Indemnified Party contributed to the liability and costs.",
    "is_risky": false,
    "category": null,
-   "rationale": "Held-out random sample."
+   "rationale": "Held-out random sample.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Narrows an indemnity, which also implies the indemnity exists."
+    }
+   ]
   },
   {
    "id": 90,
@@ -776,7 +824,13 @@
    "text": "Any change in tax rate will be automatically applied based on the account information you provide.",
    "is_risky": false,
    "category": null,
-   "rationale": "Held-out random sample."
+   "rationale": "Held-out random sample.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Automatic tax changes affect recurring charges only indirectly."
+    }
+   ]
   },
   {
    "id": 98,
@@ -856,7 +910,13 @@
    "text": "You agree that compliance with this Section 27.3 is a condition precedent to commencing arbitration, and that the arbitrator shall dismiss any arbitration filed without fully and completely complying with these informal dispute resolution procedures.",
    "is_risky": false,
    "category": null,
-   "rationale": "Held-out random sample."
+   "rationale": "Held-out random sample.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Procedural precondition that can get a claim dismissed."
+    }
+   ]
   },
   {
    "id": 108,
@@ -880,7 +940,13 @@
    "text": "transfer the money via an Instant Transfer to an eligible debit card or bank account linked to your personal account, subject to the fees applicable to such transfers that can be found on the Fees for Transferring Funds (for personal accounts) table and that will be disclosed to you in advance each time you initiate such a withdrawal;",
    "is_risky": false,
    "category": null,
-   "rationale": "Held-out random sample."
+   "rationale": "Held-out random sample.",
+   "audit": [
+    {
+     "flag": "fragment",
+     "note": "List item cut from its lead-in."
+    }
+   ]
   },
   {
    "id": 111,
@@ -952,7 +1018,13 @@
    "text": "ZOOM AND ITS AFFILIATES AND EACH OF THEIR LICENSORS, AND SUPPLIERS WILL NOT BE LIABLE FOR ANY:",
    "is_risky": true,
    "category": "liability",
-   "rationale": "Held-out random sample."
+   "rationale": "Held-out random sample.",
+   "audit": [
+    {
+     "flag": "fragment",
+     "note": "Lead-in without its list; still states the term."
+    }
+   ]
   },
   {
    "id": 120,
@@ -968,7 +1040,13 @@
    "text": "If you request a paper check from us, you must cash it within 180 days of the date of issuance, or we will return the funds to your balance in your business account and retain the non-refundable fee of $1.50 U.S. dollars.",
    "is_risky": true,
    "category": "auto_renewal",
-   "rationale": "Held-out random sample."
+   "rationale": "Held-out random sample.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Fee for an uncashed cheque; not a subscription term."
+    }
+   ]
   },
   {
    "id": 122,
@@ -992,7 +1070,13 @@
    "text": "FDIC insurance protects against the failure of the Program Banks, not the failure of PayPal.",
    "is_risky": false,
    "category": null,
-   "rationale": "Held-out random sample."
+   "rationale": "Held-out random sample.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Limit on deposit insurance; a warning more than a liability clause."
+    }
+   ]
   },
   {
    "id": 125,
@@ -1064,7 +1148,13 @@
    "text": "To meet any applicable law, regulation, legal process or enforceable governmental request.",
    "is_risky": false,
    "category": null,
-   "rationale": "Held-out random sample."
+   "rationale": "Held-out random sample.",
+   "audit": [
+    {
+     "flag": "fragment",
+     "note": "List item cut from its lead-in."
+    }
+   ]
   },
   {
    "id": 134,
@@ -1128,7 +1218,13 @@
    "text": "When you click a link to a third-party site, you will be leaving our site and we don't control or endorse what is on third-party sites.",
    "is_risky": true,
    "category": "liability",
-   "rationale": "Held-out random sample."
+   "rationale": "Held-out random sample.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Mild third-party disclaimer."
+    }
+   ]
   },
   {
    "id": 142,
@@ -1176,7 +1272,13 @@
    "text": "Decided in your favor by PayPal or your issuer.",
    "is_risky": false,
    "category": null,
-   "rationale": "Held-out random sample."
+   "rationale": "Held-out random sample.",
+   "audit": [
+    {
+     "flag": "fragment",
+     "note": "List item cut from its lead-in."
+    }
+   ]
   },
   {
    "id": 148,
@@ -1200,7 +1302,14 @@
    "text": "If you do not pay us charges you owe us on time (including if any correct charge to your credit or debit card is not authorized), we may suspend or terminate your access to the Services (and we reserve the right to pursue any available legal remedy to collect the amount owed by you).",
    "is_risky": false,
    "category": null,
-   "rationale": "Held-out random sample."
+   "rationale": "Held-out random sample.",
+   "audit": [
+    {
+     "flag": "ambiguous",
+     "note": "Suspension for non-payment; an ordinary billing consequence."
+    }
+   ]
   }
- ]
+ ],
+ "audit_summary": "All 150 labels re-checked against the criterion before any rule change, without looking at predictions. No clear errors; no label changed. 12 marked ambiguous and 6 fragments."
 }

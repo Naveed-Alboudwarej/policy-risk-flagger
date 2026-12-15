@@ -1,5 +1,5 @@
 {
- "labelling": "150 sentences drawn at random (seed 2026), labelled by an AI assistant (Claude) before scoring. First used as a holdout for taxonomy v2 (recall 0.524, precision 0.423), then used as development data for v3, so v3 figures on it are in-sample.",
+ "labelling": "150 sentences drawn at random (seed 2026) from the cleaned corpus. Labels were not assigned or reviewed by a human or a lawyer, and were produced by the same process that wrote the rules. Development data.",
  "criterion": "Risky means the sentence itself states a term against the user's interest in one of the five categories. Procedure, definitions and reassurances are benign.",
  "sentences": [
   {

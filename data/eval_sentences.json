@@ -1,5 +1,5 @@
 {
- "labelling": "Curated and labelled by an AI assistant (Claude), not verified by a human or a lawyer. Sentences are verbatim from the cleaned corpus.",
+ "labelling": "40 hand-picked sentences, verbatim from the cleaned corpus. Labels were not assigned or reviewed by a human or a lawyer, and were produced by the same process that wrote the rules. Development data.",
  "sentences": [
   {
    "id": 1,
