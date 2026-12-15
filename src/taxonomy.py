@@ -240,6 +240,43 @@ EXCLUSIONS = [
      r"\b(filing|arbitration|administrative|arbitrator'?s?)\s+(fees?|costs?)\b"),
 ]
 
+# Clause-level negation, opt-outs and carve-outs (see Reversal in src/scorer.py).
+REVERSAL = {
+    "factor": NEGATION_FACTOR,
+    # How many words may separate a cue from the match it reverses.
+    "reach_words": 6,
+    "clause_break": r"[;:]|\b(but|however|unless|except|although|yet|otherwise)\b",
+    # An exception that brings the risk back.
+    "reopener": r"\b(except|other than|apart from)\s+(to|with|for|when we|where we|our)\b",
+    "leadin": r"\bnothing (in|within) (this|these)\b[\w' ,]{0,60}?\b(waive|require|limit|exclude|"
+              r"affect|restrict|remove)s?\b",
+    "reserved": r"\b(our|its|the company's) (rights?|ability|discretion)\b",
+    "optout": r"\byou (may|can|are able to|are free to|have the right to)( also| always)? "
+              r"(opt[- ]?out of|decline|refuse|reject)\b",
+    "negators": ["not", "no", "never", "neither", "cannot", "can't", "won't", "don't",
+                 "doesn't", "isn't", "aren't", "under no circumstances"],
+    # Only these words may sit between a negator and the risk word.
+    "fillers": ["be", "been", "being", "is", "are", "will", "would", "shall", "may", "do",
+                "does", "we", "you", "and", "nor", "our", "partners", "affiliates",
+                "circumstances", "ever", "directly", "knowingly", "currently", "otherwise",
+                "automatically", "actually", "a", "an", "any", "the", "your", "this",
+                "require", "requires", "required", "to", "need", "needed", "obligated",
+                "binding", "mandatory", "individual", "additional", "hidden", "have", "has"],
+    # "does not use <any length of list> to train ... models"
+    "spans": {
+        "data_sharing": r"\b(not|never) use[sd]?\b(?:(?!\b(but|however|unless|except)\b)[^.;]){0,300}?"
+                        r"\bto train\b[^.;]{0,80}?\bmodels?\b",
+    },
+    "targets": {
+        "data_sharing": r"sell|sold|selling|sale|shar|rent|disclos|transfer|pass|provid|use|train",
+        "data_retention": r"retain|retention|keep|kept|stor|sav",
+        "auto_renewal": r"renew|recurring|charg|bill|fee",
+        "arbitration": r"arbitrat|waiv",
+        # "not liable" is itself the risk; only these words can be reversed.
+        "liability": r"disclaim|exclu|limit",
+    },
+}
+
 NEGATORS = ["do not", "don't", "does not", "doesn't", "will not", "won't", "never", "not"]
 # Only these categories are reassuring when negated; "will not be liable" is not.
 NEGATABLE = {"data_sharing": ["sell", "share", "rent", "disclos", "use", "train", "passed",
@@ -309,6 +346,7 @@ def build_taxonomy(counts: dict[int, Counter]) -> dict:
             "suppressors": [{"category": c, "factor": f, "max_weight": w, "regex": r}
                             for c, f, w, r in SUPPRESSORS],
             "exclusions": [{"category": c, "regex": r} for c, r in EXCLUSIONS],
+            "reversal": REVERSAL,
             "negation": {"factor": NEGATION_FACTOR, "negators": NEGATORS,
                          "unless": r"\b(but|however)\b", "verbs_by_category": NEGATABLE},
             "categories": categories}

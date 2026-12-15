@@ -9,6 +9,8 @@ TAXONOMY_FILE = CONFIG_DIR / "taxonomy.json"
 TAXONOMY_V1_FILE = CONFIG_DIR / "taxonomy_v1.json"
 # The rules as they stood before the latest round of tuning.
 TAXONOMY_V3_FILE = CONFIG_DIR / "taxonomy_v3.json"
+# The rules that scored the test set while it was still untouched.
+TAXONOMY_V4_FILE = CONFIG_DIR / "taxonomy_v4.json"
 RAW_DIR = ROOT / "data" / "raw"
 PROCESSED_DIR = ROOT / "data" / "processed"
 EVAL_FILE = ROOT / "data" / "eval_sentences.json"

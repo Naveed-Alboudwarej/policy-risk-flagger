@@ -7,7 +7,8 @@ from streamlit.testing.v1 import AppTest
 from src.clean import process, split_sentences
 from src.evaluate import load_items, metrics, predict
 from src.paths import (DEV_FILE, EVAL_FILE, HOLDOUT_FILE, PROCESSED_DIR, ROOT, SOURCES_FILE,
-                       TAXONOMY_FILE, TAXONOMY_V1_FILE, TAXONOMY_V3_FILE, TEST_FILE)
+                       TAXONOMY_FILE, TAXONOMY_V1_FILE, TAXONOMY_V3_FILE,
+                       TAXONOMY_V4_FILE, TEST_FILE)
 from src.scorer import Scorer
 from src.taxonomy import load_corpus
 
@@ -49,6 +50,60 @@ def test_test_documents_are_not_mined_or_reused():
 def test_earlier_rules_reproduce_their_scores(path, recall, precision):
     result = metrics(predict(Scorer(path=path), load_items(HOLDOUT_FILE)))
     assert (result["recall"], result["precision"]) == (recall, precision)
+
+
+def test_untouched_result_still_reproduces():
+    result = metrics(predict(Scorer(path=TAXONOMY_V4_FILE), load_items(TEST_FILE)))
+    assert (result["recall"], result["precision"]) == (0.583, 0.636)
+
+
+@pytest.mark.parametrize("sentence", [
+    # negation
+    "We don't, and will not, sell your information to third parties.",
+    "Your personal data is not sold or shared with third parties.",
+    "We share no personal information with advertisers.",
+    "Under no circumstances do we sell your data.",
+    "Neither we nor our partners sell your personal information.",
+    "We never sell your data or share it with advertisers.",
+    "We do not sell, rent, or share your personal information with third parties.",
+    "Your subscription will not automatically renew.",
+    "You will not be charged a cancellation fee.",
+    "There are no recurring charges.",
+    "You are not required to arbitrate disputes.",
+    "These terms do not require binding arbitration.",
+    "We will not use your messages, files, photos, calls, or any other content to train AI models.",
+    # opt-outs
+    "You may opt out of binding arbitration within 30 days.",
+    "You can opt out of the sale of your personal information.",
+    # protective carve-outs
+    "Nothing in this agreement waives your right to a jury trial.",
+    "Nothing in these terms limits our liability for fraud.",
+    "We will not disclaim any warranty that cannot be disclaimed by law.",
+    "This limitation of liability does not apply to consumers in the EU.",
+])
+def test_reversed_risks_are_not_flagged(scorer, sentence):
+    assert not scorer.score(sentence).is_risky
+
+
+@pytest.mark.parametrize("sentence", [
+    "We do not sell your data, we share it with advertising partners instead.",
+    "We will not sell your data except to our affiliates and advertising partners.",
+    "We may share your information with partners who are not affiliated with us.",
+    "You may not bring a class action.",
+    "Nothing in these terms limits our right to sell your personal information to third parties.",
+    "Nothing in this policy restricts our ability to share your data with advertisers.",
+    "Our failure to act does not waive our right to compel arbitration.",
+    "Unless you opt out, you agree to binding arbitration.",
+    "You may opt out of marketing emails, but you agree to binding arbitration.",
+    "You cannot opt out of the sharing of your information with our affiliates.",
+    "If you do not cancel, your subscription will automatically renew.",
+    "Fees are non-refundable and we will not refund any payment.",
+    "We do not guarantee that the service will not be interrupted.",
+    "We are not liable, except where the law does not allow this limitation.",
+    "Except as required by law, we are not responsible for lost data.",
+])
+def test_look_alikes_are_still_flagged(scorer, sentence):
+    assert scorer.score(sentence).is_risky
 
 
 # Wording with no fixed phrase behind it, so only the concept frames can catch it.

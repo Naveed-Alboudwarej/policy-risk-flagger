@@ -1340,7 +1340,7 @@
    ]
   }
  },
- "current": {
+ "v4": {
   "test": {
    "overall": {
     "tp": 35,
@@ -1762,6 +1762,676 @@
      "precision_ci": [
       0.229,
       0.456
+     ]
+    },
+    {
+     "threshold": 1.5,
+     "tp": 21,
+     "fp": 20,
+     "fn": 0,
+     "tn": 109,
+     "n": 150,
+     "recall": 1.0,
+     "precision": 0.512,
+     "f1": 0.677,
+     "recall_ci": [
+      0.845,
+      1.0
+     ],
+     "precision_ci": [
+      0.365,
+      0.657
+     ]
+    },
+    {
+     "threshold": 2.0,
+     "tp": 21,
+     "fp": 11,
+     "fn": 0,
+     "tn": 118,
+     "n": 150,
+     "recall": 1.0,
+     "precision": 0.656,
+     "f1": 0.792,
+     "recall_ci": [
+      0.845,
+      1.0
+     ],
+     "precision_ci": [
+      0.483,
+      0.796
+     ]
+    },
+    {
+     "threshold": 2.5,
+     "tp": 15,
+     "fp": 5,
+     "fn": 6,
+     "tn": 124,
+     "n": 150,
+     "recall": 0.714,
+     "precision": 0.75,
+     "f1": 0.732,
+     "recall_ci": [
+      0.5,
+      0.862
+     ],
+     "precision_ci": [
+      0.531,
+      0.888
+     ]
+    },
+    {
+     "threshold": 3.0,
+     "tp": 15,
+     "fp": 5,
+     "fn": 6,
+     "tn": 124,
+     "n": 150,
+     "recall": 0.714,
+     "precision": 0.75,
+     "f1": 0.732,
+     "recall_ci": [
+      0.5,
+      0.862
+     ],
+     "precision_ci": [
+      0.531,
+      0.888
+     ]
+    }
+   ]
+  },
+  "benchmark": {
+   "overall": {
+    "tp": 20,
+    "fp": 0,
+    "fn": 0,
+    "tn": 20,
+    "n": 40,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "recall_ci": [
+     0.839,
+     1.0
+    ],
+    "precision_ci": [
+     0.839,
+     1.0
+    ]
+   },
+   "without_ambiguous": {
+    "tp": 20,
+    "fp": 0,
+    "fn": 0,
+    "tn": 20,
+    "n": 40,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "recall_ci": [
+     0.839,
+     1.0
+    ],
+    "precision_ci": [
+     0.839,
+     1.0
+    ]
+   },
+   "by_category": {
+    "data_sharing": {
+     "label": "Data sharing",
+     "n": 4,
+     "flagged": 4,
+     "right_category": 4
+    },
+    "arbitration": {
+     "label": "Arbitration & disputes",
+     "n": 4,
+     "flagged": 4,
+     "right_category": 4
+    },
+    "auto_renewal": {
+     "label": "Auto-renewal & billing",
+     "n": 4,
+     "flagged": 4,
+     "right_category": 4
+    },
+    "liability": {
+     "label": "Liability & warranties",
+     "n": 5,
+     "flagged": 5,
+     "right_category": 5
+    },
+    "data_retention": {
+     "label": "Data retention",
+     "n": 3,
+     "flagged": 3,
+     "right_category": 3
+    }
+   },
+   "sweep": [
+    {
+     "threshold": 1.0,
+     "tp": 20,
+     "fp": 3,
+     "fn": 0,
+     "tn": 17,
+     "n": 40,
+     "recall": 1.0,
+     "precision": 0.87,
+     "f1": 0.93,
+     "recall_ci": [
+      0.839,
+      1.0
+     ],
+     "precision_ci": [
+      0.679,
+      0.955
+     ]
+    },
+    {
+     "threshold": 1.5,
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20,
+     "n": 40,
+     "recall": 1.0,
+     "precision": 1.0,
+     "f1": 1.0,
+     "recall_ci": [
+      0.839,
+      1.0
+     ],
+     "precision_ci": [
+      0.839,
+      1.0
+     ]
+    },
+    {
+     "threshold": 2.0,
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20,
+     "n": 40,
+     "recall": 1.0,
+     "precision": 1.0,
+     "f1": 1.0,
+     "recall_ci": [
+      0.839,
+      1.0
+     ],
+     "precision_ci": [
+      0.839,
+      1.0
+     ]
+    },
+    {
+     "threshold": 2.5,
+     "tp": 17,
+     "fp": 0,
+     "fn": 3,
+     "tn": 20,
+     "n": 40,
+     "recall": 0.85,
+     "precision": 1.0,
+     "f1": 0.919,
+     "recall_ci": [
+      0.64,
+      0.948
+     ],
+     "precision_ci": [
+      0.816,
+      1.0
+     ]
+    },
+    {
+     "threshold": 3.0,
+     "tp": 17,
+     "fp": 0,
+     "fn": 3,
+     "tn": 20,
+     "n": 40,
+     "recall": 0.85,
+     "precision": 1.0,
+     "f1": 0.919,
+     "recall_ci": [
+      0.64,
+      0.948
+     ],
+     "precision_ci": [
+      0.816,
+      1.0
+     ]
+    }
+   ]
+  }
+ },
+ "current": {
+  "test": {
+   "overall": {
+    "tp": 35,
+    "fp": 19,
+    "fn": 25,
+    "tn": 321,
+    "n": 400,
+    "recall": 0.583,
+    "precision": 0.648,
+    "f1": 0.614,
+    "recall_ci": [
+     0.457,
+     0.699
+    ],
+    "precision_ci": [
+     0.515,
+     0.762
+    ]
+   },
+   "without_ambiguous": {
+    "tp": 30,
+    "fp": 15,
+    "fn": 13,
+    "tn": 303,
+    "n": 361,
+    "recall": 0.698,
+    "precision": 0.667,
+    "f1": 0.682,
+    "recall_ci": [
+     0.549,
+     0.814
+    ],
+    "precision_ci": [
+     0.521,
+     0.786
+    ]
+   },
+   "by_category": {
+    "data_sharing": {
+     "label": "Data sharing",
+     "n": 19,
+     "flagged": 8,
+     "right_category": 8
+    },
+    "arbitration": {
+     "label": "Arbitration & disputes",
+     "n": 8,
+     "flagged": 6,
+     "right_category": 6
+    },
+    "auto_renewal": {
+     "label": "Auto-renewal & billing",
+     "n": 4,
+     "flagged": 3,
+     "right_category": 3
+    },
+    "liability": {
+     "label": "Liability & warranties",
+     "n": 19,
+     "flagged": 14,
+     "right_category": 14
+    },
+    "data_retention": {
+     "label": "Data retention",
+     "n": 10,
+     "flagged": 4,
+     "right_category": 4
+    }
+   },
+   "sweep": [
+    {
+     "threshold": 1.0,
+     "tp": 47,
+     "fp": 83,
+     "fn": 13,
+     "tn": 257,
+     "n": 400,
+     "recall": 0.783,
+     "precision": 0.362,
+     "f1": 0.495,
+     "recall_ci": [
+      0.664,
+      0.869
+     ],
+     "precision_ci": [
+      0.284,
+      0.447
+     ]
+    },
+    {
+     "threshold": 1.5,
+     "tp": 39,
+     "fp": 32,
+     "fn": 21,
+     "tn": 308,
+     "n": 400,
+     "recall": 0.65,
+     "precision": 0.549,
+     "f1": 0.595,
+     "recall_ci": [
+      0.524,
+      0.758
+     ],
+     "precision_ci": [
+      0.434,
+      0.66
+     ]
+    },
+    {
+     "threshold": 2.0,
+     "tp": 35,
+     "fp": 19,
+     "fn": 25,
+     "tn": 321,
+     "n": 400,
+     "recall": 0.583,
+     "precision": 0.648,
+     "f1": 0.614,
+     "recall_ci": [
+      0.457,
+      0.699
+     ],
+     "precision_ci": [
+      0.515,
+      0.762
+     ]
+    },
+    {
+     "threshold": 2.5,
+     "tp": 27,
+     "fp": 7,
+     "fn": 33,
+     "tn": 333,
+     "n": 400,
+     "recall": 0.45,
+     "precision": 0.794,
+     "f1": 0.574,
+     "recall_ci": [
+      0.331,
+      0.575
+     ],
+     "precision_ci": [
+      0.632,
+      0.897
+     ]
+    },
+    {
+     "threshold": 3.0,
+     "tp": 27,
+     "fp": 7,
+     "fn": 33,
+     "tn": 333,
+     "n": 400,
+     "recall": 0.45,
+     "precision": 0.794,
+     "f1": 0.574,
+     "recall_ci": [
+      0.331,
+      0.575
+     ],
+     "precision_ci": [
+      0.632,
+      0.897
+     ]
+    }
+   ]
+  },
+  "holdout": {
+   "overall": {
+    "tp": 18,
+    "fp": 7,
+    "fn": 2,
+    "tn": 123,
+    "n": 150,
+    "recall": 0.9,
+    "precision": 0.72,
+    "f1": 0.8,
+    "recall_ci": [
+     0.699,
+     0.972
+    ],
+    "precision_ci": [
+     0.524,
+     0.857
+    ]
+   },
+   "without_ambiguous": {
+    "tp": 14,
+    "fp": 5,
+    "fn": 2,
+    "tn": 111,
+    "n": 132,
+    "recall": 0.875,
+    "precision": 0.737,
+    "f1": 0.8,
+    "recall_ci": [
+     0.64,
+     0.965
+    ],
+    "precision_ci": [
+     0.512,
+     0.882
+    ]
+   },
+   "by_category": {
+    "data_sharing": {
+     "label": "Data sharing",
+     "n": 3,
+     "flagged": 2,
+     "right_category": 2
+    },
+    "arbitration": {
+     "label": "Arbitration & disputes",
+     "n": 6,
+     "flagged": 5,
+     "right_category": 5
+    },
+    "auto_renewal": {
+     "label": "Auto-renewal & billing",
+     "n": 3,
+     "flagged": 3,
+     "right_category": 3
+    },
+    "liability": {
+     "label": "Liability & warranties",
+     "n": 8,
+     "flagged": 8,
+     "right_category": 8
+    },
+    "data_retention": {
+     "label": "Data retention",
+     "n": 0,
+     "flagged": 0,
+     "right_category": 0
+    }
+   },
+   "sweep": [
+    {
+     "threshold": 1.0,
+     "tp": 20,
+     "fp": 41,
+     "fn": 0,
+     "tn": 89,
+     "n": 150,
+     "recall": 1.0,
+     "precision": 0.328,
+     "f1": 0.494,
+     "recall_ci": [
+      0.839,
+      1.0
+     ],
+     "precision_ci": [
+      0.223,
+      0.453
+     ]
+    },
+    {
+     "threshold": 1.5,
+     "tp": 19,
+     "fp": 17,
+     "fn": 1,
+     "tn": 113,
+     "n": 150,
+     "recall": 0.95,
+     "precision": 0.528,
+     "f1": 0.679,
+     "recall_ci": [
+      0.764,
+      0.991
+     ],
+     "precision_ci": [
+      0.37,
+      0.68
+     ]
+    },
+    {
+     "threshold": 2.0,
+     "tp": 18,
+     "fp": 7,
+     "fn": 2,
+     "tn": 123,
+     "n": 150,
+     "recall": 0.9,
+     "precision": 0.72,
+     "f1": 0.8,
+     "recall_ci": [
+      0.699,
+      0.972
+     ],
+     "precision_ci": [
+      0.524,
+      0.857
+     ]
+    },
+    {
+     "threshold": 2.5,
+     "tp": 13,
+     "fp": 4,
+     "fn": 7,
+     "tn": 126,
+     "n": 150,
+     "recall": 0.65,
+     "precision": 0.765,
+     "f1": 0.703,
+     "recall_ci": [
+      0.433,
+      0.819
+     ],
+     "precision_ci": [
+      0.527,
+      0.904
+     ]
+    },
+    {
+     "threshold": 3.0,
+     "tp": 13,
+     "fp": 3,
+     "fn": 7,
+     "tn": 127,
+     "n": 150,
+     "recall": 0.65,
+     "precision": 0.812,
+     "f1": 0.722,
+     "recall_ci": [
+      0.433,
+      0.819
+     ],
+     "precision_ci": [
+      0.57,
+      0.934
+     ]
+    }
+   ]
+  },
+  "dev": {
+   "overall": {
+    "tp": 21,
+    "fp": 11,
+    "fn": 0,
+    "tn": 118,
+    "n": 150,
+    "recall": 1.0,
+    "precision": 0.656,
+    "f1": 0.792,
+    "recall_ci": [
+     0.845,
+     1.0
+    ],
+    "precision_ci": [
+     0.483,
+     0.796
+    ]
+   },
+   "without_ambiguous": {
+    "tp": 21,
+    "fp": 11,
+    "fn": 0,
+    "tn": 118,
+    "n": 150,
+    "recall": 1.0,
+    "precision": 0.656,
+    "f1": 0.792,
+    "recall_ci": [
+     0.845,
+     1.0
+    ],
+    "precision_ci": [
+     0.483,
+     0.796
+    ]
+   },
+   "by_category": {
+    "data_sharing": {
+     "label": "Data sharing",
+     "n": 4,
+     "flagged": 4,
+     "right_category": 4
+    },
+    "arbitration": {
+     "label": "Arbitration & disputes",
+     "n": 2,
+     "flagged": 2,
+     "right_category": 2
+    },
+    "auto_renewal": {
+     "label": "Auto-renewal & billing",
+     "n": 6,
+     "flagged": 6,
+     "right_category": 6
+    },
+    "liability": {
+     "label": "Liability & warranties",
+     "n": 8,
+     "flagged": 8,
+     "right_category": 8
+    },
+    "data_retention": {
+     "label": "Data retention",
+     "n": 1,
+     "flagged": 1,
+     "right_category": 1
+    }
+   },
+   "sweep": [
+    {
+     "threshold": 1.0,
+     "tp": 21,
+     "fp": 43,
+     "fn": 0,
+     "tn": 86,
+     "n": 150,
+     "recall": 1.0,
+     "precision": 0.328,
+     "f1": 0.494,
+     "recall_ci": [
+      0.845,
+      1.0
+     ],
+     "precision_ci": [
+      0.226,
+      0.45
      ]
     },
     {

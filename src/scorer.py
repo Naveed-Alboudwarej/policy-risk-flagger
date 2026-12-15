@@ -11,6 +11,9 @@ A taxonomy may also define:
                suppressor's max_weight matched
   exclusions   wording that shows a match does not apply (the provider paying
                a cost); such a match is dropped and other matches still count
+  reversal     negators, protective lead-ins and opt-outs that turn a match
+               around; judged match by match within its own clause, and used
+               in place of the older sentence-wide "negation" discount
 Older taxonomy files without these keys score exactly as they used to.
 """
 from __future__ import annotations
@@ -55,6 +58,65 @@ def compile_pattern(pattern: str, gap_words: int, lexicons: dict | None = None) 
     return re.compile(rf"(?<![\w-]){gap.join(segments)}(?![\w-])", re.I)
 
 
+class Reversal:
+    """Decides whether a matched phrase is negated, opted out of or carved out.
+
+    A cue only reaches matches in its own clause, so "we do not sell it, but we
+    share it" still flags the sharing. An exception that reopens the risk
+    ("except to our affiliates") cancels a negation.
+    """
+
+    def __init__(self, config: dict):
+        def one_of(words):
+            return "|".join(sorted(map(re.escape, words), key=len, reverse=True))
+
+        self.factor: float = config["factor"]
+        self.reach: int = config["reach_words"]
+        self.clause_break = re.compile(config["clause_break"], re.I)
+        self.reopener = re.compile(config["reopener"], re.I)
+        self.leadin = re.compile(config["leadin"], re.I)
+        self.optout = re.compile(config["optout"], re.I)
+        # "nothing limits OUR right to ..." protects the company, not the user.
+        self.reserved = re.compile(config["reserved"], re.I)
+        # Whole stretches a denial covers, however long the list inside them.
+        self.spans = {name: re.compile(regex, re.I) for name, regex in config["spans"].items()}
+        negator, filler = one_of(config["negators"]), one_of(config["fillers"])
+        self.negations = {}
+        for name, target in config["targets"].items():
+            # negator, filler words only, the risk word, then any "or ..." list of them
+            forward = (rf"\b(?:{negator})(?![\w'-])(?:[\s,]+(?:{filler}|{negator})(?![\w'-])){{0,6}}?"
+                       rf"[\s,]+[\"']?(?:{target})[\w'-]*[\"']?"
+                       rf"(?:(?:(?:\s+[\w'-]+){{0,3}}?\s*,?\s*\b(?:or|nor)\s+|\s*,\s*)"
+                       rf"[\"']?(?:{target})[\w'-]*[\"']?)*")
+            # "we share no personal information"
+            backward = rf"\b(?:{target})[\w'-]*\s+no(?![\w'-])"
+            self.negations[name] = re.compile(rf"{forward}|{backward}", re.I)
+
+    def _same_clause(self, text: str, cue_end: int, start: int) -> bool:
+        """True if the match starts shortly after the cue, with no break between."""
+        between = text[cue_end:start]
+        return (start >= cue_end and "," not in between and not self.clause_break.search(between)
+                and len(between.split()) <= self.reach)
+
+    def applies(self, category: str, text: str, start: int, end: int) -> bool:
+        span = self.spans.get(category)
+        if any(start < cue.end() and end > cue.start() for cue in (span.finditer(text) if span else ())):
+            return True
+        negation = self.negations.get(category)
+        for cue in negation.finditer(text) if negation else ():
+            overlaps = start < cue.end() and end > cue.start()
+            if (overlaps or self._same_clause(text, cue.end(), start)) \
+                    and not self.reopener.search(text, cue.end()) \
+                    and not self.reserved.search(text[cue.start():end]):
+                return True
+        for cue in self.leadin.finditer(text):
+            if ((start < cue.end() and end > cue.start()) or self._same_clause(text, cue.end(), start)) \
+                    and not self.reserved.search(text[cue.start():end]):
+                return True
+        return any(self._same_clause(text, cue.end(), start)
+                   or (cue.start() <= start < cue.end()) for cue in self.optout.finditer(text))
+
+
 class Scorer:
     def __init__(self, taxonomy: dict | None = None, path: Path = TAXONOMY_FILE):
         taxonomy = taxonomy or json.loads(Path(path).read_text(encoding="utf-8"))
@@ -75,6 +137,8 @@ class Scorer:
                              rf"(?:{'|'.join(map(re.escape, verbs))})", re.I)
             for name, verbs in negation["verbs_by_category"].items()
         }
+        reversal = taxonomy.get("reversal")
+        self.reversal = Reversal(reversal) if reversal else None
         # A contrast ("we don't sell it, but ...") cancels the reassurance.
         contrast = negation.get("unless")
         self.contrast = re.compile(contrast, re.I) if contrast else None
@@ -98,11 +162,19 @@ class Scorer:
             if not overlaps and pattern not in seen_patterns:
                 chosen.append((start, end, pattern, weight))
                 seen_patterns.add(pattern)
+        factors = [1.0] * len(chosen)
+        if self.reversal:
+            factors = [self.reversal.factor if self.reversal.applies(name, text, m[0], m[1]) else 1.0
+                       for m in chosen]
+            # Once something is reversed, leftover weak hints cannot carry the flag.
+            if min(factors, default=1.0) < 1 and not any(
+                    f == 1.0 and m[3] > 1 for f, m in zip(factors, chosen)):
+                factors = [self.reversal.factor] * len(chosen)
         # Weak hints alone should not add up to a flag.
-        strong = sum(m[3] for m in chosen if m[3] > 1)
-        weak = sum(m[3] for m in chosen if m[3] <= 1)
+        strong = sum(f * m[3] for f, m in zip(factors, chosen) if m[3] > 1)
+        weak = sum(f * m[3] for f, m in zip(factors, chosen) if m[3] <= 1)
         score = float(strong + min(weak, 1.5))
-        negation = self.negations.get(name)
+        negation = None if self.reversal else self.negations.get(name)
         if score and negation and negation.search(text):
             if not (self.contrast and self.contrast.search(text)):
                 score *= self.negation_factor

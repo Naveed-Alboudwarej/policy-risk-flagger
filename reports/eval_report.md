@@ -2,28 +2,34 @@
 
 Labels were not assigned or reviewed by a human or a lawyer, and were produced by the same process that wrote the rules. Treat the figures as indicative.
 
-**Headline, on unseen documents: recall 0.58 (95% interval 0.46-0.70), precision 0.64 (0.50-0.75), F1 0.61** at threshold 2.0. The recall target of 0.80 is **not met**.
+**Headline, the last untouched measurement (v4 rules): recall 0.58 (95% interval 0.46-0.70), precision 0.64 (0.50-0.75), F1 0.61** at threshold 2.0. The recall target of 0.80 is **not met**.
 
 Leaving out sentences marked ambiguous: recall 0.70, precision 0.65 (361 sentences).
+
+The current rules (v5) score recall 0.58 and precision 0.65 on the same sentences. **That is not an untouched result:** v5 was written after the errors on this set had been read. Measuring v5 properly needs a new test set.
 
 ## Before and after tuning
 
 | Set | Used to tune current rules? | Rules | Recall | Precision | F1 |
 |---|---|---|---|---|---|
-| Test (400 random, unseen documents) | No | v1, first rules | 0.417 | 0.543 | 0.472 |
-| Test (400 random, unseen documents) | No | v3, before tuning | 0.450 | 0.771 | 0.568 |
-| Test (400 random, unseen documents) | No | v4, current | 0.583 | 0.636 | 0.609 |
+| Test (400 random, documents never tuned on) | No | v1, first rules | 0.417 | 0.543 | 0.472 |
+| Test (400 random, documents never tuned on) | No | v3, before concept frames | 0.450 | 0.771 | 0.568 |
+| Test (400 random, documents never tuned on) | No | v4, before negation handling | 0.583 | 0.636 | 0.609 |
+| Test (400 random, documents never tuned on) | No | v5, current | 0.583 | 0.648 | 0.614 |
 | Former holdout (150 random) | Yes | v1, first rules | 0.650 | 0.351 | 0.456 |
-| Former holdout (150 random) | Yes | v3, before tuning | 0.550 | 0.647 | 0.595 |
-| Former holdout (150 random) | Yes | v4, current | 0.900 | 0.720 | 0.800 |
+| Former holdout (150 random) | Yes | v3, before concept frames | 0.550 | 0.647 | 0.595 |
+| Former holdout (150 random) | Yes | v4, before negation handling | 0.900 | 0.720 | 0.800 |
+| Former holdout (150 random) | Yes | v5, current | 0.900 | 0.720 | 0.800 |
 | Development (150 random) | Yes | v1, first rules | 0.571 | 0.462 | 0.511 |
-| Development (150 random) | Yes | v3, before tuning | 0.952 | 0.909 | 0.930 |
-| Development (150 random) | Yes | v4, current | 1.000 | 0.656 | 0.792 |
+| Development (150 random) | Yes | v3, before concept frames | 0.952 | 0.909 | 0.930 |
+| Development (150 random) | Yes | v4, before negation handling | 1.000 | 0.656 | 0.792 |
+| Development (150 random) | Yes | v5, current | 1.000 | 0.656 | 0.792 |
 | Benchmark (40 picked) | Yes | v1, first rules | 0.400 | 0.800 | 0.533 |
-| Benchmark (40 picked) | Yes | v3, before tuning | 1.000 | 1.000 | 1.000 |
-| Benchmark (40 picked) | Yes | v4, current | 1.000 | 1.000 | 1.000 |
+| Benchmark (40 picked) | Yes | v3, before concept frames | 1.000 | 1.000 | 1.000 |
+| Benchmark (40 picked) | Yes | v4, before negation handling | 1.000 | 1.000 | 1.000 |
+| Benchmark (40 picked) | Yes | v5, current | 1.000 | 1.000 | 1.000 |
 
-- **Only the test rows estimate performance on new text.** Scores on the other sets come from rules fitted to those sentences.
+- **Only the v1, v3 and v4 test rows were measured on unseen text.** The current test row is close to it but not untouched, and the other sets were used to fit rules.
 - The benchmark is half risky, far above the rate in real documents, which flatters its precision.
 
 ## Operating threshold
@@ -32,40 +38,40 @@ The operating threshold is 2.0. It was chosen on the development sets before the
 
 ## Changes after the test set was scored
 
-Two narrow fixes were made afterwards: "passed to" is now read as data sharing, and a provider paying filing fees is no longer read as a cost to the user. Both came from hand-written examples, not from test errors, and left every figure in this report unchanged at every threshold. The test set is still no longer strictly untouched.
+After v4 was scored: "passed to" is read as data sharing and a provider paying filing fees is no longer a cost to the user (neither changed any figure); then v5 replaced the sentence-wide negation discount with clause-level handling of negation, opt-outs, protective lead-ins and exceptions. v5 was designed on hand-written sentences and the three tuning sets. One fix followed its test run, from a hand-written sentence: "nothing limits our right to ..." no longer counts as a protection for the user.
 
 ## Label audit
 
 The 150 former holdout sentences were re-checked before the latest tuning, without looking at predictions. No label was changed, so scores on that set were the same before and after the audit. Ambiguous items and sentence fragments are flagged in `data/holdout_sentences.json`; ambiguous test sentences are flagged in `data/test_sentences.json`.
 
-## Test set (unseen)
+## Test set (current rules, not untouched)
 
 ### Confusion matrix (current)
 
 | | Predicted risky | Predicted benign |
 |---|---|---|
 | **Labelled risky** | 35 (TP) | 25 (FN) |
-| **Labelled benign** | 20 (FP) | 320 (TN) |
+| **Labelled benign** | 19 (FP) | 321 (TN) |
 
 ### Recall by category
 
-| Category | Sentences | Flagged by v3 | Flagged by current | Current recall | With the right category |
+| Category | Sentences | Flagged by v4 | Flagged by current | Current recall | With the right category |
 |---|---|---|---|---|---|
-| Data sharing | 19 | 4 | 8 | 0.42 | 8 |
-| Arbitration & disputes | 8 | 5 | 6 | 0.75 | 6 |
+| Data sharing | 19 | 8 | 8 | 0.42 | 8 |
+| Arbitration & disputes | 8 | 6 | 6 | 0.75 | 6 |
 | Auto-renewal & billing | 4 | 3 | 3 | 0.75 | 3 |
-| Liability & warranties | 19 | 12 | 14 | 0.74 | 14 |
-| Data retention | 10 | 3 | 4 | 0.40 | 4 |
+| Liability & warranties | 19 | 14 | 14 | 0.74 | 14 |
+| Data retention | 10 | 4 | 4 | 0.40 | 4 |
 
 ### Thresholds, before and after tuning
 
-| Threshold | v3 recall | v3 precision | Current recall | Current precision | Current F1 | FP | FN |
+| Threshold | v4 recall | v4 precision | Current recall | Current precision | Current F1 | FP | FN |
 |---|---|---|---|---|---|---|---|
-| 1.0 | 0.733 | 0.352 | 0.783 | 0.362 | 0.495 | 83 | 13 |
-| 1.5 | 0.533 | 0.582 | 0.650 | 0.542 | 0.591 | 33 | 21 |
-| 2.0 (operating) | 0.450 | 0.771 | 0.583 | 0.636 | 0.609 | 20 | 25 |
-| 2.5 | 0.350 | 0.840 | 0.450 | 0.771 | 0.568 | 8 | 33 |
-| 3.0 | 0.350 | 0.840 | 0.450 | 0.771 | 0.568 | 8 | 33 |
+| 1.0 | 0.783 | 0.362 | 0.783 | 0.362 | 0.495 | 83 | 13 |
+| 1.5 | 0.650 | 0.542 | 0.650 | 0.549 | 0.595 | 32 | 21 |
+| 2.0 (operating) | 0.583 | 0.636 | 0.583 | 0.648 | 0.614 | 19 | 25 |
+| 2.5 | 0.450 | 0.771 | 0.450 | 0.794 | 0.574 | 7 | 33 |
+| 3.0 | 0.450 | 0.771 | 0.450 | 0.794 | 0.574 | 7 | 33 |
 
 ### False negatives (risky, missed)
 
@@ -196,10 +202,10 @@ The 150 former holdout sentences were re-checked before the latest tuning, witho
 
 ### False positives (benign, flagged)
 
-**#46 · atlassian_privacy** (score 9.0, labelled: benign)
+**#46 · atlassian_privacy** (score 8.25, labelled: benign)
 > Opt out of "sales", "sharing", and "targeted advertising": You may also opt out of "sales" of personal information to third parties, "sharing" of personal information for purposes of cross-context behavioral advertising, and "targeted advertising" by clicking here and following the instructions.
 - Matched: targeted advertising, third parties, cross-context behavioral advertising
-- Category scores: {'data_sharing': 9.0}
+- Category scores: {'data_sharing': 8.25}
 
 **#56 · snap_terms** (score 2.0, labelled: benign)
 > You are responsible for any mobile charges that you may incur for using our Services.
@@ -225,11 +231,6 @@ The 150 former holdout sentences were re-checked before the latest tuning, witho
 > If you choose to submit comments, ideas, or feedback, you agree that we have no obligation to keep your feedback confidential or to compensate you for the feedback.
 - Matched: we have no obligation
 - Category scores: {'liability': 3.0}
-
-**#93 · snap_terms** (score 5.0, labelled: benign)
-> Nothing in these Terms (or for the avoidance of doubt any other terms to which you are subject in respect of the provision of Services by Snap, Snap Inc., or our affiliates) shall exclude or limit Snap's, Snap Inc.'s, or our affiliates' liability for: (a) death or personal injury arising from their own respective intent or negligence, (b) fraud or fraudulent misrepresentation, or (c) any other liability to the extent that such liability may not be excluded or limited as a matter of law.
-- Matched: liability, liability may not be excluded or limited
-- Category scores: {'data_sharing': 1.0, 'liability': 4.0}
 
 **#94 · steam_terms** (score 4.0, labelled: benign, ambiguous)
 > In addition, you are responsible for any charges incurred to third-party vendors or content providers before your cancellation.
@@ -307,23 +308,23 @@ The 150 former holdout sentences were re-checked before the latest tuning, witho
 
 ### Recall by category
 
-| Category | Sentences | Flagged by v3 | Flagged by current | Current recall | With the right category |
+| Category | Sentences | Flagged by v4 | Flagged by current | Current recall | With the right category |
 |---|---|---|---|---|---|
-| Data sharing | 3 | 1 | 2 | 0.67 | 2 |
-| Arbitration & disputes | 6 | 3 | 5 | 0.83 | 5 |
-| Auto-renewal & billing | 3 | 2 | 3 | 1.00 | 3 |
-| Liability & warranties | 8 | 5 | 8 | 1.00 | 8 |
+| Data sharing | 3 | 2 | 2 | 0.67 | 2 |
+| Arbitration & disputes | 6 | 5 | 5 | 0.83 | 5 |
+| Auto-renewal & billing | 3 | 3 | 3 | 1.00 | 3 |
+| Liability & warranties | 8 | 8 | 8 | 1.00 | 8 |
 | Data retention | 0 | 0 | 0 | n/a | 0 |
 
 ### Thresholds, before and after tuning
 
-| Threshold | v3 recall | v3 precision | Current recall | Current precision | Current F1 | FP | FN |
+| Threshold | v4 recall | v4 precision | Current recall | Current precision | Current F1 | FP | FN |
 |---|---|---|---|---|---|---|---|
-| 1.0 | 0.900 | 0.243 | 1.000 | 0.328 | 0.494 | 41 | 0 |
-| 1.5 | 0.700 | 0.359 | 0.950 | 0.528 | 0.679 | 17 | 1 |
-| 2.0 (operating) | 0.550 | 0.647 | 0.900 | 0.720 | 0.800 | 7 | 2 |
-| 2.5 | 0.350 | 0.583 | 0.650 | 0.765 | 0.703 | 4 | 7 |
-| 3.0 | 0.350 | 0.583 | 0.650 | 0.812 | 0.722 | 3 | 7 |
+| 1.0 | 1.000 | 0.328 | 1.000 | 0.328 | 0.494 | 41 | 0 |
+| 1.5 | 0.950 | 0.528 | 0.950 | 0.528 | 0.679 | 17 | 1 |
+| 2.0 (operating) | 0.900 | 0.720 | 0.900 | 0.720 | 0.800 | 7 | 2 |
+| 2.5 | 0.650 | 0.765 | 0.650 | 0.765 | 0.703 | 4 | 7 |
+| 3.0 | 0.650 | 0.812 | 0.650 | 0.812 | 0.722 | 3 | 7 |
 
 ### False negatives (risky, missed)
 
@@ -385,23 +386,23 @@ The 150 former holdout sentences were re-checked before the latest tuning, witho
 
 ### Recall by category
 
-| Category | Sentences | Flagged by v3 | Flagged by current | Current recall | With the right category |
+| Category | Sentences | Flagged by v4 | Flagged by current | Current recall | With the right category |
 |---|---|---|---|---|---|
 | Data sharing | 4 | 4 | 4 | 1.00 | 4 |
 | Arbitration & disputes | 2 | 2 | 2 | 1.00 | 2 |
 | Auto-renewal & billing | 6 | 6 | 6 | 1.00 | 6 |
-| Liability & warranties | 8 | 7 | 8 | 1.00 | 8 |
+| Liability & warranties | 8 | 8 | 8 | 1.00 | 8 |
 | Data retention | 1 | 1 | 1 | 1.00 | 1 |
 
 ### Thresholds, before and after tuning
 
-| Threshold | v3 recall | v3 precision | Current recall | Current precision | Current F1 | FP | FN |
+| Threshold | v4 recall | v4 precision | Current recall | Current precision | Current F1 | FP | FN |
 |---|---|---|---|---|---|---|---|
-| 1.0 | 1.000 | 0.313 | 1.000 | 0.333 | 0.500 | 42 | 0 |
-| 1.5 | 0.952 | 0.556 | 1.000 | 0.512 | 0.677 | 20 | 0 |
-| 2.0 (operating) | 0.952 | 0.909 | 1.000 | 0.656 | 0.792 | 11 | 0 |
-| 2.5 | 0.619 | 0.929 | 0.714 | 0.750 | 0.732 | 5 | 6 |
-| 3.0 | 0.619 | 0.929 | 0.714 | 0.750 | 0.732 | 5 | 6 |
+| 1.0 | 1.000 | 0.333 | 1.000 | 0.328 | 0.494 | 43 | 0 |
+| 1.5 | 1.000 | 0.512 | 1.000 | 0.512 | 0.677 | 20 | 0 |
+| 2.0 (operating) | 1.000 | 0.656 | 1.000 | 0.656 | 0.792 | 11 | 0 |
+| 2.5 | 0.714 | 0.750 | 0.714 | 0.750 | 0.732 | 5 | 6 |
+| 3.0 | 0.714 | 0.750 | 0.714 | 0.750 | 0.732 | 5 | 6 |
 
 ### False negatives (risky, missed)
 
@@ -475,7 +476,7 @@ None.
 
 ### Recall by category
 
-| Category | Sentences | Flagged by v3 | Flagged by current | Current recall | With the right category |
+| Category | Sentences | Flagged by v4 | Flagged by current | Current recall | With the right category |
 |---|---|---|---|---|---|
 | Data sharing | 4 | 4 | 4 | 1.00 | 4 |
 | Arbitration & disputes | 4 | 4 | 4 | 1.00 | 4 |
@@ -485,9 +486,9 @@ None.
 
 ### Thresholds, before and after tuning
 
-| Threshold | v3 recall | v3 precision | Current recall | Current precision | Current F1 | FP | FN |
+| Threshold | v4 recall | v4 precision | Current recall | Current precision | Current F1 | FP | FN |
 |---|---|---|---|---|---|---|---|
-| 1.0 | 1.000 | 0.769 | 1.000 | 0.870 | 0.930 | 3 | 0 |
+| 1.0 | 1.000 | 0.870 | 1.000 | 0.870 | 0.930 | 3 | 0 |
 | 1.5 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 0 | 0 |
 | 2.0 (operating) | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 0 | 0 |
 | 2.5 | 0.850 | 1.000 | 0.850 | 1.000 | 0.919 | 0 | 3 |

@@ -22,7 +22,7 @@ Choices made during an unattended build.
 ## Scoring
 - A sentence is flagged if any single category reaches 2.0. The overall score (sum of categories) is used for ranking.
 - The summary takes the best sentence of each flagged category first, then the highest scores, up to 7. It shows fewer than 5 rather than padding with unflagged text.
-- Negation is only discounted for data sharing and retention; "we will not be liable" is a risk, not a reassurance.
+- "We will not be liable" is a risk, not a reassurance. See negation and exception handling (v5) below.
 
 ## Tuning round for recall (v4)
 - **Approach:** concept frames (word lists combined in either order), suppressors and a contrast check on negation, in place of adding more fixed phrases.
@@ -49,6 +49,15 @@ Choices made during an unattended build.
 - **Provider paying fees:** "we will pay the filing fees" was flagged as a cost to the user. A new taxonomy key, `exclusions`, drops a liability match when "we" or "the company" is paying, or when another non-user subject pays filing, arbitration or administrative fees. Other matches in the sentence still count. A named company paying some other kind of cost is still flagged.
 - **Effect:** every figure on all four labelled sets is unchanged at every threshold, so the headline stays 0.58 recall and 0.64 precision. Both gaps came from hand-written test sentences, not test-set errors, but the test set is no longer strictly untouched.
 - **Threshold:** stays at 2.0. Moving to 1.5 would trade precision (0.64 to 0.54 on the test set) for recall (0.58 to 0.65).
+
+## Negation and exception handling (v5)
+- **Match by match:** each matched phrase is discounted (factor 0.25) only if a cue in its own clause reverses it. This replaces the sentence-wide discount that applied to data sharing and retention only, and now covers all five categories.
+- **Cues:** a negator joined to the risk word by filler words only; "nothing in these terms waives / requires / limits"; "you may / can opt out of"; and a long "does not use ... to train models" denial.
+- **What cancels a cue:** a clause break (but, however, unless, except, a comma before the match), an exception that reopens the risk ("except to / with"), or wording that protects the company ("our right", "our ability").
+- **Liability:** only "disclaim", "exclude" and "limit" can be reversed.
+- **Opt-outs:** discounted as requested, although the practice still applies by default. This is a judgement call that trades some caution for fewer alarms.
+- **Compatibility:** switched on by the `reversal` taxonomy key. `config/taxonomy_v4.json` preserves the previous rules, and v1, v3 and v4 reproduce their scores (tests).
+- **Effect at 2.0:** tuning sets unchanged. Test set 0.58 / 0.64 to 0.58 / 0.65 (one false alarm removed). Not an untouched result: the test errors had been read before v5 was written. One fix ("our right") followed the test run, found with a hand-written sentence; it changed no figure.
 
 ## What the test errors look like
 - **Missed data sharing (the weakest):** information flowing in from advertisers and partners, disclosure to other users or administrators, "we would let an advertiser know", and public profile visibility.

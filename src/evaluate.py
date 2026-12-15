@@ -1,17 +1,19 @@
 """Benchmark the scorer and write reports/eval_report.md and eval_metrics.json.
 
 Labelled sets:
-  test       400 random sentences from documents first downloaded after the current
-             rules were committed. Never used for tuning.
+  test       400 random sentences from documents first downloaded after the v4
+             rules were committed. Untouched when v4 was scored; its errors have
+             been read since, so later rules are not measured on unseen text.
   holdout    150 random sentences; the untouched set for v3, audited and then used
-             to tune v4.
+             for tuning.
   dev        150 random sentences used for tuning.
   benchmark  40 balanced, hand-picked sentences used for tuning.
 
 Taxonomies:
   v1         frozen before any sentence was labelled.
-  v3         before the latest round of tuning.
-  current    config/taxonomy.json (v4).
+  v3         before the concept frames.
+  v4         the last rules scored on the test set while it was untouched.
+  current    config/taxonomy.json (v5, clause-level negation and carve-outs).
 
 A sentence is predicted risky when any category reaches the threshold. A true
 positive counts as correctly categorised when its labelled category is among
@@ -24,19 +26,20 @@ import math
 import sys
 
 from src.paths import (DEV_FILE, EVAL_FILE, HOLDOUT_FILE, REPORTS_DIR, TAXONOMY_FILE,
-                       TAXONOMY_V1_FILE, TAXONOMY_V3_FILE, TEST_FILE)
+                       TAXONOMY_V1_FILE, TAXONOMY_V3_FILE, TAXONOMY_V4_FILE, TEST_FILE)
 from src.scorer import Scorer
 
 SWEEP = [1.0, 1.5, 2.0, 2.5, 3.0]
 TARGET_RECALL = 0.80
 # name, description, file, used to tune the current rules?
-SETS = [("test", "Test (400 random, unseen documents)", TEST_FILE, "No"),
+SETS = [("test", "Test (400 random, documents never tuned on)", TEST_FILE, "No"),
         ("holdout", "Former holdout (150 random)", HOLDOUT_FILE, "Yes"),
         ("dev", "Development (150 random)", DEV_FILE, "Yes"),
         ("benchmark", "Benchmark (40 picked)", EVAL_FILE, "Yes")]
 VERSIONS = [("v1", "v1, first rules", TAXONOMY_V1_FILE),
-            ("v3", "v3, before tuning", TAXONOMY_V3_FILE),
-            ("current", "v4, current", TAXONOMY_FILE)]
+            ("v3", "v3, before concept frames", TAXONOMY_V3_FILE),
+            ("v4", "v4, before negation handling", TAXONOMY_V4_FILE),
+            ("current", "v5, current", TAXONOMY_FILE)]
 
 
 def load_items(path) -> list[dict]:
@@ -124,9 +127,9 @@ def _errors(rows: list[dict]) -> list[str]:
 
 
 def _category_table(result: dict, name: str) -> list[str]:
-    lines = ["| Category | Sentences | Flagged by v3 | Flagged by current | Current recall | "
+    lines = ["| Category | Sentences | Flagged by v4 | Flagged by current | Current recall | "
              "With the right category |", "|---|---|---|---|---|---|"]
-    old, new = result["v3"][name]["by_category"], result["current"][name]["by_category"]
+    old, new = result["v4"][name]["by_category"], result["current"][name]["by_category"]
     for key, c in new.items():
         recall = f"{c['flagged'] / c['n']:.2f}" if c["n"] else "n/a"
         lines.append(f"| {c['label']} | {c['n']} | {old[key]['flagged']} | {c['flagged']} | "
@@ -135,9 +138,9 @@ def _category_table(result: dict, name: str) -> list[str]:
 
 
 def _sweep_table(result: dict, name: str) -> list[str]:
-    lines = ["| Threshold | v3 recall | v3 precision | Current recall | Current precision | "
+    lines = ["| Threshold | v4 recall | v4 precision | Current recall | Current precision | "
              "Current F1 | FP | FN |", "|---|---|---|---|---|---|---|---|"]
-    for old, new in zip(result["v3"][name]["sweep"], result["current"][name]["sweep"]):
+    for old, new in zip(result["v4"][name]["sweep"], result["current"][name]["sweep"]):
         marker = " (operating)" if new["threshold"] == result["threshold"] else ""
         lines.append(f"| {new['threshold']}{marker} | {old['recall']:.3f} | {old['precision']:.3f} "
                      f"| {new['recall']:.3f} | {new['precision']:.3f} | {new['f1']:.3f} "
@@ -164,20 +167,24 @@ def _set_section(result: dict, name: str, title: str) -> list[str]:
 
 
 def render_report(result: dict) -> str:
-    test = result["current"]["test"]
+    test, now = result["v4"]["test"], result["current"]["test"]["overall"]
     m, clear = test["overall"], test["without_ambiguous"]
     met = "met" if m["recall"] >= TARGET_RECALL else "**not met**"
     lines = [
         "# Evaluation report", "",
         "Labels were not assigned or reviewed by a human or a lawyer, and were produced by the "
         "same process that wrote the rules. Treat the figures as indicative.", "",
-        f"**Headline, on unseen documents: recall {m['recall']:.2f} "
+        f"**Headline, the last untouched measurement (v4 rules): recall {m['recall']:.2f} "
         f"(95% interval {m['recall_ci'][0]:.2f}-{m['recall_ci'][1]:.2f}), "
         f"precision {m['precision']:.2f} "
         f"({m['precision_ci'][0]:.2f}-{m['precision_ci'][1]:.2f}), F1 {m['f1']:.2f}** "
         f"at threshold {result['threshold']}. The recall target of {TARGET_RECALL:.2f} is {met}.", "",
         f"Leaving out sentences marked ambiguous: recall {clear['recall']:.2f}, precision "
         f"{clear['precision']:.2f} ({clear['n']} sentences).", "",
+        f"The current rules (v5) score recall {now['recall']:.2f} and precision "
+        f"{now['precision']:.2f} on the same sentences. **That is not an untouched result:** v5 "
+        "was written after the errors on this set had been read. Measuring v5 properly needs a "
+        "new test set.", "",
         "## Before and after tuning", "",
         "| Set | Used to tune current rules? | Rules | Recall | Precision | F1 |",
         "|---|---|---|---|---|---|",
@@ -189,8 +196,8 @@ def render_report(result: dict) -> str:
                          f"{row['precision']:.3f} | {row['f1']:.3f} |")
     lines += [
         "",
-        "- **Only the test rows estimate performance on new text.** Scores on the other sets come "
-        "from rules fitted to those sentences.",
+        "- **Only the v1, v3 and v4 test rows were measured on unseen text.** The current test "
+        "row is close to it but not untouched, and the other sets were used to fit rules.",
         "- The benchmark is half risky, far above the rate in real documents, which flatters its "
         "precision.",
         "",
@@ -199,10 +206,12 @@ def render_report(result: dict) -> str:
         "before the test set was scored and was not moved afterwards. The app's threshold control "
         "gives access to the other rows below.", "",
         "## Changes after the test set was scored", "",
-        "Two narrow fixes were made afterwards: \"passed to\" is now read as data sharing, and a "
-        "provider paying filing fees is no longer read as a cost to the user. Both came from "
-        "hand-written examples, not from test errors, and left every figure in this report "
-        "unchanged at every threshold. The test set is still no longer strictly untouched.", "",
+        "After v4 was scored: \"passed to\" is read as data sharing and a provider paying filing "
+        "fees is no longer a cost to the user (neither changed any figure); then v5 replaced the "
+        "sentence-wide negation discount with clause-level handling of negation, opt-outs, "
+        "protective lead-ins and exceptions. v5 was designed on hand-written sentences and the "
+        "three tuning sets. One fix followed its test run, from a hand-written sentence: "
+        "\"nothing limits our right to ...\" no longer counts as a protection for the user.", "",
         "## Label audit", "",
         "The 150 former holdout sentences were re-checked before the latest tuning, without "
         "looking at predictions. No label was changed, so scores on that set were the same before "
@@ -210,7 +219,7 @@ def render_report(result: dict) -> str:
         "`data/holdout_sentences.json`; ambiguous test sentences are flagged in "
         "`data/test_sentences.json`.", "",
     ]
-    lines += _set_section(result, "test", "Test set (unseen)")
+    lines += _set_section(result, "test", "Test set (current rules, not untouched)")
     for name, label, _, _ in SETS[1:]:
         lines += _set_section(result, name, f"{label}, in-sample")
     return "\n".join(lines)

@@ -124,14 +124,17 @@ def show_benchmark() -> None:
         st.warning("No evaluation report yet. Run `python -m src.evaluate`.")
         return
     data = json.loads(metrics_file.read_text(encoding="utf-8"))
-    test, previous = data["current"]["test"], data["v3"]["test"]["overall"]
-    st.markdown("**400 random sentences from unseen documents, at the default threshold**")
+    test, previous = data["current"]["test"], data["v4"]["test"]["overall"]
+    st.markdown("**400 random sentences from documents never tuned on, at the default threshold**")
     for column, (name, key) in zip(st.columns(3), (("Recall", "recall"),
                                                    ("Precision", "precision"), ("F1", "f1"))):
         column.metric(name, f"{test['overall'][key]:.2f}",
                       delta=f"{test['overall'][key] - previous[key]:+.2f} vs previous rules")
-    st.caption("Labels were not assigned or reviewed by a human or a lawyer. Expect the tool to "
-               "miss a substantial share of risky clauses.")
+    st.caption("These rules were written after the errors on this set had been read, so this "
+               "is not an untouched test. The last untouched result, for the previous rules, was "
+               f"recall {previous['recall']:.2f} and precision {previous['precision']:.2f}. Labels "
+               "were not assigned or reviewed by a human or a lawyer. Expect the tool to miss a "
+               "substantial share of risky clauses.")
     st.markdown("**Recall by category**")
     st.dataframe([{"Category": c["label"], "Flagged": c["flagged"], "Risky sentences": c["n"]}
                   for c in test["by_category"].values()], hide_index=True, width="stretch")
